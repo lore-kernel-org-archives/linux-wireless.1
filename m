@@ -1,62 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721039;
-	b=ikMOXkk+LhMot86CN5xAYSsaviqzjC36KRybuj41jn1FTPqxJuk9Q5253j9hghMsO2SZ
-	 NSjubHu+5asR5Fxcf73u3haKa2xieyBWKPXYYq9sylyNyKurXzOG9MJmah6qeyolLiBim
-	 ZPxEhhS4w6NQUl3owL746vFK01aCYTxEwP+cyf1J81c2Li40c4ssCoJgdTuS5QfZihAE8
-	 NyUzzRxLQgD96KvP+lOKoZbfNUOuD1OXJ3dP0f/wad/wkv7bc5PQ3M6wqM8huJY43nNi1
-	 A0drHaqQMrXn0xfMYR5lVpHeCQEy8qJQSls/7xcPxB+wfAKJIwi/ZWAmuYJp5slZBuQ==
+	t=1798721141;
+	b=OsxjLXAC61wBJbX9Hz0azJBDr59ZY0AYcGw3c9CrRPk55S8y6LQPR5cByBXSN9pzS7G+
+	 HNiDduSQ/b3FkTqntO6QbETb3s9bxySTdRAJuzrK557CQNHhCpPB8lKkYYVjMyeUQCaIW
+	 RIpdq3JfRs6ZdYtLRh5G+SFxhHI9JDJSWU1RG16ybfKe3EbuNnT+WlW4CQmjNn3ouuPLX
+	 S0i91Hx8e9kxZOX/RBbjwc3bPN/l9ViUA5t/NI9fN56w2KBZpPbkRMn4B5xjchnLOTuXt
+	 r2zJvH8T2tOhJ9sBdK9Ld+ZivqcE+LM3mcCRpqhHeHkhUd0zCLV0q4Ld1Np1qYInPeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721039;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yBueQ0LMHZqDRBzeW678+QQjy1Tv1Uew59ER0t/zjOk=;
-	b=oNrM89dqzESITsTvb1nyTLkZT3gez8PEslyTtBwLriff5HutJfC5P5DHY05/41k+H54X
-	 xJlve6/Ts9x7f5jlkwuIv1QtK5WCA6g5rJXPIdbK8JvyFDiAs2GVy++Mt5sddbZBwv+vh
-	 c4ns8YgLp7wJMrda9fctWen0kPaszUTzDza/ShRm7hV9juh5OcmoygipK6hXMh8SDisZh
-	 mM8yeCFQhrzgQE4RkqgMQ2kKj9EbI/EK3MzIZB0WWIFcpwh/M7qkrt8QRGudaiQvbft8I
-	 8MkPwf3Y7mrvvdee0FRNlBgZoTL8dDhXiAgu98TmSrX9m5qSyayBxBibmFuHRgV+0ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721141;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:From:
+	 To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=sWVfuao9j7x4IRUO5CDKYT+Hu8/BHG/BAMWGJeJJq8s=;
+	b=5VrE3nYAxLcCZalp9n+k5xq2i3zG+jRIgKg7sWbfQYRqcVQVtlHtZCw2GBgwIXMt5wJI
+	 sV/4JRV3bv4weQogOPsD1UGM9dvDK3S2nr1a2UB2HwZwEinVqnNLMzC8hZsrf1H6CsFph
+	 M1WCDeonDQroCsrkHYVbkQJkUN9c15j86iOQAw6GQufyACp88oXGKQc3kN//eiC37P3ZE
+	 qUKTAXNxa14IvZ6OYLWKw8abMYQ73w/2fcp9epP3wmdnlY+P4JcgXk3AsBuv7KJGtVwHW
+	 hakAvdmEvySksqJ0yus1Txwc7zSA+QyibprVDQ9JWaqTweKdfKdxq36cOt81AAF32KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uIfMqNEb;
-	arc=none smtp.remote-ip=95.215.58.2
-Received: from out-2.mta1.migadu.com (out-2.mta1.migadu.com [95.215.58.2])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=HeWX9pvZ;
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6613E606A31F
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 12:43:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6613E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B5A606A31F;
+	Thu, 31 Dec 2026 12:45:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B5A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uIfMqNEb
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=yBueQ0LMHZqDRBzeW678+QQjy1Tv1Uew59ER0t/zjOk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798721036; v=1; x=1799325836;
- b=uIfMqNEbQ30vhVKpL3uFMPprGwKnoy9F0Sm6he0a17t/e+NGCxOgxacHGkjaIJOktQ+F5P98
- czThgjL64l9lYJvxT4fc1f8QGiqdbccTSWDMfe6YCvf3sa+/KfePbL/pSxLpH2pbWPYPIq3uFJ4
- /QQj35n8PQ1nF4BMGJJ8//OI=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1eadb318e42a36f4;
-	Thu, 31 Dec 2026 12:43:56 +0000
-X-Mizu-Trace-ID: 1eadb318e42a36f4
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 31 Dec 2026 13:43:51 +0100
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Abdelmalek AMIR HASSEN <abdelmalek.amirhassen@gmail.com>,
- Ping-Ke Shih <pkshih@realtek.com>
-CC: linux-wireless@vger.kernel.org, abdelmalek.amirhassen@gmail.com
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_rtw-next_v2=5D_wifi=3A_rtw88=3A_8?=
- =?US-ASCII?Q?822ce=3A_disable_PCIe_completion_timeout?=
-In-Reply-To: <20261231124023.7090-1-abdelmalek.amirhassen@gmail.com>
-References: <20261231124023.7090-1-abdelmalek.amirhassen@gmail.com>
-Message-ID: <D05861DB-15B6-41E8-B161-43DB404F5191@linux.dev>
+	dkim=pass (2048-bit key) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=HeWX9pvZ
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id 593F183305;
+	Thu, 31 Dec 2026 13:45:39 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8tpCq8kaheUN; Thu, 31 Dec 2026 13:45:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1798721138; bh=Yg5izBl0S/vFRTP7qlJpaSQVkENPbEkraigGrBIlp1w=;
+	h=From:To:Cc:Subject:Date;
+	b=HeWX9pvZsnciJX4ysueqPKJXpP9PCtoPeJijIf9T/bNxV0rVzIDsYfpubpoO9CV1W
+	 AUU6oTM3a+GBO82qwYs925EMnWPIHgAz3wiTr6fHbrZ7VS3CtlwmgQ356b/JL31vvb
+	 2jsUBwBvdIUg5PnmHkaChT7uWyF9gKZF4VMvevtDtClzFGheRCjzOC2wzn5cgr1cp6
+	 ysOSao1TEd6SOEOBxGvgpxHtw2NYmwHqYEeOm+vqq4FLps2czK7K4ZC6XlH9gqACVg
+	 zcBN3mXrMn9WFbK7Y1WpmQu2/dCKCR5jApCNpgp7IBvt25uQM04NftcrfP/+NXlC4g
+	 faSJgr1xcxNUA==
+From: Florian Maurer <fmaurer@disroot.org>
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Florian Maurer <fmaurer@disroot.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH mt76] wifi: mt76: mt7996: fix A3 of mesh management frames
+Date: Thu, 31 Dec 2026 12:45:20 +0000
+Message-ID: <20261231124521.2001069-1-fmaurer@disroot.org>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -66,29 +74,51 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On December 31, 2026 1:40:23 PM GMT+01:00, Abdelmalek AMIR HASSEN
-<abdelmalek.amirhassen@gmail.com> wrote:
->On a Lenovo V15 G4 IRU (10ec:c822), RX DMA can get stuck with a PCIe
->Completion Timeout while the CPU uses its deepest idle state.
->REG_RXPKT_NUM stays at 0x00080000, and WiFi stops working until the
->interface is restarted.
->
->Disable the completion timeout, as the vendor driver does. With the
->screen locked and off, RX got stuck in 0 of 5 test rounds, compared to
->12 of 12 with the timeout enabled.
->
->Debugged and written with help from an AI assistant (Claude Opus 5.6).
->
->Signed-off-by: Abdelmalek AMIR HASSEN <abdelmalek.amirhassen@gmail.com>
->---
+mac80211 leaves the BSSID of a mesh interface zero. The address
+translation, which is no longer disabled for all frames, copies that
+BSSID into A3 of management frames sent to a station entry. Mesh peering
+frames then have A3 = 00:00:00:00:00:00. ath11k drops them, so no peer
+link is established.
 
-Looks good to me,
+Use the interface address as BSSID of mesh interfaces. mac80211 puts the
+same address into A3 of mesh management frames.
 
-Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+Fixes: f0b0b239b8f3 ("wifi: mt76: mt7996: rework mt7996_mac_write_txwi() for MLO support")
+Link: https://github.com/openwrt/mt76/pull/1132
+Tested-by: Sven Eckelmann <sven@narfation.org>
+Signed-off-by: Florian Maurer <fmaurer@disroot.org>
+---
+A reviewer of the pull request linked above confirms that this change
+fixes mesh between mt7996 and ath12k devices.
 
-Best regards,
-Luka Gejak
+Tested with this change on openwrt/mt76 467ae2e3, on a Gemtek W1700K
+(MT7996) meshing with a Xiaomi AX3600 (ath11k): the peer links on 2.4
+and 5 GHz came up and stayed up during 30 minutes of iperf3.
+
+ drivers/net/wireless/mediatek/mt76/mt7996/mcu.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
+index 79772fc3b94b..14cbe150fad9 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
+@@ -1358,7 +1358,11 @@ mt7996_mcu_bss_basic_tlv(struct sk_buff *skb,
+ 		return 0;
+ 	}
+ 
+-	memcpy(bss->bssid, link_conf->bssid, ETH_ALEN);
++	/* a mesh has no BSSID, but the TX address translation copies it to A3 */
++	if (vif->type == NL80211_IFTYPE_MESH_POINT)
++		memcpy(bss->bssid, link_conf->addr, ETH_ALEN);
++	else
++		memcpy(bss->bssid, link_conf->bssid, ETH_ALEN);
+ 	bss->bcn_interval = cpu_to_le16(link_conf->beacon_int);
+ 	bss->dtim_period = link_conf->dtim_period;
+ 	bss->phymode = mt76_connac_get_phy_mode(phy, vif,
+
+base-commit: 238127baf88779c7d6c4656baca0882affd8276d
+-- 
+2.47.3
+
