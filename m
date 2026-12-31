@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798714563;
-	b=VvQuCMLGiG0PmI6aoos/PzWck32tzsv5WNyc8qprxC7QlHbRyu8RXQE7HEUyXhDTGW13
-	 eWNfzLGwql3Iom2caSwC/CEnVQx0nQI2mnK1RSz97QUg/rYZt5FUV8nDBtTSVbZcYv7Wj
-	 cZ2sSca1JMP9SQ7bGOm9PTdQlWi6Bimcc8AIGKnSEHt0DboDeij3J4A4WLFRmsHDcf+k/
-	 tJEY7cFTfBSG+G93O2mfQmKgc1sWPX6g09tgnqF6D81SHquvdOwbN0bBZS3oYavkQas0R
-	 nZ3FmpOv/AuypACwRaG363TSCizTxxY+K2W0ngrdzFkVSHutOchkfzSquwRNVELGkmQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798714563;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=YYis1tA+q6zEkvoJu9tZ5N0BDwC3MP1e/Q90p+jYZgk=;
-	b=K40jJnMk9EaymvFPC1a102bq2gNYB0tlwFIPAvoP+FDDZg3MxPYjJ3mAPRhuNShCQnBf
-	 shgS142mBW6LXVlDdlieGayTHvJ99vbNFsiOXP1tytj6CErC4O4VZlDmm+cVPCUJBTDVo
-	 Xx3X2P84Abvp9MXB/MCyTy1CFmYkqqP2bLQllbo2UI20G9En9i48tffm2aLy667EltA4+
-	 PrA5y5cVymIssA6q2gk5nH4OJIozY+CgJR70NWbnnmqae16NIuofst0N5c++IXl12Yx7Z
-	 zqYkJStmLwnRhVaftsQfN/LIeahiTVowNZVfhQjAHFqvvdLom/NV3PnRXGILgdV7UPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hg9U0d+X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798717183;
+	b=eJnKjQxtgbXxFf+LZe2KhTpRxveYklbKQHmqcJEp87xNH8nMX15eTsZoFmeaKcPXWs8I
+	 WqwGN4wTq3oe3McJB/Ao1/g+wynfzyuigos+EESMvAep3H/pbL76/WiEhplaxOm1oh/ea
+	 nI87yBG3WnZGOTvzMdyjNqil7EHklxscXBNd9P5y9OE99Jhoi4XAFPZMJZhajJ2/x6Rxo
+	 c2d25KGM97VlCQe6vf446Av2LTMGVdKOY306OHfImEdrzx0K1GuI0tY8wL6qsg0VVYAgG
+	 Eth2sBr0gzQQkxpy46yaDiZQleTZR1e7/dfUMgz9ATNTFzD0+hMlEkJhhcxgVzAhlZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798717183;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4DZpuQwOw85QbOThydyQ8xOpcxsXLkLD454N8W3pCto=;
+	b=EvhdcDDDZhsNNOFbXg135/SM489Oz6sjp5Ge/MLmoWnW6OmVceHjpQnwFf66x3WpgwCC
+	 +LnOU8dUxhGTnlh+KjkKUu4tvspdvO6H71eWwMbF0nIiLWuiz/KNT6l3eOmmOjAcKNww2
+	 FK8kak9KFoujpj4KuRQ1OIO6/f/AIS452nNuLXuTjYFLoGfw9LEFTh6/9YYjzf9vCfYqI
+	 LGE9pVGLBjUl02qFPkEZ6vzukHv1aYrkVNVnH8IgUuU9qkB2T8+93IRWP+blWe1DNIifC
+	 xA27XSQGrkyBFUfIL2kY4NsW4CRvg1nflB1ej40XGYwpnBLy/XOu/2fJe5H+BjlAx9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQKTo67I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C75606A685
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 10:56:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22C75606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FEF606A31F
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 11:39:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hg9U0d+X
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4efb90d8790so5105745f8f.0
-        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 02:56:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798714561; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dxVOAiB4W33z/cD/1N8gpTwVlgWQxgZDAu6OTheuNzNZQLg70X6hbGjUo22e2XeNW2
-         JBuCK+KGimSZxR8+dOo55HTU94WkxHGgyKeuX5Fhxd9sU3Ch36HGNBRmyLx5vSMxwPVK
-         Yf8jQT9iYwvVGGvoyNYeLuLC9yp95qkULPMATzFxMvYj4/jS5SDBAn3wmQ8GCR5R96vx
-         NwinztCoN1lJJmCCoH4eI47EPTFUXNNy7jPeBPBv7/7evw8ewvhNBuo99mk0z7TlBupX
-         OAteFdBF1ZYcCm+087XEQK/x0b4qPsdCQR2OZRyr10X4PbWBcF6L/nNBIpzE2871ZnWE
-         128w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=YYis1tA+q6zEkvoJu9tZ5N0BDwC3MP1e/Q90p+jYZgk=;
-        fh=bU2PwkcdkZaWcvp9S7v/0HsGTj7R0SpOSX2dXxQFrGI=;
-        b=OWUEyTpYJnKaeLHXEftwvqKBZXUqw/WtWtupnHWkhMI9iAX94einbwIwxHUat9OCV4
-         rhtjk82+jhomRXER6k4DPBRNRoCDJbs5wjtnYfqr+V+e07bPLjpzP4VXvif5els+t0fb
-         99vkQcHMrhnPFaRbXUvxVPCmoPZgBwEP1gsTz83QFBD7jbbxu5REss3AAprGWjUBl0gA
-         EfKny6VJ4X5ieLqmZJVpT+VaKrDIWuFIydyZmVE8518YKCM9po2f71xO3C+o+SNniKx7
-         PluqMzjpDOWONFEQBZQTbVo9iVigrwU2DdqcPu63ym4RgSw6soMHYVnVgwovube5gQii
-         nI5Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798714561; x=1799319361; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YYis1tA+q6zEkvoJu9tZ5N0BDwC3MP1e/Q90p+jYZgk=;
-        b=Hg9U0d+XArwEfGZ4CwNeJkZG5ePozMPl/UU5hc8Jbr5DgNG/uEXSk/dWXC3bX9H2CM
-         cbJng/IDofjf4S+MWzSSy/A13gYmX/p68hO175AhQE8FRSbIb2MlZA43UrSd6cRymSuP
-         OpbadqWh5a3CqeJsOtppSJSO3ktKIDo6jjwLiVSacNs/ALunT6AQWAGCxFaWOWMoZjET
-         OmwRx6ow2DkivsCdystqpdvpgftQmqarF0MG95D0KR2iM2n2iCS18MoGyzuMDVN72FVY
-         kNFfY+aIwuK7EI8DkWc0K0hbd3RX7OClay9O5tPkV+LTE7h7QGclNNvMJMKYJaS+JnPk
-         4WyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798714561; x=1799319361;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YYis1tA+q6zEkvoJu9tZ5N0BDwC3MP1e/Q90p+jYZgk=;
-        b=MFfgjVjc2eBVLQfAAvXqvPzq3Wu6ddVkgsTkKPEv5Tb7pCnwyZPrxsNxF/pnK7VrNp
-         ZR1O591D54ViZP5Q1fzoyw70NvJuX7d9y0qyf7MIMDn5wVwBrGjEIr7UPcLiU9V/rwu0
-         RDmXq75Ix3G2Ye04il0mRPaRjf63lj+R7QEMLJlSGBvy7+un3WUbEgiOGH5y75S3BbmE
-         V1WlBH1rkOBep00KImGVyJOBHf63m1V3xoITEibmQI9Q7rxwgarlEDmF5NGPG4d08tiQ
-         ESsOVOxuMycUUNlv5xQPebRO3wH5Of3LL1CAQwRz8hvF4ItuTwZESpak8vmmEHCFN3xC
-         tNyQ==
-X-Forwarded-Encrypted: i=1; AL+hErHgFxRIrd02UcmAIOrh6SLJLX8ONswyY7qcHpiiwsFkmgRDx9zR/SFF5GOOUtnoeJitTJK6WEekSWsb1Hc6bw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnQvwBoI18qWVRuIwOY+DXQFbRcdui0o1K0fl4dn1OORgyU36C
-	a7fW6Qaryj4xBIYNlFxPSu5/kH+JFHTSsSWnhvABGHHn79vhF1k9YV0Dhr49dBciYJNGZ7i+f5E
-	YIXGdUUA2wdxE2zxZE9C9H6DfPu2ujPUK/hQ3kCo=
-X-Gm-Gg: AZFdTZdw9NuV/hwvei/L+zFhPtQnA1RGzyZIlxCjxOZQS/9lt/LCrje5xSlIukCgJur
-	9138SsOKeSG2crSXDMO11j4rqXi9lsLOeslILNVaexnxiMxDY3GFF9iB8KFbymmaHgW6heNZGBb
-	AprrftOQC5RLMhSzMHj+st1KvOiW02pOrHcs7O/eqAt/95Y2nEMkyGlkD+Cc2clDH3mxlKfrLOg
-	TSx3ImiD168W03RScnekahFLss31YKvfK/CBPkax7iN4SLt0ne27GaWhM9vWG8RTlWuwH3ZHAxn
-	L90JzE0P+oG2MhtnjjTpdRALxcmToy/U7pJb/hFBVv5m4ic9lD0BkVJfCxQJpe3jg0q8pcdd8Uc
-	ilGA0yu/qoYoZSZowChvCKG8VLMOjF4DLyCQA2RLHsCyWpaVbs+6Wkq/5Gz4kfh9WAlPeOPDYfT
-	n15uWXVURNCvn7JaM=
-X-Received: by 2002:a05:6000:188e:b0:4f1:5768:1422 with SMTP id
- ffacd0b85a97d-4f157681706mr31930092f8f.39.1798714561586; Thu, 31 Dec 2026
- 02:56:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQKTo67I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68AFB1F000E4
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 11:39:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798717183;
+	bh=4DZpuQwOw85QbOThydyQ8xOpcxsXLkLD454N8W3pCto=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=FQKTo67IQaP81fwo09kgx3d91Ry8ZcnRU7psaacTxh5XBfKbUdOQp0lAoEolwXbVe
+	 YpL8ZKvMsLeAXKwuyN4byyChQJUVLvFp2CEcB2IzNOMX1sPqQSkr18df8u+vAthdQs
+	 gPCc9J0cN3UXtmGmVGgVA1mQdkwi4zc9pPtFFUOXaAwzgt3f7cRetYh6r+X25vMcBw
+	 P6GTCO9yfqozJM6zc0FCUSrGQF844Mn/VMFJ+PgnXPI8p2mNFYtevi/rZeanZPNcAC
+	 mwQwZDcQ4HD1zE5XjOowZFXWD/YAd++AAMgBKd4EL2FBcdPJ1bb65FAkWfWwrCffol
+	 yEe5+eVtA9nBA==
+Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-7dd7535c137so2083136137.1
+        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 03:39:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHsIT1NWI6ApCxJ8tiMrg/n3i/EnsDG1wyXxc4DFAEAeabEq6ikgt6o/xA9gI95BY0Sd2/oyEhyBOauhhL0Sw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGBZgEc3BUWI55gmSOujrQUcCzwprpq6ZkgpKIWxpCsbJlFBEY
+	L5theewNclunIqVdfvcElcWwsOmnm0GIjBlML0c0iJoLVNd29W4dLQ+LGeXW1Jo8/uJlQ2BoLjI
+	uUZ9i+poXUXEgpHvUbWbbLwjGKNwC2q4=
+X-Received: by 2002:a05:6102:3f55:b0:7db:d7c:d5d5 with SMTP id
+ ada2fe7eead31-7ddbfcad0c1mr7263930137.0.1798717182610; Thu, 31 Dec 2026
+ 03:39:42 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,46 +59,66 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230-mt7915-beacon-restart-v1-1-5c85381a8873@gmail.com>
-In-Reply-To: <20261230-mt7915-beacon-restart-v1-1-5c85381a8873@gmail.com>
-From: Christoph Krapp <achterin@gmail.com>
-Date: Thu, 31 Dec 2026 11:55:49 +0100
-X-Gm-Features: Aa3M54p4MLqDV7VRZLhGPjPnmX6x9NpWmq-pKD8x6HFPYON_odimH1DCjKgjohs
-Message-ID: <CAEQ_Pow_Xs4yat-3UpnxZ_bzqDV8itDBg5=DpsAg8xpg8VtEdQ@mail.gmail.com>
-Subject: Re: [PATCH mt76] wifi: mt76: mt7915: do not upload beacons before the
- BSS is set up again
-To: achterin@gmail.com
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>, 
-	Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
-	linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org
+References: <20261229071909.3793879-1-wens@kernel.org> <CAHrRpun5HB4MJ+BE5gP3B00Jj9khPwpcx=9tkH-+2rmDBc14Ug@mail.gmail.com>
+In-Reply-To: <CAHrRpun5HB4MJ+BE5gP3B00Jj9khPwpcx=9tkH-+2rmDBc14Ug@mail.gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Thu, 31 Dec 2026 19:39:30 +0800
+X-Gmail-Original-Message-ID: <CAGb2v652MFedpSavUOcFfQEVsWSKCp5d9dPj=DiG_EZWNJGToQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qEI8DflDzYogcjbtxaLDNVvcjwWn5D1IigdCFMp3JCj6NQi6eeojf3I2M
+Message-ID: <CAGb2v652MFedpSavUOcFfQEVsWSKCp5d9dPj=DiG_EZWNJGToQ@mail.gmail.com>
+Subject: Re: [PATCH v2] wireless-regdb: Update regulatory info for Saudi
+ Arabia (SA)
+To: Ping-Ke Shih <pkshih@gmail.com>
+Cc: wireless-regdb@lists.infradead.org, Ping-Ke Shih <pkshih@realtek.com>, 
+	linux-wireless@vger.kernel.org, Mohammad Alhomoud <moalhomo@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This patch also fixes another problem that the commit message does not
-mention: after some full resets, the 5 GHz band stops sending beacons,
-without any channel switch or color change.
+On Thu, Dec 31, 2026 at 3:24=E2=80=AFPM Ping-Ke Shih <pkshih@gmail.com> wro=
+te:
+>
+> Chen-Yu Tsai <wens@kernel.org> wrote:
+> >
+> > Mohammad reported that the country SA entry was missing a rule for the
+> > 5725-5875 MHz band.
+> >
+> > Besides the missing entry, the existing 2.4 GHz and 5 GHz entries are
+> > using old band ranges that line up with the channel boundaries, not the
+> > actual band boundaries commonly used in regulatory text. Also, some of
+> > the power limits are incorrect, and indoor restrictions are missing on
+> > the lower 5 GHz bands.
+> >
+> > Update the rules to follow the regulatory text and references:
+> > - Band boundary frequencies and power limits use numbers from the text
+> > - 5150-5250 MHz bumped to 200 mW
+> > - 5150-5250, 5250-5350 MHz bands gained NO-OUTDOOR flag
+> > - 6 GHz band reduced by PSD to 200 mW then further reduced by 3 dB
+> >   for lack of TPC
+> > - Missing 5.8 GHz and 60 GHz bands added
+> > - wmmrule=3DETSI added (per EN 301 893 in RI117)
+> >
+> > Also update the URL to match the updated domain name, and add the URL
+> > for RI117, which gives the technical restrictions and applicable ETSI
+> > standards.
+> >
+> > Reported-by: Mohammad Alhomoud <moalhomo@gmail.com>
+> > Closes: https://lore.kernel.org/wireless-regdb/CAEAEWWvOXxk=3DBu0=3DF23=
+3pDiOQh-Yg7upu4d8NrcfyY2DWPKf=3Dg@mail.gmail.com/
+> > Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+>
+> Reviewed-by: Ping-Ke Shih <pkshih@realtek.com>
+>
+> > +       # Client max is 250 mW, capped at 200 mW by 10 mW/MHz PSD at 20=
+ MHz;
+> > +       # RI117 also mandates TPC, so 3 dB less without TPC
+> > +       (5925 - 7125 @ 320), (100 mW), NO-OUTDOOR
+>
+> Not sure if you intentionally keep this unit in mW? Other rules with 3
+> dB reduction are
+> in unit of dBm. (Not really matter)
 
-In the failing resets I recorded, mac80211 passed a BSS_CHANGED_BEACON
-update for the 5 GHz interface to the driver after the firmware was
-reloaded, but before the interface was added again. The driver uploaded
-the beacon at that point. The second upload, after the interface was
-added, did not bring the beacons back. hostapd still reports the AP as
-enabled and there is no error in the kernel log. Turning the AP off and
-on helps.
+Fixed when applying.
 
-A phone still finds the network in this state and can connect, but the
-connection drops after a few seconds. With the patch, it connects and
-stays connected after 20 full resets.
 
-Full resets after which 5 GHz sent no beacons, on the same D-Link
-DIR-X1550 A1 with the driver from this tree and no client connected:
-
-without the patch   7 of 36
-with the patch      0 of 25
-
-It depends on the timing. With kernel messages on the serial console
-turned off, it did not happen in 36 resets without the patch.
-
-If you want this in the commit message, I can send a v2.
-
-Best regards,
-Christoph
+ChenYu
