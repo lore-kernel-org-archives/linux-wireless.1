@@ -1,90 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798753631;
-	b=zWeabWClSc825iMrF/Iob4NAdWpoOvh3cDUxGDnuNtCaElLw9WkyXPC9FRC7dRd9TRsm
-	 iOdgtOhwaupdICtbKI5OlqOhnzZQR0CICcQumThu1hyzJDC0TLBQT18LVFtUsLOyzzHaI
-	 tPx4DPXvg8QxLvAqrFcsElfuXqMRJwU64yR61x6AHleWYxBsVzy4XxfWTz97GicNIMLYl
-	 jykqA4ZnhbpelrIVOj9KBNgS2puudoU1bhQE8WJ2Qfa95YW/xdjjuVo60KLpSs+/vsvZy
-	 FoIGFQTPwZsRdQLT4OXX5kPzxn/MxCsI8o5/qJbhzxW1XiX/2128pa7s/hYfAv1UkTw==
+	t=1798753632;
+	b=2DxQuyNLqJQR72bGceBlWv1qBejcnWuNfZEAqgjWK+Q9fBbSDnHY9th71h/6HQk0sg+0
+	 A3HVKwAa+qU0Zgk0qZcVzJqK2uj6q3WINawv1TrmTaHPjDlE5IoAcutK1+tH6mKq+s8zL
+	 LyYeUcQ1m2/HhwFLlqGMd9DEvbzrFftlmKNTv23zE6ymkCrlHakUoeIV1bOsGdfklP7kI
+	 1cxsTjdaKroEjlGWwtviR8LzkFA47Am2WKYlz/xdAFRyMu/EHOPqlHwVtiKJJY1TDnoia
+	 4PzsqOFTFZxSaSbV10fF8RCmfzSZ+fNIhWCTBhON2anqDY10BgMdTw16rxkVfBiiyOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798753631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798753632;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vS09aWkGn8JnMz0oteXX4SAF5qPqHQubs6K489IY/dk=;
-	b=Gc19aYPfWfz8EC/DwZYvBJg9R1AXxomKgzaatFHQuI+XRlO/EgyvAO/IZh0tgjHIAZ6Z
-	 INnBlakI3wxcKIMxmTcPxnWKKj5uxGppOqtNGelDlPnCpI4Ra/Int2xZ/DYq3YlgXqFox
-	 2A55XV4Xry3dEQ86vElY3ap7G0/3j3ko+nuPFPGvGIGQzUuqR2C5bIGNPsNUcedMqCaCe
-	 HkSfcdmSuzORbaFXReu1uw4Rplmh6ob7orDDJbVpMI7o/t8PZASIDmjWn2yTQXo/6aJ7o
-	 Gy3MhH1x0qwg3poj3oHZwB2hAw+X/YYOu95vaKkJaXsJWmYR7x+hViYVF62wuqmBoiQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=qTA3seUMORwF2+c8O0TKD4GLsgLAFgVlF8W5irGLazM=;
+	b=dhcrUyDET8lfPO8jaNStBbkD7F1dsldtKEuF8bSER+8nibNBH02+tp3nrLaQz/ZpbtVk
+	 jDX5TV42TYxhB9pmCY05ASUttHwSjyMBt7dYrxj0tf07qwAYMHMHQoc/Mu3Zux/Qk9ll6
+	 dBAhoS6EI1nvYj9CEksYzSX7kQeG3zoZvJWtlrxdcMM+T6YrB6zsBzValMPxwS3LE2zx6
+	 1lzuSea6Ds5IY5eThmoNVRoy2hZIA9veWNgGXEWubjvMiIiP+K6We0bMos9Yb8V40Eoaa
+	 6ISYEBQcQOMtpTZu1w3XbkFRAXZUF07hRYpnPI4NDhuarIn7lRQbye4S0EnNUjR/a5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Fup8MF/x";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EdYkqsPl;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3E9606A685
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 21:47:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB3E9606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9727606A684
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 21:47:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9727606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fup8MF/x
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bf3f0d44e6so17235665e9.1
-        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 13:47:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EdYkqsPl
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so5853489f8f.2
+        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 13:47:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798753629; x=1799358429; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798753630; x=1799358430; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=vS09aWkGn8JnMz0oteXX4SAF5qPqHQubs6K489IY/dk=;
-        b=Fup8MF/xHtTChuW+IgwvB1JD4w6JZqixsEK44cieAsAyXxvd7qiZBsOm4zYdOLDB4Y
-         oFv+p1SJpjOY8oeVz3dY/6LG0tXaniS0jDU5nSzDE3yha64txAH6Eg5twAEsFQFlVKbv
-         DD6V6WgGS+sgM8RBty+0EOkGYvU4mo89c7RN0i3nwh5BcUI3bb+LhV5fQK83x5uc6ao0
-         iX/Sp/07XIHf2VQbOeDIqUZgiEzNaWKbW20jikBDpTjHktzxzHlLUzNuRP7gT9TxN0PP
-         nG0pqJJFqAd9gvHIv5ojFXgC1nUndTNoRsETw+j1zOZMV5ULO9VOV7XXgbpEYaP23UYT
-         BV9w==
+        bh=qTA3seUMORwF2+c8O0TKD4GLsgLAFgVlF8W5irGLazM=;
+        b=EdYkqsPlqsBhzsCaDZ/jb+MdsyKz8Zz5+S+7uduq1RajcE5OmU9IlbmMU0dOFgkbvg
+         A+qEKasipBxTi0VaHuj9wJigyEcACBEAStyySY1G5pv+GepwGf3NRGNym7vDChvD91C7
+         Jv/bRShJmoefok9qRcQz/F5VoM8buZUj0AgUDE9phtHAhmZQ40Fbpq9oTJWDWv6IUfko
+         egisyB1n4iv/swVtXe+kT1C3DrezMQyqKtt2twr4IW6NtUaFAzBe4PK4yasCu8S0+x6G
+         E+boo3HByE0skI3yekQUq2FcCP7PqTiYt9rUEXtvQ7EsBE2w0eNVhM6vTMeBtaIJ86/h
+         7++A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798753629; x=1799358429;
+        d=1e100.net; s=20260707; t=1798753630; x=1799358430;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vS09aWkGn8JnMz0oteXX4SAF5qPqHQubs6K489IY/dk=;
-        b=0rooCPGDITnU/byN58J2iHYTUnfoiEpIZwZC6voo8euI2oSuAv7PsGtB9baaP8lZ9w
-         nZgD2M7O2s1JB/+jDcwIN0cMLU3vPj7wcbYrKGFW46CSIPbhPVKJ5ZOKCvkUb2u9WJsI
-         y1pLdCBDOWHShgdsrEksi9w50Oxl8pqP2IB5zXKOsBrJBHs9PTBEUnw9ZEVfwj0+QGMI
-         eGoUS4TdqTg14XXNotICpYDeHPp2cS2h3zxn5TlMgKbVWelBawt+jgArcd+s09kHO29P
-         EcJ76cBjEo56MSCpanaVhEM6pqGMWd0OGHq0WAkEw10EWcsex8e9ikGDk9/2hl6ZdKJN
-         t1mA==
-X-Gm-Message-State: AB4q+uFCQcg0ElVcXzc9g6ey1NwmQMPTeve6V7ok4C9uRzqPOWGAtPgZ
-	G+6Gfc+dvYy/J6FEn8aMFOnOgtVvYQuhonlDtZB47qUPWaYEZ1Qffnti0MrhTjWh
-X-Gm-Gg: AZFdTZckKOjGRfcqs3wbfYQbx7bxxjenH4auvbTtRHunidCPUaojqmLHFn72FnvLXGU
-	Tsuo0mZTnzD3vH8STGZFy37QQTok65RkakIt/6eHu0+J0vKnWN2r0EeMK5wdHjSFLwa+l5ZBBhv
-	qbQ/yYEvRkarFUhInJHr9aUWse8fu0n1BhO18yvu1umD4pQXSZBVOcHvjXS+6cFWBo3ECvjCBnO
-	CrCEZqo5OOjrXjSYQbz7VBS2mTXtsIkGCUJStc9OknLy3C4febr3Jk4/8/bUmf0gXPEfmBclGio
-	MdCc70oNe4S5Ynh/ntiljAeXubj/3sLUGm22HI5Wqc2I+4ZJleV6z07tGYi9PM5AhSIRvAUoSiB
-	5bH/S7lIk6IUGwI6uB8Xu1J6RLTFklWGaa9WCFHldopQ7ngQp0gWHlo31ElqbQ7Wwo/w3QaaDUe
-	x/jR50dwHd2sxO2ZzLmlkPjVCRIIxCGdNEPaq+7P1F46FrDXcne+SoYHk/GeifjpCQK9zCKkaKg
-	wV//ll7DngLBl9DOvRshF6Rdg58sC/f9c5u8hTIuacjkjgDJTk7nLsbSxUELeYopN9QiXgumrHu
-	3BM5GgF2OWgARtuR1gSY1TLjrfuhdKu0JUitswam6U5Q9TF7LY80k0g4K1cMCSTIn8n2OCL/r7Y
-	=
-X-Received: by 2002:a05:600c:1d04:b0:4bf:41d3:7491 with SMTP id 5b1f17b1804b1-4bf41d37500mr129255665e9.11.1798753629152;
-        Thu, 31 Dec 2026 13:47:09 -0800 (PST)
+        bh=qTA3seUMORwF2+c8O0TKD4GLsgLAFgVlF8W5irGLazM=;
+        b=Ua/SB21Z9JvB5WwhWiXIlj3h1TY4Chpd2O18KPJBR82JeSbWuuSH+Upvt1vnk3OT+r
+         vgFOKylRKhKcm7pwVhbUcBCoEKjZmdUQFcX2it6cP6IHdpSGUB7OnTsUo/NslAnLGz8U
+         knUuj4zJfUjPekKYK/FEGRbMFTjuNXSh9IX3XsnfRgxdV8hVXkcLUdTqvdQbThY/hT4f
+         f4hx5tzXEX4Mhvjwj+FP8cxFbq6lkIat/TcbqHG37k16Dr+LripVXTn1qp7QWgo9RIXO
+         od3fnc+m1Ljfhyt2ekGA564G/Dl4Sa8mBNujoU3b76V5ftwbIg3KzaGPsuCmMTL9rqPk
+         Qgzw==
+X-Forwarded-Encrypted: i=1; AL+hErGtfszNgpAifxW9oC3njOOY3WYnQ3CV4oVbfTQRxvI9L2AJuOMz/w39StiVY+d+KFOEUYga9i1p1+kdjMRmGA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHnijocQ4C1dwKzmYZYe74mthZdM+OvKee9X+iZfyTpvZQdJSY
+	RbjpFzp9oy1+p/BP8w2YTMZNczI3O/firF9CrwQ/canbIyLQYqsRd+awGtepnS43
+X-Gm-Gg: AZFdTZeSPATw/Zsvu7cixO70wYm4NufXyGoXYAxxVQ6O/Fd+DYWOWSlDEtkVI+A9gxI
+	TvEa4fCIBJxzOlqk19PFcgca+ADgzm35hCfau18HEFp4mnFbiQB8nJyQbDyHTH4uprqOhYt+Edy
+	cXmPY1ACq6OzCoGwBo72SmFIC3nkECwxFEfqpDm2dzPhwaOV7am/kzmzPV8qVmJ41Iz61+8l5v1
+	HL2p+tJnMsD5+b420Jvjm+LgHjYg1UxRMS6o+uJKlVsEYidJzv+jBlicxDqdXZl7vfCh6696gQA
+	n7aS38cDQHZIDkGgiSMnzhInSI7+dZ7LdeFOitA2zbv8dg0KAW76zq06yFXFGpIEl6vFJhfSkXg
+	17JZHRXalN+SeKdqPbnTLr/XZEnltCV7Mrw9spg4X3aNbxnSLMbYcOlCLST/2pbbTl+p4IQpyp5
+	sDmhckGyFma47lkknmHcZc1XJppqMeLrtZnagNj6SUhh0MPmvr71O/lHnaY86bjJxsuEFwIZhYc
+	QFiSnmMv74NC881xncoSu/Ef6vZaGLjt0mjCu0kVdoZ9Z3EUECZbn1/tlR0MOludHslNJbB72Hj
+	+7k/muoQ8JLmPkIhl3QWr5IX2xuQLo+oxUU7fMwqprpzOqKWLYYRnCSEcpZKatVw1BKa4dc1GeI
+	LE4LfjHMef5B76LnJlfg/
+X-Received: by 2002:a05:600d:8:b0:4bd:b2e4:9892 with SMTP id 5b1f17b1804b1-4bdcf85ea62mr386020615e9.2.1798753630216;
+        Thu, 31 Dec 2026 13:47:10 -0800 (PST)
 Received: from archlinux.tail29d403.ts.net ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm1143784795e9.3.2026.12.31.13.47.08
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm1143784795e9.3.2026.12.31.13.47.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 13:47:08 -0800 (PST)
+        Thu, 31 Dec 2026 13:47:09 -0800 (PST)
 From: =?UTF-8?q?Orkun=20Emin=20Sar=C4=B1?= <sariorkunemin@gmail.com>
-To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Cc: linux-wireless@vger.kernel.org
-Subject: wifi: iwlwifi: mld: beacon protection report reads past the first RB with split RX
-Date: Fri,  1 Jan 2027 00:47:05 +0300
-Message-ID: <20261231214706.2660641-2-sariorkunemin@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Sean Wang <sean.wang@mediatek.com>,
+	Devin Wittmayer <lucid_duck@justthetip.ca>,
+	linux-wireless@vger.kernel.org,
+	linux-mediatek@lists.infradead.org
+Subject: wifi: mt76: mt7925: reorder buffer can hold frames of a removed MLO link
+Date: Fri,  1 Jan 2027 00:47:06 +0300
+Message-ID: <20261231214706.2660641-3-sariorkunemin@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261231214706.2660641-1-sariorkunemin@gmail.com>
 References: <20261231214706.2660641-1-sariorkunemin@gmail.com>
@@ -102,29 +107,26 @@ Content-Transfer-Encoding: 8bit
 
 Hi,
 
-From reading the code (no reproducer, I don't know whether the firmware
-forwards such frames): with split RX buffers, iwl_mld_rx_mgmt_prot()
-treats hdr[0..mpdu_len) as contiguous.
+From reading the code (not reproduced): for MLO, status->wcid of an RX
+frame is the per-link wcid (mt792x_mac.c:145-147), and the frame can be
+parked in the default wcid's reorder buffer (agg-rx.c:186-188).
+mt7925_mac_sta_remove_links() (main.c:1661-1672) frees the link wcid
+with kfree_rcu() but doesn't drain the reorder buffer, and the BA
+session survives the link change. When the parked frames are released
+later (reorder timeout, next in-order frame or BAR),
+mt76_check_ccmp_pn() and mt76_rx_convert() use the freed wcid
+(mac80211.c:1432-1472).
 
-iwl_mld_rx_mpdu() checks mpdu_len against iwl_rx_packet_payload_len(),
-which covers all RBs of a split packet, but hdr points into the first
-RB only. iwl_mld_build_rx_skb() handles the split case with
-iwl_rxb_add_frags(), but iwl_mld_rx_crypto() calls
-iwl_mld_rx_mgmt_prot() with the raw hdr and mpdu_len before that. For an
-unprotected beacon that fails BIP (unknown key ID, bad MIC or replay)
-and is larger than what fits in the first 2K RB (about 1976 bytes):
+An AP can arrange this by leaving a sequence number hole on a non-default
+link and then removing that link (ML reconfiguration or TTLM). Whether
+the free happens inside the reorder window depends on RCU timing, and
+newer firmware answers BARs itself, so the practical impact may be low.
+Devin's pending "wifi: mt76: mt7925: reorder RX frames for firmware
+block ack sessions" (v2, 27.12) would start the driver reordering for
+firmware sessions as well, so frames would end up in the reorder buffer
+more often; adding Devin to Cc.
 
-- the MMIE key_id is read at frame + mpdu_len - icv_len (rx.c:2546-2552);
-- cfg80211_rx_unprot_mlme_mgmt(..., hdr, mpdu_len) (rx.c:2573-2576)
-  copies mpdu_len bytes from hdr into NL80211_CMD_UNPROT_BEACON on the
-  MLME multicast group, i.e. up to a few hundred bytes after the first RB.
-
-Split RBs are enabled by default for mld (fw.c:460, mld.c:379). The
-relevant commits seem to be f2275822cb ("build fragmented SKBs for split
-RX packets") together with the split/2K RB enablement.
-
-I didn't send a patch because the fix probably needs the length of the
-first RB in this path, or the report to be made from the built skb.
+ba19a2575b fixed the same class for rx_amsdu.
 
 Assisted-by: Claude:claude-opus-5-5
 
