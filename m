@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798703043;
-	b=Pye80CeErMXGth0kxVY2DWMBTXp3//0P624JJbptJGFDgNAePSRCGsfCx4alG6qMjPeE
-	 6uV3B0ol/nWXe0XStoGbECZabmCxNREqum83AsCJPykaDG32u6qrChczY2puNU6fXcae/
-	 P6duLXhdxs41zKhVlplfFCJVeCVcDAkPcU7P7GLmSEb6wkXyM8KLhVFQjNOc6GL1IlWpP
-	 K9OFkXGIyXaokTBYq57PpdHMb8uTfXnrGssq7O9GfH7ZvpmVYid4widg8XZdl/YF0Q6WB
-	 Vh0Dni8OizJBCrvGHbsDkk8ETzRhrrixBxgX6pYdoTiFW2W2HHFeANBIFYjgHXqR2Sg==
+	t=1798703229;
+	b=C4nVwEulBPumWUHhZiEjQur4WQEUuwDXWrRnhp7aY8DZ78y5O0xIMe2JeVbvGnFfF9jK
+	 hnvmvGIjfv8yugzT/G85FoVNqogB+7WAosPhA9PDB6l9QY1u/wyBMQ9l2B0KXFE8QSqf+
+	 pk20z4dQWaCmX5azorgj0X6l1cj7NsfJQi/fBxE/XPEWXoFeA1briUatSAUEn3yfJSDm3
+	 peZDpLZ8/eURREb/ajcAO80kGpdFlLyIeretO002xdE7hAE825c88KbxEtPGXcIANcvy7
+	 7hSc0YbVAsQD86WaWcW8yFJcIDm1ce4iIHr0Q2QMBPLCZXwuMbDfZpgAdVThQgS6fHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798703043;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:x-originating-ip:Content-Type:MIME-Version;
-	bh=hSQk5RhBPHj9jp+8kx6HZvE22pvv68i1aTBlpk4vjDg=;
-	b=Ov2wQkaM26nc9Q7mezG32aSUrkczRhhzifvKQCuBGmAR1smxKvl7bARpGpAI0ZZ8LrHo
-	 fCouibhUabmNlENPZ0Ivh/BXYRHbYyDTQWF+OhWCQKCVtx/iqLrb8qMhHCdnZl3q3C7q2
-	 lOFZdAUnV+pe58546PkEvXlgk3c5yL9HSr7HM4fEUmDgv8COWMS2lYva1A52X0a8B1D29
-	 Pe441oLS0TsG9p1sInWnyeoVejXP+l0ZZiTGWKv1MUuRkaW7BZH3gaxW6j1sbu9o8Z+cp
-	 nnrSeeikB0dnLkurXslYnWil4kGTp59WYe+KDjZckjT5qBBVZ/g7ZtklM/a3ZcnN9bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798703229;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RXM9YzUWk2F22/+bZ4QM8Mc7JGRlpnktTSQwwhXYijQ=;
+	b=PsqAfxO3M6AzqEpwTffOKTgG7PPPzI5VVo3JpAD4rdZUI6/WEK0qqoRkyuAGidP9YF6k
+	 Qr/br3Sv9mM00jAmVqSTNx7krj4Dw2WVDKQZdWchAujQbRucpSyamAq1uBZuEKNRTNl3i
+	 va7yeaVIo0K2yFUS+Rj8s11nGtqhkyWQdMDM4r2EMVC1qZG86a9dK1RGu8WpFHwmaE53F
+	 HUEp2hwAdnCC5DRUleZAltDMz/xF0yxbUrhKRvuFPmodpxmqe7AZ2yDocKUEgmKqiJd2T
+	 3ZR0cGx6k8pgIQVHOcTMasD0ZLKHN6pyW4qEhmO7wIaYBwvu8bQDNC3W2BKUlmc7rKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=PkO8cr+v;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dmarc=pass header.from=jaeyeong.cc;
+	spf=pass smtp.mailfrom=jaeyeong.cc;
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b="H/oazQ6F";
+	arc=none smtp.remote-ip=185.70.43.20
+Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D324F606A31F
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 07:44:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D324F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF13606A683
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 07:47:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF13606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=PkO8cr+v
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BV7hvpzF657148, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798703037; bh=hSQk5RhBPHj9jp+8kx6HZvE22pvv68i1aTBlpk4vjDg=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:MIME-Version;
-	b=PkO8cr+vswziDHl7LOqwYGmuHudBTiKuqEbCYdK1HDMqza3Gmu5mgV9mNRhwu9tEn
-	 /ZX/zv8S8H77R5NECCieLP6S8+92x1XHR22CHLwbtspy7WckYoCGt+l5+kPPc5RspL
-	 mHbq6x8pOUR1Y77/DYn1r1Vc04goxVx/4NDb8dmDrVKqMobmLfaRXBOOGvK3BPXq8U
-	 4IBVZfGRpz27L+vDLEXjqvhtRktpDi57er176QSxZwUJgQxOeUBjPJaD1IDSImL3UB
-	 hC5RaAUG/R534AhkpTEfgmq3r+OTJ1WcbIrB8TnV+020WV3lTNj1u+nGBjSrnvV0VA
-	 qXPWnj0ZR1fMw==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BV7hvpzF657148
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 31 Dec 2026 15:43:57 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 31 Dec 2026 15:43:57 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 31 Dec 2026 15:43:56 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Thu, 31 Dec 2026 15:43:56 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Michael Bentlage <Michael.Bentlage@web.de>, "kornel11051986@gmail.com"
-	<kornel11051986@gmail.com>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Subject: RE: [BUG] rtw89: 8852b: 5 GHz TX power drops ~8 dB after every scan
- until driver reload
-Thread-Topic: [BUG] rtw89: 8852b: 5 GHz TX power drops ~8 dB after every scan
- until driver reload
-Thread-Index: AQHdlnxlBXCtNOquMEWJZqyW6djrErdyG4eAgASrE8A=
-Date: Thu, 31 Dec 2026 07:43:56 +0000
-Message-ID: <0fbe5dafdb2e4909a2caaed754e272af@realtek.com>
-References: <e946d888-7ebc-4c4f-8855-441782108491@gmail.com>
- <d47b565a-9c13-479c-aff5-f8121c2c8ddd@web.de>
-In-Reply-To: <d47b565a-9c13-479c-aff5-f8121c2c8ddd@web.de>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-X-MS-Has-Attach: yes
-Content-Type: multipart/mixed;
-	boundary="_002_0fbe5dafdb2e4909a2caaed754e272afrealtekcom_"
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=H/oazQ6F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
+	s=protonmail2; t=1798703226; x=1798962426;
+	bh=RXM9YzUWk2F22/+bZ4QM8Mc7JGRlpnktTSQwwhXYijQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=H/oazQ6FrENZCz1wMeaM7fbHkdyHgzKvQbnozNgzIMiuxN1U2o7chZkGZkRUr/CRK
+	 +TTjxYfGgcljr12UtThogEnW5Zlg7+asZqliw5fPKQjyJDDaztDI9rC/NGRpKO4KUv
+	 D9d2p29/OqFepVnuUflv+IQK2bt88/R9O4CB2TCd1hEXCjh4j6sJ8tChVTHRlRx9vC
+	 +YF1G6B3vxTP8foiF8u5Vtnm6dp1dGxew5dLHzVe7LlAKf+bb9CMnHJzVbccn+J04T
+	 eKrmRNkFJTEsKi4KCvw2W+CXX/BXjlLcjVpeHmbmJb3ukRXLrpcGK0cnhN+hw5xt7c
+	 GdrOLkYmp6SbQ==
+Date: Thu, 31 Dec 2026 07:47:03 +0000
+To: linux-wireless@vger.kernel.org
+From: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: Ping-Ke Shih <pkshih@realtek.com>
+Subject: [PATCH v4] wifi: rtw89: release PNO packet offloads on setup failure
+Message-ID: <20261231.rtw89-pno.v4.85b1892bb23c8864@jaeyeong.cc>
+Feedback-ID: 177356447:user:proton
+X-Pm-Message-ID: 6a10bfb60d213dfab3b994d3ea84bd5257a06bb9
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -88,175 +61,94 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
---_002_0fbe5dafdb2e4909a2caaed754e272afrealtekcom_
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+PNO setup can allocate wildcard and per-match packet-offload IDs before
+a later allocation or channel-list command fails. The wildcard-helper,
+probe-request allocation and channel-list failure paths return without
+releasing the IDs already allocated. Per-match list entries can remain
+allocated too, and subsequent setup can lose track of these resources.
 
-TWljaGFlbCBCZW50bGFnZSA8TWljaGFlbC5CZW50bGFnZUB3ZWIuZGU+IHdyb3RlOg0KPiBIaSBQ
-aW5nLUtlLCBoaSBLb3JuZWwsDQo+IA0KPiBJIGNhbiByZXByb2R1Y2UgdGhlIHR4YWdjX29mZnNl
-dCBmcmVlemUgYWZ0ZXIgYSBzY2FuIG9uIG15DQo+IFJUTDg4NTJCRSBbMTBlYzpiODUyXSAoUkZF
-IDEsIENWIDEpLA0KPiBrZXJuZWwgNy4zLjExLXplbjEgd2l0aCB0aGUgdW5tb2RpZmllZCBkcml2
-ZXIsIGZ3IDAuMjkuMjkuMTkgcm9sbGJhY2sNCj4gKGxpbnV4LWZpcm13YXJlIDIwMjYxMjI0KSwg
-RlJJVFohQm94IEFQLCBjaGFubmVsIDEwMCwgODAgTUh6LCBzaWduYWwNCj4gYXJvdW5kIC03NyBk
-Qm0uDQo+IA0KPiBEcml2ZXIgcmVsb2FkZWQgYmVmb3JlIGVhY2ggcnVuLCBCU1NJRCBsb2NrZWQs
-IGlwZXJmMyBUQ1AgdXBsb2FkOg0KPiANCj4gcnVuICBldmVudCAgICAgICAgIHR4YWdjX29mZnNl
-dCBhZnRlciAgICB1cGxvYWQgYmVmb3JlIC0+IGFmdGVyDQo+IDEgICAgZm9yY2VkIHNjYW4gICAt
-NjQgLyAtNjQsIGNvbnN0YW50ICAgMTA0IC0+IDE3IE1iaXQvcw0KPiAyICAgIG5vIHNjYW4gICAg
-ICAgdmFyaWVzICAgICAgICAgICAgICAgIDEwMSAtPiAxMDQgTWJpdC9zDQo+IDMgICAgbm8gc2Nh
-biAgICAgICB2YXJpZXMgICAgICAgICAgICAgICAgMTAyIC0+IDkyIE1iaXQvcw0KPiA0ICAgIGZv
-cmNlZCBzY2FuICAgLTY0IC8gLTY0LCBjb25zdGFudCAgIDM1IC0+IDUgTWJpdC9zDQo+IA0KPiBC
-ZWZvcmUgZWFjaCBzY2FuLCB0eGFnY19vZmZzZXQgd2FzIHZhcnlpbmcgb24gYm90aCBwYXRocy4g
-SW4gYm90aA0KPiBzY2FuIHJ1bnMsIHR4YWdjX29mZnNldCByZW1haW5lZCBhdCAtNjQgb24gYm90
-aCBwYXRocyBmb3IgdGhlIHJlc3QNCj4gb2YgdGhlIHJ1biAoYWJvdXQgMjUgc2Vjb25kcykuDQo+
-IA0KPiBSdW4gNCB3YXMgc2xvd2VyIG92ZXJhbGwsIEkgZG9uJ3Qga25vdyB3aHkuDQo+IA0KPiBN
-eSBub3JtYWwgY29ubmVjdGlvbiB3YXMgYWxyZWFkeSBpbiB0aGlzIHN0YXRlIGJlZm9yZSB0aGUg
-dGVzdA0KPiAoLTY0IC8gLTY0LCAxNyBNYml0L3MpLiBOZXR3b3JrTWFuYWdlciBjb25maWd1cmVz
-IGJnc2NhbiB3aXRoDQo+IHNpbXBsZTozMDotNzA6ODY0MDAgaGVyZSwgc28gYXQgbXkgdXN1YWwg
-c2lnbmFsIGxldmVsIEkgd291bGQNCj4gZXhwZWN0IHRoZSBpc3N1ZSB0byBvY2N1ciBzaG9ydGx5
-IGFmdGVyIGNvbm5lY3RpbmcuDQoNCldlIGZvdW5kIGZsYXcgaW4gVFNTSSBjb2RlLiBQbGVhc2Ug
-YXBwbHkgYXR0YWNoZWQgcGF0Y2ggYW5kIHRlc3QNCmlmIGl0IGNhbiBoZWxwLg0KDQpQaW5nLUtl
-DQoNCg0K
+Release the packet list from a common error path in
+rtw89_pno_scan_offload(), covering both probe-request preparation and
+channel-list setup failures. Remove the releases from the lower-level
+probe-request helper so its caller owns cleanup, as in normal hardware
+scan. Keep the local skb and unlinked info cleanup in the helper.
 
---_002_0fbe5dafdb2e4909a2caaed754e272afrealtekcom_
-Content-Type: application/octet-stream;
-	name="20261231_00_8852b_tssi-scan.patch"
-Content-Description: 20261231_00_8852b_tssi-scan.patch
-Content-Disposition: attachment;
-	filename="20261231_00_8852b_tssi-scan.patch"; size=7356;
-	creation-date="Thu, 31 Dec 2026 07:42:56 GMT";
-	modification-date="Thu, 31 Dec 2026 07:42:15 GMT"
-Content-Transfer-Encoding: base64
+This issue was found with static analysis.
 
-Y29tbWl0IDZkMjU5YjNkODI2MDczODQwYTgxNjM0MjQwYjRiMzZlM2YzYWMyNGQKQXV0aG9yOiBa
-b25nLVpoZSBZYW5nIDxrZXZpbl95YW5nQHJlYWx0ZWsuY29tPgpEYXRlOiAgIFdlZCBEZWMgMzAg
-MTU6MTc6NDMgMjAyNiArMDgwMAoKICAgIHdpZmk6IHJ0dzg5OiA4ODUyYjogZml4IFRTU0kgdHJh
-Y2tpbmcgYWZ0ZXIgc2NhbgogICAgCiAgICBSVEw4ODUyQiBUU1NJIHRyYWNraW5nIG1pZ2h0IGJl
-IHByb2JsZW1hdGljIGFmdGVyIHNjYW4gYW5kIGxlYXZlIFRYIHBvd2VyCiAgICBhdCB0aGUgd3Jv
-bmcgbGV2ZWwuIFR3ZWFrIFRTU0kgaGFuZGxpbmcgZm9yIHNjYW4gc3RhcnQvZW5kLiBBdCBzY2Fu
-IHN0YXJ0LAogICAgZGlzYWJsZSBUU1NJLiBBdCBzY2FuIGVuZCwgcmVzdW1lIFRTU0kgd2l0aCBh
-bGlnbm1lbnQgY2FsaWJyYXRpb24gYmFja3VwLgogICAgVGhlbiwgVFNTSSB0cmFja2luZyBjYW4g
-cmVzdG9yZSBub3JtYWwgVFggcG93ZXIgbGV2ZWwuCiAgICAKICAgIFNpZ25lZC1vZmYtYnk6IFpv
-bmctWmhlIFlhbmcgPGtldmluX3lhbmdAcmVhbHRlay5jb20+CiAgICBTaWduZWQtb2ZmLWJ5OiBQ
-aW5nLUtlIFNoaWggPHBrc2hpaEByZWFsdGVrLmNvbT4KCmRpZmYgLS1naXQgYS9kcml2ZXJzL25l
-dC93aXJlbGVzcy9yZWFsdGVrL3J0dzg5L3J0dzg4NTJiX3Jmay5jIGIvZHJpdmVycy9uZXQvd2ly
-ZWxlc3MvcmVhbHRlay9ydHc4OS9ydHc4ODUyYl9yZmsuYwppbmRleCAzYWJiZTVlN2IyMmUuLmM3
-NzVhOWI0ZGQyOCAxMDA2NDQKLS0tIGEvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4
-OS9ydHc4ODUyYl9yZmsuYworKysgYi9kcml2ZXJzL25ldC93aXJlbGVzcy9yZWFsdGVrL3J0dzg5
-L3J0dzg4NTJiX3Jmay5jCkBAIC0zMDQyLDYgKzMwNDIsMzUgQEAgc3RhdGljIHZvaWQgX3Rzc2lf
-c2V0X3R4YWdjX29mZnNldF9tdl9hdmcoc3RydWN0IHJ0dzg5X2RldiAqcnR3ZGV2LAogCQlydHc4
-OV9waHlfd3JpdGUzMl9tYXNrKHJ0d2RldiwgUl9QMV9UU1NJX01WX0FWRywgQl9QMV9SRkNUTV9E
-RUwsIDB4MDEwKTsKIH0KIAorc3RhdGljCit2b2lkIF90c3NpX2VuYWJsZV9jdHJsKHN0cnVjdCBy
-dHc4OV9kZXYgKnJ0d2RldiwgZW51bSBydHc4OV9waHlfaWR4IHBoeSwKKwkJICAgICAgIGVudW0g
-cnR3ODlfcmZfcGF0aCBwYXRoKQoreworCWlmIChwYXRoID09IFJGX1BBVEhfQSkgeworCQlydHc4
-OV9waHlfd3JpdGUzMl9tYXNrKHJ0d2RldiwgUl9QMF9UU1NJX01WX0FWRywKKwkJCQkgICAgICAg
-Ql9QMF9UU1NJX01WX0NMUiwgMHgwKTsKKwkJcnR3ODlfcGh5X3dyaXRlMzJfbWFzayhydHdkZXYs
-IFJfUDBfVFNTSV9BVkcsCisJCQkJICAgICAgIEJfUDBfVFNTSV9FTiwgMHgwKTsKKwkJcnR3ODlf
-cGh5X3dyaXRlMzJfbWFzayhydHdkZXYsIFJfUDBfVFNTSV9BVkcsCisJCQkJICAgICAgIEJfUDBf
-VFNTSV9FTiwgMHgxKTsKKwkJcnR3ODlfd3JpdGVfcmYocnR3ZGV2LCBwYXRoLCBSUl9UWEdBX1Yx
-LAorCQkJICAgICAgIFJSX1RYR0FfVjFfVFJLX0VOLCAweDEpOworCQlydHc4OV9waHlfd3JpdGUz
-Ml9tYXNrKHJ0d2RldiwgUl9QMF9UU1NJX1RSSywKKwkJCQkgICAgICAgQl9QMF9UU1NJX1JGQywg
-MHgzKTsKKwl9IGVsc2UgeworCQlydHc4OV9waHlfd3JpdGUzMl9tYXNrKHJ0d2RldiwgUl9QMV9U
-U1NJX01WX0FWRywKKwkJCQkgICAgICAgQl9QMV9UU1NJX01WX0NMUiwgMHgwKTsKKwkJcnR3ODlf
-cGh5X3dyaXRlMzJfbWFzayhydHdkZXYsIFJfUDFfVFNTSV9BVkcsCisJCQkJICAgICAgIEJfUDFf
-VFNTSV9FTiwgMHgwKTsKKwkJcnR3ODlfcGh5X3dyaXRlMzJfbWFzayhydHdkZXYsIFJfUDFfVFNT
-SV9BVkcsCisJCQkJICAgICAgIEJfUDFfVFNTSV9FTiwgMHgxKTsKKwkJcnR3ODlfd3JpdGVfcmYo
-cnR3ZGV2LCBwYXRoLCBSUl9UWEdBX1YxLAorCQkJICAgICAgIFJSX1RYR0FfVjFfVFJLX0VOLCAw
-eDEpOworCQlydHc4OV9waHlfd3JpdGUzMl9tYXNrKHJ0d2RldiwgUl9QMV9UU1NJX1RSSywKKwkJ
-CQkgICAgICAgQl9QMV9UU1NJX1JGQywgMHgzKTsKKwl9Cit9CisKIHN0YXRpYyB2b2lkIF90c3Np
-X2VuYWJsZShzdHJ1Y3QgcnR3ODlfZGV2ICpydHdkZXYsIGVudW0gcnR3ODlfcGh5X2lkeCBwaHkp
-CiB7CiAJdTggaTsKQEAgLTMwNTAsNTEgKzMwNzksMTMgQEAgc3RhdGljIHZvaWQgX3Rzc2lfZW5h
-YmxlKHN0cnVjdCBydHc4OV9kZXYgKnJ0d2RldiwgZW51bSBydHc4OV9waHlfaWR4IHBoeSkKIAkJ
-X3Rzc2lfc2V0X3Rzc2lfdHJhY2socnR3ZGV2LCBwaHksIGkpOwogCQlfdHNzaV9zZXRfdHhhZ2Nf
-b2Zmc2V0X212X2F2ZyhydHdkZXYsIHBoeSwgaSk7CiAKLQkJaWYgKGkgPT0gUkZfUEFUSF9BKSB7
-Ci0JCQlydHc4OV9waHlfd3JpdGUzMl9tYXNrKHJ0d2RldiwgUl9QMF9UU1NJX01WX0FWRywKLQkJ
-CQkJICAgICAgIEJfUDBfVFNTSV9NVl9DTFIsIDB4MCk7Ci0JCQlydHc4OV9waHlfd3JpdGUzMl9t
-YXNrKHJ0d2RldiwgUl9QMF9UU1NJX0FWRywKLQkJCQkJICAgICAgIEJfUDBfVFNTSV9FTiwgMHgw
-KTsKLQkJCXJ0dzg5X3BoeV93cml0ZTMyX21hc2socnR3ZGV2LCBSX1AwX1RTU0lfQVZHLAotCQkJ
-CQkgICAgICAgQl9QMF9UU1NJX0VOLCAweDEpOwotCQkJcnR3ODlfd3JpdGVfcmYocnR3ZGV2LCBp
-LCBSUl9UWEdBX1YxLAotCQkJCSAgICAgICBSUl9UWEdBX1YxX1RSS19FTiwgMHgxKTsKLQkJCXJ0
-dzg5X3BoeV93cml0ZTMyX21hc2socnR3ZGV2LCBSX1AwX1RTU0lfVFJLLAotCQkJCQkgICAgICAg
-Ql9QMF9UU1NJX1JGQywgMHgzKTsKLQotCQkJcnR3ODlfcGh5X3dyaXRlMzJfbWFzayhydHdkZXYs
-IFJfUDBfVFNTSV9UUkssCi0JCQkJCSAgICAgICBCX1AwX1RTU0lfT0ZULCAweGMwKTsKLQkJCXJ0
-dzg5X3BoeV93cml0ZTMyX21hc2socnR3ZGV2LCBSX1AwX1RTU0lfVFJLLAotCQkJCQkgICAgICAg
-Ql9QMF9UU1NJX09GVF9FTiwgMHgwKTsKLQkJCXJ0dzg5X3BoeV93cml0ZTMyX21hc2socnR3ZGV2
-LCBSX1AwX1RTU0lfVFJLLAotCQkJCQkgICAgICAgQl9QMF9UU1NJX09GVF9FTiwgMHgxKTsKLQot
-CQkJcnR3ZGV2LT5pc190c3NpX21vZGVbUkZfUEFUSF9BXSA9IHRydWU7Ci0JCX0gZWxzZSB7Ci0J
-CQlydHc4OV9waHlfd3JpdGUzMl9tYXNrKHJ0d2RldiwgUl9QMV9UU1NJX01WX0FWRywKLQkJCQkJ
-ICAgICAgIEJfUDFfVFNTSV9NVl9DTFIsIDB4MCk7Ci0JCQlydHc4OV9waHlfd3JpdGUzMl9tYXNr
-KHJ0d2RldiwgUl9QMV9UU1NJX0FWRywKLQkJCQkJICAgICAgIEJfUDFfVFNTSV9FTiwgMHgwKTsK
-LQkJCXJ0dzg5X3BoeV93cml0ZTMyX21hc2socnR3ZGV2LCBSX1AxX1RTU0lfQVZHLAotCQkJCQkg
-ICAgICAgQl9QMV9UU1NJX0VOLCAweDEpOwotCQkJcnR3ODlfd3JpdGVfcmYocnR3ZGV2LCBpLCBS
-Ul9UWEdBX1YxLAotCQkJCSAgICAgICBSUl9UWEdBX1YxX1RSS19FTiwgMHgxKTsKLQkJCXJ0dzg5
-X3BoeV93cml0ZTMyX21hc2socnR3ZGV2LCBSX1AxX1RTU0lfVFJLLAotCQkJCQkgICAgICAgQl9Q
-MV9UU1NJX1JGQywgMHgzKTsKLQotCQkJcnR3ODlfcGh5X3dyaXRlMzJfbWFzayhydHdkZXYsIFJf
-UDFfVFNTSV9UUkssCi0JCQkJCSAgICAgICBCX1AxX1RTU0lfT0ZULCAweGMwKTsKLQkJCXJ0dzg5
-X3BoeV93cml0ZTMyX21hc2socnR3ZGV2LCBSX1AxX1RTU0lfVFJLLAotCQkJCQkgICAgICAgQl9Q
-MV9UU1NJX09GVF9FTiwgMHgwKTsKLQkJCXJ0dzg5X3BoeV93cml0ZTMyX21hc2socnR3ZGV2LCBS
-X1AxX1RTU0lfVFJLLAotCQkJCQkgICAgICAgQl9QMV9UU1NJX09GVF9FTiwgMHgxKTsKLQotCQkJ
-cnR3ZGV2LT5pc190c3NpX21vZGVbUkZfUEFUSF9CXSA9IHRydWU7Ci0JCX0KKwkJX3Rzc2lfZW5h
-YmxlX2N0cmwocnR3ZGV2LCBwaHksIGkpOworCQlydHdkZXYtPmlzX3Rzc2lfbW9kZVtpXSA9IHRy
-dWU7CiAJfQogfQogCi1zdGF0aWMgdm9pZCBfdHNzaV9kaXNhYmxlKHN0cnVjdCBydHc4OV9kZXYg
-KnJ0d2RldiwgZW51bSBydHc4OV9waHlfaWR4IHBoeSkKK3N0YXRpYwordm9pZCBfdHNzaV9kaXNh
-YmxlX2N0cmwoc3RydWN0IHJ0dzg5X2RldiAqcnR3ZGV2LCBlbnVtIHJ0dzg5X3BoeV9pZHggcGh5
-KQogewogCXJ0dzg5X3BoeV93cml0ZTMyX21hc2socnR3ZGV2LCBSX1AwX1RTU0lfQVZHLCBCX1Aw
-X1RTU0lfRU4sIDB4MCk7CiAJcnR3ODlfcGh5X3dyaXRlMzJfbWFzayhydHdkZXYsIFJfUDBfVFNT
-SV9UUkssIEJfUDBfVFNTSV9SRkMsIDB4MSk7CkBAIC0zMTAyLDYgKzMwOTMsMTEgQEAgc3RhdGlj
-IHZvaWQgX3Rzc2lfZGlzYWJsZShzdHJ1Y3QgcnR3ODlfZGV2ICpydHdkZXYsIGVudW0gcnR3ODlf
-cGh5X2lkeCBwaHkpCiAJcnR3ODlfcGh5X3dyaXRlMzJfbWFzayhydHdkZXYsIFJfUDFfVFNTSV9B
-VkcsIEJfUDFfVFNTSV9FTiwgMHgwKTsKIAlydHc4OV9waHlfd3JpdGUzMl9tYXNrKHJ0d2Rldiwg
-Ul9QMV9UU1NJX1RSSywgQl9QMV9UU1NJX1JGQywgMHgxKTsKIAlydHc4OV9waHlfd3JpdGUzMl9t
-YXNrKHJ0d2RldiwgUl9QMV9UU1NJX01WX0FWRywgQl9QMV9UU1NJX01WX0NMUiwgMHgxKTsKK30K
-Kworc3RhdGljIHZvaWQgX3Rzc2lfZGlzYWJsZShzdHJ1Y3QgcnR3ODlfZGV2ICpydHdkZXYsIGVu
-dW0gcnR3ODlfcGh5X2lkeCBwaHkpCit7CisJX3Rzc2lfZGlzYWJsZV9jdHJsKHJ0d2RldiwgcGh5
-KTsKIAogCXJ0d2Rldi0+aXNfdHNzaV9tb2RlW1JGX1BBVEhfQV0gPSBmYWxzZTsKIAlydHdkZXYt
-PmlzX3Rzc2lfbW9kZVtSRl9QQVRIX0JdID0gZmFsc2U7CkBAIC0zOTAyLDM2ICszODk4LDMwIEBA
-IHN0YXRpYyB2b2lkIHJ0dzg4NTJiX3Rzc2lfZGVmYXVsdF90eGFnYyhzdHJ1Y3QgcnR3ODlfZGV2
-ICpydHdkZXYsCiAJcnR3ODlfZGVidWcocnR3ZGV2LCBSVFc4OV9EQkdfUkZLLCAiPT09PT09PiAl
-cyAgIGNoPSVkXG4iLAogCQkgICAgX19mdW5jX18sIGNoYW5uZWwpOwogCi0JaWYgKGVuYWJsZSkg
-ewotCQlpZiAoIXJ0d2Rldi0+aXNfdHNzaV9tb2RlW1JGX1BBVEhfQV0gJiYgIXJ0d2Rldi0+aXNf
-dHNzaV9tb2RlW1JGX1BBVEhfQl0pCi0JCQlydHc4ODUyYl90c3NpKHJ0d2RldiwgcGh5LCB0cnVl
-LCBjaGFuY3R4X2lkeCk7CisJaWYgKCFydHdkZXYtPmlzX3Rzc2lfbW9kZVtSRl9QQVRIX0FdICYm
-ICFydHdkZXYtPmlzX3Rzc2lfbW9kZVtSRl9QQVRIX0JdKQogCQlyZXR1cm47Ci0JfQotCi0JcnR3
-ODlfZGVidWcocnR3ZGV2LCBSVFc4OV9EQkdfUkZLLAotCQkgICAgIj09PT09PT4lcyAxIFNDQU5f
-RU5EIFNldCAweDU4MThbNzowXT0weCV4IDB4NzgxOFs3OjBdPTB4JXhcbiIsCi0JCSAgICBfX2Z1
-bmNfXywKLQkJICAgIHJ0dzg5X3BoeV9yZWFkMzJfbWFzayhydHdkZXYsIFJfUDBfVFNTSV9UUkss
-IEJfUDBfVFNTSV9PRlQpLAotCQkgICAgcnR3ODlfcGh5X3JlYWQzMl9tYXNrKHJ0d2RldiwgUl9Q
-MV9UU1NJX1RSSywgQl9QMV9UU1NJX09GVCkpOwotCi0JcnR3ODlfcGh5X3dyaXRlMzJfbWFzayhy
-dHdkZXYsIFJfUDBfVFNTSV9UUkssIEJfUDBfVFNTSV9PRlQsIDB4YzApOwotCXJ0dzg5X3BoeV93
-cml0ZTMyX21hc2socnR3ZGV2LCBSX1AxX1RTU0lfVFJLLCBCX1AxX1RTU0lfT0ZULCAgMHhjMCk7
-Ci0JcnR3ODlfcGh5X3dyaXRlMzJfbWFzayhydHdkZXYsIFJfUDBfVFNTSV9UUkssIEJfUDBfVFNT
-SV9PRlRfRU4sIDB4MCk7Ci0JcnR3ODlfcGh5X3dyaXRlMzJfbWFzayhydHdkZXYsIFJfUDBfVFNT
-SV9UUkssIEJfUDBfVFNTSV9PRlRfRU4sIDB4MSk7Ci0JcnR3ODlfcGh5X3dyaXRlMzJfbWFzayhy
-dHdkZXYsIFJfUDFfVFNTSV9UUkssIEJfUDFfVFNTSV9PRlRfRU4sIDB4MCk7Ci0JcnR3ODlfcGh5
-X3dyaXRlMzJfbWFzayhydHdkZXYsIFJfUDFfVFNTSV9UUkssIEJfUDFfVFNTSV9PRlRfRU4sIDB4
-MSk7Ci0KLQlfdHNzaV9hbGltZW50a19kb25lKHJ0d2RldiwgcGh5LCBSRl9QQVRIX0EsIGNoYW4p
-OwotCV90c3NpX2FsaW1lbnRrX2RvbmUocnR3ZGV2LCBwaHksIFJGX1BBVEhfQiwgY2hhbik7CiAK
-LQlydHc4OV9kZWJ1ZyhydHdkZXYsIFJUVzg5X0RCR19SRkssCi0JCSAgICAiPT09PT09PiVzIDIg
-U0NBTl9FTkQgU2V0IDB4NTgxOFs3OjBdPTB4JXggMHg3ODE4Wzc6MF09MHgleFxuIiwKLQkJICAg
-IF9fZnVuY19fLAotCQkgICAgcnR3ODlfcGh5X3JlYWQzMl9tYXNrKHJ0d2RldiwgUl9QMF9UU1NJ
-X1RSSywgQl9QMF9UU1NJX09GVCksCi0JCSAgICBydHc4OV9waHlfcmVhZDMyX21hc2socnR3ZGV2
-LCBSX1AxX1RTU0lfVFJLLCBCX1AxX1RTU0lfT0ZUKSk7Ci0KLQlydHc4OV9kZWJ1ZyhydHdkZXYs
-IFJUVzg5X0RCR19SRkssCi0JCSAgICAiPT09PT09PiAlcyAgIFNDQU5fRU5EXG4iLCBfX2Z1bmNf
-Xyk7CisJaWYgKGVuYWJsZSkgeworCQlydHc4OV9kZWJ1ZyhydHdkZXYsIFJUVzg5X0RCR19SRkss
-ICI9PT09PT0+JXMgU0NBTl9TVEFSVFxuIiwgX19mdW5jX18pOworCQlfdHNzaV9kaXNhYmxlX2N0
-cmwocnR3ZGV2LCBwaHkpOworCX0gZWxzZSB7CisJCXJ0dzg5X2RlYnVnKHJ0d2RldiwgUlRXODlf
-REJHX1JGSywgIj09PT09PT4lcyBTQ0FOX0VORFxuIiwgX19mdW5jX18pOworCisJCXJ0dzg5X3Bo
-eV93cml0ZTMyX21hc2socnR3ZGV2LCBSX1AwX1RTU0lfVFJLLCBCX1AwX1RTU0lfT0ZULCAweGU4
-KTsKKwkJcnR3ODlfcGh5X3dyaXRlMzJfbWFzayhydHdkZXYsIFJfUDFfVFNTSV9UUkssIEJfUDFf
-VFNTSV9PRlQsICAweGU4KTsKKwkJcnR3ODlfcGh5X3dyaXRlMzJfbWFzayhydHdkZXYsIFJfUDBf
-VFNTSV9UUkssIEJfUDBfVFNTSV9PRlRfRU4sIDB4MCk7CisJCXJ0dzg5X3BoeV93cml0ZTMyX21h
-c2socnR3ZGV2LCBSX1AwX1RTU0lfVFJLLCBCX1AwX1RTU0lfT0ZUX0VOLCAweDEpOworCQlydHc4
-OV9waHlfd3JpdGUzMl9tYXNrKHJ0d2RldiwgUl9QMF9UU1NJX1RSSywgQl9QMF9UU1NJX09GVF9F
-TiwgMHgwKTsKKwkJcnR3ODlfcGh5X3dyaXRlMzJfbWFzayhydHdkZXYsIFJfUDFfVFNTSV9UUkss
-IEJfUDFfVFNTSV9PRlRfRU4sIDB4MCk7CisJCXJ0dzg5X3BoeV93cml0ZTMyX21hc2socnR3ZGV2
-LCBSX1AxX1RTU0lfVFJLLCBCX1AxX1RTU0lfT0ZUX0VOLCAweDEpOworCQlydHc4OV9waHlfd3Jp
-dGUzMl9tYXNrKHJ0d2RldiwgUl9QMF9UU1NJX1RSSywgQl9QMF9UU1NJX09GVF9FTiwgMHgwKTsK
-KworCQlfdHNzaV9hbGltZW50a19kb25lKHJ0d2RldiwgcGh5LCBSRl9QQVRIX0EsIGNoYW4pOwor
-CQlfdHNzaV9hbGltZW50a19kb25lKHJ0d2RldiwgcGh5LCBSRl9QQVRIX0IsIGNoYW4pOworCisJ
-CV90c3NpX2VuYWJsZV9jdHJsKHJ0d2RldiwgcGh5LCBSRl9QQVRIX0EpOworCQlfdHNzaV9lbmFi
-bGVfY3RybChydHdkZXYsIHBoeSwgUkZfUEFUSF9CKTsKKwl9CiB9CiAKIHZvaWQgcnR3ODg1MmJf
-d2lmaV9zY2FuX25vdGlmeShzdHJ1Y3QgcnR3ODlfZGV2ICpydHdkZXYsIGJvb2wgc2Nhbl9zdGFy
-dCwK
+Fixes: c0bc1bce12e4 ("wifi: rtw89: wow: add WoWLAN net-detect support")
+Suggested-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+---
+LLM assistance was used for the patch and commit message.
 
---_002_0fbe5dafdb2e4909a2caaed754e272afrealtekcom_--
+Changes in v4:
+- Drop the normal-scan patch from the series.
+- Remove wildcard packet-ID invalidation from the PNO release helper,
+  as requested. Keep the common PNO setup error path from v3.
+
+Previous review:
+https://lore.kernel.org/r/7b0c3840dd8b40938155a117d14697d3@realtek.com
+
+Compile-tested wow.o on x86_64 with Clang 22 (W=3D1).
+
+ drivers/net/wireless/realtek/rtw89/wow.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/wireless/realtek/rtw89/wow.c b/drivers/net/wireles=
+s/realtek/rtw89/wow.c
+index 91fbb6d..db987ba 100644
+--- a/drivers/net/wireless/realtek/rtw89/wow.c
++++ b/drivers/net/wireless/realtek/rtw89/wow.c
+@@ -1514,7 +1514,6 @@ static int rtw89_pno_scan_update_probe_req(struct rtw=
+89_dev *rtwdev,
+ =09=09info =3D kzalloc_obj(*info);
+ =09=09if (!info) {
+ =09=09=09kfree_skb(skb);
+-=09=09=09rtw89_fw_release_pno_pkt_list(rtwdev, rtwvif_link);
+ =09=09=09return -ENOMEM;
+ =09=09}
+=20
+@@ -1522,7 +1521,6 @@ static int rtw89_pno_scan_update_probe_req(struct rtw=
+89_dev *rtwdev,
+ =09=09if (ret) {
+ =09=09=09kfree_skb(skb);
+ =09=09=09kfree(info);
+-=09=09=09rtw89_fw_release_pno_pkt_list(rtwdev, rtwvif_link);
+ =09=09=09return ret;
+ =09=09}
+=20
+@@ -1550,13 +1548,13 @@ static int rtw89_pno_scan_offload(struct rtw89_dev =
+*rtwdev, bool enable)
+ =09=09ret =3D rtw89_pno_scan_update_probe_req(rtwdev, rtwvif_link);
+ =09=09if (ret) {
+ =09=09=09rtw89_err(rtwdev, "Update probe request failed\n");
+-=09=09=09return ret;
++=09=09=09goto err_release_pkt;
+ =09=09}
+=20
+ =09=09ret =3D mac->add_chan_list_pno(rtwdev, rtwvif_link);
+ =09=09if (ret) {
+ =09=09=09rtw89_err(rtwdev, "Update channel list failed\n");
+-=09=09=09return ret;
++=09=09=09goto err_release_pkt;
+ =09=09}
+ =09}
+=20
+@@ -1578,6 +1576,10 @@ static int rtw89_pno_scan_offload(struct rtw89_dev *=
+rtwdev, bool enable)
+ =09rtw89_mac_scan_offload(rtwdev, &opt, rtwvif_link, true);
+=20
+ =09return 0;
++
++err_release_pkt:
++=09rtw89_fw_release_pno_pkt_list(rtwdev, rtwvif_link);
++=09return ret;
+ }
+=20
+ static int rtw89_wow_fw_start(struct rtw89_dev *rtwdev)
+
+base-commit: ce5f3ec3f7a011efd8c840e40d880b1cb47cda6a
+
