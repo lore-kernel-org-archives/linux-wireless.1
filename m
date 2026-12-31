@@ -1,88 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798748983;
-	b=PSCXTo74WDU2JYhgXa9kUbkczeKNp6u89XEH4phajcbbG23ihhoP4uBAMMFGH2YgsRL2
-	 cq6rpvDvQd0bo31IWMY+DDayGUtqfAAfCtGs45Epkbo5KI/ioNPYZQXk5/6fVAO3TbUhO
-	 xjYjyy4Yk/gN3AWxp10dNmXGyj/+vOayQzalAiBy7u8eNg8lXzpJdEhkNpekr/X8hmR/X
-	 JPO05odjJfnIOkjv8qwxVpoOvCspyGxYBRAIw64/69sbmZ4E1ZFhBJQ1HWHWeR6PAEeLl
-	 VFb5jBNaFdHkB2d8LHl3HTtyjXxtK+BPBS9xkQiGs+h9KCjMyUeQECvrCbr4nttIqsA==
+	t=1798750006;
+	b=bDSjI+wx+GkMsj5oHadgGx6yox2g63/xWtAMdkO5Qm4uugTxi3tCBojemDyDRwUKqN0w
+	 JBl5F41EXEnPPXzRkcX66y40eM2lrf7GUAPEtR1RxTidoxw/EBKeCLdw3gAjJe0xmzHSq
+	 pGUr9ZtrahYA8SEVkTHhrBdha0nr+djkObBYmEkNIDnekCRLcqhPCg80wCzSyzwFYjM3V
+	 YP1A2rXy1FBXG7nLpKdrFLWtBLiYWL6sP8Ck+0EH6itzOf9GluAlk6Kdqykn5qMOU1Bqi
+	 Tf07kGO263tVEDs3P2t6dqBc19UCByyrC3mUblKQTDILr/EqoU3pmLAqzrFfdAyU7/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798748983;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=koFHsz4mhBau9LcCeJ8kI1VgV1bXYYkiGWaP9dgv3dc=;
-	b=SheCO2Sz2uY3Fg7SY9KL6O5VoQhtnQzhV4agTxpL6hnDbaWsKiAvqGQqP/j3kX1UjEuj
-	 7K9Zj2Ibkc3DGOMH/BCeJtg25FQ/Q+B89uN6UVLCMiu+wxJ5FP1L1j4C61SOyds1kLVvY
-	 KIkvaUmXRADk8vN4daA2WYQUj2MRu5QNZCYZsriOU4eva4O64AKGVAl67D2SLmLeGIlHP
-	 t9dJGq7g/00X/c37vcNg9v3DdjlUXj9NKCtERpH/sdkV7R9YWjGk4CcUtDbKCIpL1SEne
-	 eYTQFmDnAkjrlRi7BYgz8lArJ/PzsMVLdPjMC0fqu/M19J2sl3S954lPNUg/9y65+Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798750006;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mvOqNqCdoFjDSFaloYldr19X67obemiC/QwGEAJ/vbw=;
+	b=BGFk/hDQ7VJJb9wIdWKfU23ZkhPah9owleDqURxkB/1Y1nFFLa2gjg4WVp12+el+hBYv
+	 UArF1PMBN5DBeEiqwOp8EJ7juoBONuDrnbPIPJY6HM+WG3VRIR4qW7itWfpd5ZW/hIefe
+	 hqcBkdXyE31PzpkuZXYvRgXNCxQ31Sjymdlo4jFYMncDTwVdLb2Vlzp3WseC6hI82oPLZ
+	 43tC0NgE0v2hnhbP5j1VpBC49Wg4b5yB4x8p20zk4Ir54B2wAu0ozp5jSKzMH/T+kfeE1
+	 kL5QfIJmK3Ju0d3GSsjvHaDcmeeiQZsuNtLxuLCtEaeexS0oa+MU/g+VtWyS3d7E9mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="EPtKpe/Q";
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dmarc=pass header.from=justthetip.ca;
+	spf=pass smtp.mailfrom=justthetip.ca;
+	dkim=pass header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=TOzIPnjq;
+	arc=none smtp.remote-ip=95.215.58.28
+Received: from out-28.mta1.migadu.com (out-28.mta1.migadu.com [95.215.58.28])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E49C606A683
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 20:29:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E49C606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE24606A684
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 20:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AE24606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=justthetip.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=justthetip.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EPtKpe/Q
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ffcf1681so11186677c88.1
-        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 12:29:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798748983; x=1799353783; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=koFHsz4mhBau9LcCeJ8kI1VgV1bXYYkiGWaP9dgv3dc=;
-        b=EPtKpe/Qrs0Z/tKe//rNmkSwP9S8G2e/xV4RI1lsd6vu/ADuiKkk+fazN+DxAtgbvn
-         r7HYgxg2HAMosASQD+uuXcvEyIWp85tM4yz0UD0wREDKoOvlZvrTpofUR9m83rkLYTRn
-         YfnSPMKxndd85bW0LzuvY9JjtVv7J8MHojilQ0ArAe5R0x0bFo0ATWb460nkDPoq9Evl
-         6NHB2IaOlPG2aYLYlTfo05mqjFLlfvIeqSGoF5ha0+C4l65F0ZSPAa8qVKDs+11VJHjW
-         2Oy7ZzFJ5s7SDiFNDe/c+likzmZ2+6mQt3e14RhPwck8gY1rFAo9BmCJi60mccRZMPJD
-         lpGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798748983; x=1799353783;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=koFHsz4mhBau9LcCeJ8kI1VgV1bXYYkiGWaP9dgv3dc=;
-        b=FQx4J1LTFEBaQSSVSFT+VTgDE4nvP30Of85ATcULgBuWeI1aBPRJ0F4IRjzKJACidm
-         ODKnPRiS8mAs9Xg6YCldHJIzxqZjhGQ/yOVnSP/o2M8ZVQR8CVE2Cb7KjqEmWXq37ELo
-         pnOZnaXU1bdTmExZaIdFomZGkqIHrKTyzwi9bU4ptwNMUXCrhbU5nVzw7BfdWxK2uFgN
-         aaDwpRj5Xh7pbctb1Pxabk7avC4w2Uzkzby8exAu1VZf0h3MKZRWZC4pFATqeoVHejGn
-         zQLw0hh/KznYfN6DOtAcgMuCX9dCfT+8kVXMm4dALNtW5eu9aMniMxzBqPxWmIlmKeMI
-         A+rQ==
-X-Gm-Message-State: AB4q+uGQroIhnzOhnxfZkMvyktGMTu1nVDX7WAHkbcyKqF/T1SVJ0Xxp
-	tmBPBS8hr6v68OKn48n7K+8qNiaiIoaa8nO+aJ5LgOsU73qLxXgPQxt2
-X-Gm-Gg: AZFdTZeU3OgkGoRiisiHrY75ZFMznqIIGDWbmlNvQexxkWOmikdspwSG1yGVb0FvwZp
-	GMo2vH+Y3afOBGwal+JXuvBPKJ/EZAFu1zQaa74VvjqofX2b+E2Z541RyBZMU5SAiuHD9Plr/Io
-	DrmC7oozLC3l0DKfOUd/2vvOgzw+hoJg4D/hbJW2hhH03+3poNIFV0qT9YMtUM5v4RQQdRgpIuZ
-	7YCJsTdFJdFkv79/8BSvnfMo1uvgMl3Ellp1DGF5CgojzTpos0L18iicP/mTmrRrfWq+CTCdUEt
-	oIV7Zymm+hNDL+ryOWcGICIFY4jGdAt2y+GuoH7+CvtMYgKk+hlfDt2hz2jcVUZh3/S9YKa78QJ
-	963vvBywvCPM2KPbbvBNCiWDkX31uH+4CVV0sanics7cjjdjZ7mXQAeTgiPZGtzomfbnS/SPws1
-	w8x22cOMzl00ZOeHBYYxI/rOgW/NRwms/Yn5DTPMQhb6vjNTOFWTvTbIe3arZpwoXml4UGEOjCt
-	bGKT3KuqYKX2OnCdVWk7SVYGwHyNp7N5X9LfMbXLfPwPuyhQBPevymMSLAf7hASQ9JgCrbCGa2p
-	27MTQo5EziDtxM63ugHmyISvI/XS5mahHmo=
-X-Received: by 2002:a05:7022:e887:b0:1b0:430d:d81c with SMTP id a92af1059eb24-1c9b98bdc98mr37841345c88.25.1798748982615;
-        Thu, 31 Dec 2026 12:29:42 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm106315995c88.3.2026.12.31.12.29.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:29:42 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Cc: linux-wireless@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] wifi: iwlwifi: mei: unregister debugfs before mutex
-Date: Fri,  1 Jan 2027 04:29:38 +0800
-Message-ID: <20261231202938.3226286-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=TOzIPnjq
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=gztUuUV6A2bEU8NGqjd1BqzUrJhPx4OLawdwIRGazUM=;
+ c=simple/simple; d=justthetip.ca;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798750003; v=1; x=1799354803;
+ b=TOzIPnjq8ZP9WO2Db1rSZUkr9iqQJ61B3Iy4pFS2iyugMVu/0KRens3lRxvBdqNxE21CVtEF
+ lIttVIY+XWAy/p/cPJC6RAcTe5OEVEaXl7J0c2mAU37e/3aoqAN+gmtF8Q+NakouG6UZVIqxU6b
+ ac6Q3V7Cyw9b9ttRPDiZIuZfYHSCffG3FlbBg07zureu4WsAbOpT5V+BfSQWMTAZ1/5e7pD2Aci
+ JrKFhzKpSFLnu7Aj+Dp0FjGSoex3zEc7fZ52LAEDVx3SmUBUMYOKrHPPu4nF9hDqwSLLrQliSSw
+ PsCcEd4Cud0Qw0X1JI7PNGEu4e4bENVwt0gC4rkIgMBIg==
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5e562414e2567f0c;
+	Thu, 31 Dec 2026 20:46:43 +0000
+X-Mizu-Trace-ID: 5e562414e2567f0c
+X-Migadu-Flow: FLOW_OUT
+From: Devin Wittmayer <lucid_duck@justthetip.ca>
+To: nbd@nbd.name,
+	lorenzo@kernel.org,
+	ryder.lee@mediatek.com
+Cc: shayne.chen@mediatek.com,
+	sean.wang@mediatek.com,
+	albecken@mtu.edu,
+	martin@rfdeck.de,
+	rob@blue-wave.net,
+	linux-wireless@vger.kernel.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH mt76] wifi: mt76: connac: set a retry limit so injected rates are used
+Date: Thu, 31 Dec 2026 13:46:38 -0700
+Message-ID: <20261231204638.29502-1-lucid_duck@justthetip.ca>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -94,49 +74,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-iwl_mei_remove() calls iwl_mei_dbgfs_unregister() while holding
-iwl_mei_mutex.  debugfs_remove_recursive() waits for active debugfs file
-references, while the req_ownership debugfs write callback takes
-iwl_mei_mutex in iwl_mei_get_ownership(), producing an AB-BA deadlock
-between removal and an active debugfs writer.
+Legacy rates on injected frames are ignored, and so is any rate on an
+injected unicast data frame. Both are only used when the frame has a retry
+count, which mac80211 caps at the driver's retry limit. mt7915 and mt7921
+never set that limit, so the count is always zero.
 
-Unregister the debugfs files before taking iwl_mei_mutex in
-iwl_mei_remove(), so any active writer can finish and drop its debugfs
-reference before the removal path acquires the mutex.
+Set it to one, as mt76x02 does.
 
-Fixes: 4ea7da5fad43 ("iwlwifi: mei: add debugfs hooks")
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+Fixes: 3ac989084414 ("wifi: mt76: connac: honour an injected legacy rate")
+Fixes: 77ecf4cdb32e ("wifi: mt76: connac: send an injected unicast frame at its injected rate")
+Signed-off-by: Devin Wittmayer <lucid_duck@justthetip.ca>
 ---
- drivers/net/wireless/intel/iwlwifi/mei/main.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Tested on an MT7921AU at USB 2.0 and 3.0, and on an MT7922 PCIe card.
+Before, legacy rates all went out at 1 or 6 Mbit/s and nothing heard the
+unicast data frames on 5 GHz. Now both go out as asked, and normal traffic
+is just as fast.
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mei/main.c b/drivers/net/wireless/intel/iwlwifi/mei/main.c
-index b01c51b..caeb96a 100644
---- a/drivers/net/wireless/intel/iwlwifi/mei/main.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mei/main.c
-@@ -2065,6 +2065,12 @@ static void iwl_mei_remove(struct mei_cl_device *cldev)
- 	struct iwl_mei *mei = mei_cldev_get_drvdata(cldev);
- 	int i;
+I don't have an mt7915, so that half is only build tested.
+
+The count check is worth keeping. It also keeps out test mode frames that
+carry no rate, which I had missed.
+
+This works with or without Rob's patch from today.
+
+Thanks for taking the series!
+
+ drivers/net/wireless/mediatek/mt76/mt7915/init.c | 1 +
+ drivers/net/wireless/mediatek/mt76/mt7921/init.c | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/init.c b/drivers/net/wireless/mediatek/mt76/mt7915/init.c
+index 4b3bf2648d3d..8476e7dbef24 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7915/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7915/init.c
+@@ -409,6 +409,7 @@ mt7915_init_wiphy(struct mt7915_phy *phy)
+ 	struct mt7915_dev *dev = phy->dev;
  
-+	/* Remove debugfs files without holding iwl_mei_mutex: an active
-+	 * debugfs writer may take iwl_mei_mutex inside its callback, so
-+	 * removing the files under the mutex can deadlock with that writer.
-+	 */
-+	iwl_mei_dbgfs_unregister(mei);
-+
- 	/*
- 	 * We are being removed while the bus is active, it means we are
- 	 * going to suspend/ shutdown, so the NIC will disappear.
-@@ -2187,8 +2193,6 @@ static void iwl_mei_remove(struct mei_cl_device *cldev)
+ 	hw->queues = 4;
++	hw->max_rate_tries = 1;
+ 	hw->max_rx_aggregation_subframes = IEEE80211_MAX_AMPDU_BUF_HE;
+ 	hw->max_tx_aggregation_subframes = IEEE80211_MAX_AMPDU_BUF_HE;
+ 	hw->netdev_features = NETIF_F_RXCSUM;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/init.c b/drivers/net/wireless/mediatek/mt76/mt7921/init.c
+index 0c3d2f13df7f..df9186417ab2 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/init.c
+@@ -258,6 +258,7 @@ int mt7921_register_device(struct mt792x_dev *dev)
+ 	if (ret)
+ 		return ret;
  
- 	iwl_mei_free_shared_mem(cldev);
- 
--	iwl_mei_dbgfs_unregister(mei);
--
- 	mei_cldev_set_drvdata(cldev, NULL);
- 
- 	kfree(mei->nvm);
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
++	hw->max_rate_tries = 1;
+ 	ret = mt792x_init_wiphy(hw);
+ 	if (ret)
+ 		return ret;
+
+base-commit: 238127baf88779c7d6c4656baca0882affd8276d
 -- 
-2.53.0
+2.56.1
 
