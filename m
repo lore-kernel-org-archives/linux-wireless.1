@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798710634;
-	b=zix1QwFlaRjqFRjK7pSMl8md1qZU7fG09QLcW2dIIJjZ8DUzB4m9D8h6IWgGR67AXmsC
-	 dV8j0qgpAWU+Ke6KGgyAnmvedy+EjCFKWwq6Z/2Fws7tM+2Vwp+5DeGWe1705/5Hi3mHP
-	 84xB3JNMuoeWuFi+E1Ic2w66uXNeWraZiMRNFdWZJhU8R3j4jAi5qfmJOidBDvjmm/yyT
-	 cNgxX5xLBc/3BitisP7P4f637oRakktrhwwFW/G31P8WqrEt10NiAxF5qQ+BCKF8yYcN0
-	 EpLeHDI7akkSXs45SKVMtf6/RS/VKy8mz8tjZ0r7jM/mAfLcvR2g1XepUNp/OWuA2OQ==
+	t=1798710635;
+	b=YTdfoguTkYHwB/1hEHqrIROjdGChHIaUoEx6mA+o6Vwha01iwK4BUDEd+k94PHk/Q2Fr
+	 IdAlEIKrpGEtwp2JFPs3nD9mG5woHMTpkWZedkoORVwn9sQCzhAEMCcq2ErG040g3nnyD
+	 896GuXbhde8GFT4a5uYCUiW+/RMAw2TXyCxJpZk/wGCVdK9BFqgfu2vaxiEUi2Q/FBoTp
+	 rHKJwPAcUPL1qwwJLwD0QJRM9y0pzVfIop0WmsRacbRYftQEWtJ0IrIf4el39zEC4EvqG
+	 N+WKK798HODEsuvab9j1EflX99nGTI4nJgWGEaGnS8ESALi4PAEaNIDOxaphx7+L8/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710635;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=oc/YhPnTEvpxEE1BnfsSF/OjQYTu/xpimfLPH4resm0=;
-	b=VIltbxE9FxwhuijEA+H+X6gpumz/SP/BoWvRNIEQKCSl61IvUevQm4HvzxiLJbawJA2l
-	 j11k3lOA8gQya3c0nmibjPoHJWDs2X1yieOioWIsKYqVuTANYRKj9DC9lpkNLtM6mWFrh
-	 Rr+mRfIRrmfCJKVLZuoutuD+4auPGaOCEe7m4oFzS93DaPEypv3hXMPqbE5c3lWS4//Qe
-	 rKY0k9h6VRlOFAqgAoGTT8UPTaQB8uU/+E6BtAE4mSwMWawsIsLbpvs3LP2Ajg31hFShz
-	 7FE0ptYiBpRVsrfrPDBCMq584VrZC/hQARbsKDmu/TosLHjMbLD9QFyhW/yMoOnMh+Q==
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0HHhkfKITUSEDrzsc9odlQwjeVvHEs/Kr5NLkA2FJ6Y=;
+	b=L3oSiLkfNSEn/CbHHzjdgmsfxz5/LzcSYwMkVBOhzG0sMdXzwcz8GQc7Jaw4xgPLlg+N
+	 bxvdHxNPEGvIVHr94jH/JzmmCieCdb/X5YrTHtUqcQf3u18vhpz63AowgQ6HwbxDBJcJU
+	 ql2A5Fibqev8kwSUtMGlcFig+xQ+2rgIkFP2xRDpuPB1+rimsY6PZwCGNEO1/aNhXBRnB
+	 LCS8HeAIIEErqqixcg616XHPIT+rPRJ9xr0sZvkEm8MQQTSeAof1zDn4YQiZaaaGbmbxT
+	 nP6odSW0yg9u2O1Yu3Cqiv6Rzbt3bZdMoQMo0HDcnG13MuxbLAMzZti/W4rZ9saBtoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=kaB184ab;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=XJTo2FJf;
 	arc=none smtp.remote-ip=185.67.36.66
 Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71EB606A31F
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 09:50:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B71EB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB49E606A683
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 09:50:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB49E606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=kaB184ab
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=XJTo2FJf
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 8450D240101
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 10:50:31 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id 19264240101
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 10:50:33 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798710631;
-	bh=oc/YhPnTEvpxEE1BnfsSF/OjQYTu/xpimfLPH4resm0=;
+	s=1984.8680eb; t=1798710633;
+	bh=0HHhkfKITUSEDrzsc9odlQwjeVvHEs/Kr5NLkA2FJ6Y=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding:From;
-	b=kaB184ab/MiEPXGO9ANhiuPck2EzjkMuch0p+/chsyn/DrLlb6lWJLUGX/GRmi3re
-	 0NyN47MkBtQwoGn8dNkMrNJ/KwYfaUFr9TSQcBsinDpCDvc66vA/IzpwOTAfBsh0r4
-	 6bmMdJ6/t/k1QJgS4H8RTzKEDeWGcpoqvJcVRNz7I+gIVWWBUJjSjjMl1cTGMxkR7J
-	 jaByxdHcmFJ4EREG8OITANIIzNXGFRd8LY2WWAjfyx5kbvGOfKVWiFP931o0bYobmB
-	 0Py+nwXogeN8vSAJD/+DLGDxI5QUnE4bAwtTxWQk6fCBJkKe8lBZbWA80rA7kiAy9d
-	 IcBPYGFC6ht1g==
+	b=XJTo2FJfKVSkB4UI049jYDiTsujbn/1esmNeZ85vNMEcPsZH8CPIVG9s5PM8kh52W
+	 DYCURrm7z0m34wkgEgoM68ictYLmIL5XaF1uJCp6DseYIeHU9qIkCLFp7Ro4g3Yff0
+	 apM4a6ol11Y4336J4e/ljSvodAJN0fudo+WJ+rxIUq+gRJYVgG6VRF2HEkCQPDXJ/L
+	 VNCZffuxe8dR7U2TXXQ3Kl781zWM+oa22nBnqrsN7lNiti89eqbX3jiAJQ3fXoDV6l
+	 nF/GIN1EyaJEaXyuUmGk/gcJHmXUePWHRM6qbY3T5hzy3HYHD/N+sGa68Aghz8oPq6
+	 3L8UXTv3TMGTA==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4k0Md02Z8fz9rxB;
-	Thu, 31 Dec 2026 10:50:28 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4k0Md20Kqjz9rxB;
+	Thu, 31 Dec 2026 10:50:30 +0100 (CET)
 From: Nick Hainke <nick.hainke@posteo.de>
 To: linux-wireless@vger.kernel.org
 Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Subject: [PATCH ath-next 0/3] wifi: ath9k: keep the receive calibrations running
-Date: Thu, 31 Dec 2026 09:50:28 +0000
-Message-ID: <20261231095016.592402-1-nick.hainke@posteo.de>
+Subject: [PATCH ath-next 1/3] wifi: ath9k: poll the calibration again after a reset
+Date: Thu, 31 Dec 2026 09:50:30 +0000
+Message-ID: <20261231095016.592402-2-nick.hainke@posteo.de>
+In-Reply-To: <20261231095016.592402-1-nick.hainke@posteo.de>
+References: <20261231095016.592402-1-nick.hainke@posteo.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -66,44 +69,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Three fixes for the timer that reads back the IQ, ADC and noise floor
-calibrations (ath_ani_calibrate()):
+A chip reset restarts the calibrations, and on the AR9002 family it
+leaves the IQ correction off until the IQ calibration has been read
+back. ath_ani_calibrate() polls a running calibration at the short
+interval only while ani.caldone is false. After a reset with caldone
+set, the first poll is the next long calibration, 30 s later.
 
-1. After a reset the new calibration is first polled up to 30 s later.
-2. Disabling ANI through debugfs also stops the calibrations.
-3. A radio with only passive monitors never runs the timer.
+Clear ani.caldone where the timer is restarted.
 
-An AR9280 has no IQ correction until the calibration has been read
-back. In my lab tree a monitor on channel 6 decoded none of 1000 probes
-at MCS 13 on the first attempt after a fresh boot without the
-correction, and 88 to 97% with it.
+Tested on ath-next with an AR9280 station and access point: the IQ
+correction came back 1.0 to 1.1 s after a reset instead of 30.7 s. On
+an idle channel the chip's own measurement can take much longer; the
+poll does not change that.
 
-Please apply "wifi: ath9k: drop the power save reference when a
-calibration fails" first:
+An AI coding assistant (Claude) helped to find the cause and to write
+the patch.
 
-https://lore.kernel.org/r/20261227163001.18194-2-nick.hainke@posteo.de
+Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
+---
+ drivers/net/wireless/ath/ath9k/link.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Patches 2 and 3 let the timer run in more cases, and a calibration that
-fails there hits the leak which that patch fixes.
-
-Tested on ath-next on two AR9280 (PCIe) boards as station, access point
-and monitor. An AI coding assistant (Claude) helped to find the causes
-and to write the patches.
-
-Nick Hainke (3):
-  wifi: ath9k: poll the calibration again after a reset
-  wifi: ath9k: keep calibrating when ANI is disabled through debugfs
-  wifi: ath9k: calibrate a radio that only monitors
-
- drivers/net/wireless/ath/ath9k/ani.c   |  8 ++++++++
- drivers/net/wireless/ath/ath9k/debug.c | 10 ++--------
- drivers/net/wireless/ath/ath9k/hw.h    |  1 +
- drivers/net/wireless/ath/ath9k/link.c  | 27 ++++++++++++++++++++++----
- drivers/net/wireless/ath/ath9k/main.c  | 16 +++++++++++++--
- 5 files changed, 48 insertions(+), 14 deletions(-)
-
-
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+diff --git a/drivers/net/wireless/ath/ath9k/link.c b/drivers/net/wireless/ath/ath9k/link.c
+index 5d7e3ddb6dbc..253cfa6467ff 100644
+--- a/drivers/net/wireless/ath/ath9k/link.c
++++ b/drivers/net/wireless/ath/ath9k/link.c
+@@ -461,6 +461,8 @@ void ath_start_ani(struct ath_softc *sc)
+ 	common->ani.longcal_timer = timestamp;
+ 	common->ani.shortcal_timer = timestamp;
+ 	common->ani.checkani_timer = timestamp;
++	/* poll the calibrations a reset started at the short interval */
++	common->ani.caldone = false;
+ 
+ 	ath_dbg(common, ANI, "Starting ANI\n");
+ 	mod_timer(&common->ani.timer,
 -- 
 2.98.0
 
