@@ -1,71 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798823939;
-	b=poPW5xvZjaKee7U78grdhe1Fwmm1EAcW0RFmYH4EJEPeKtF+725AXu5K/IhaoOd6WqUq
-	 lHPPbgbiRDJjYgvT+sMhTraJlgGpq/eIDk4gzkZWq6BkUd/Ci/y5cIkvSl7291VfuuVne
-	 Z9BZB6iZc+/WSZcmtrzdnlKjlXCjJoP9LEHY3kNHKHn3Pw/s8t6I818hrVInpV5/X0lDk
-	 sBRIzuQFyEj0y1fPdklB+wc8a/f3UzGE3P9qneL3kTIVKwM1h7zskSD6jc4ZrKpOz1HST
-	 5juSnP2Cbga259OPmz0tfYkzllLfyu3HB25u8sYoSpQKmqq3Hg5G6tFGMCfXSfpnpAw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798823939;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=/Htp2KieJ6/cgAX682/ab3lBfaST2beGNSQVIctYNZI=;
-	b=CGhhiLchoyqCU2mSl0KxP2FwNNksudMKo0aAKHPaW/HacszgTe/dTLmaUngksRQJswUA
-	 qoTNwZQbBNoNxtMxvWY9ErIA+Auw+/Tzhd3wlvRBNwzjiGkL+Y9MxrqE1d+gMYBlFUzh0
-	 4T1R0I0wOKQp1Uhg5hpWTfxMPszWPgr3RJWBXybH5NuhtBMpzmr5VYOVoGnnhQgN9po3L
-	 18rTeC0mmZuqiE+UD5tsvzZ1uVNoi6d9ZpIjCmNdoY8K7Gj9q1UITBDgSGkB26q+KSo7i
-	 zIquhxOvG2uN2sRMCxdtVdtogCdeeLLO5lVBkrQO8eGlZBOGLt12KM+f5250MCXIbDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VeEogsPX;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A436606A683;
-	Fri,  1 Jan 2027 17:18:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A436606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798829517;
+	b=nFJ4zkHN6LHQ22Rr/5P15zTt6OJWCr/5vxnVCrAnbNfTII4kVLoXeIIVPUQ8QADSJWAH
+	 +NnQE6iqlGn9NRE82CHTETJfOLAOoXyZ6LcunZTy1ErbYCnVaHSTlXRtj8zdTMysfVuE5
+	 D1snogrUlnxtptM5TJ43ZyLE6hXFcWO8JuQHK4ZbMDEWmSwZslNnpM/KCgnWwmnwCfSxX
+	 QNQCYTMZ9hYQ9+/YjgjVSBQRjEoP3fog92CDl2ZuQlf6oEUzX/Pupa5RB+4IMMX0g+s14
+	 AtKTiFIIfAX8czwXcazdPhPq/LKHur0QfVX7Xk9zmrZ1aeHAnmnsUughtg6NyF3eViw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798829517;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=qpj07JFaNOLLgMQq9T25WHPfjVZ/LO/N9voSG+K620k=;
+	b=DyESDKcHQ6T00C4NC8hu/ne85bXiXHxObS+OG0u0VDWJQsgCuCks8l3vegY9RicnbRNp
+	 Xwhk1VWsEUk8NG41sSBve9Yw60TeNulUk/01D+wZYA+FIpCmwPiBpk1lBEVJq5m6xl4wU
+	 a7yTl+cIxj6qXSY7x7g2W8SdpPsabciBU32znvkFGbkQgL6UxdgjKwp3z2y+ZeO5EdfFf
+	 ivuj/TIy7NQ5I10wkoqEB60IQpydM8X78buNwh+qgu07BmFBnWQ8VG3V6AzpszBMuNHFX
+	 2+cz5vYOi3z8gphuVzu7LOYup8fi4AAHvclDKLTJUdRMRu0MlRckiH11CeqielI5B4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0Gj6DeI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D69C7606A683
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 18:51:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D69C7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VeEogsPX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0Gj6DeI
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-952e8420bdbso937039085a.2
+        for <linux-wireless@vger.kernel.org>; Fri, 01 Jan 2027 10:51:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798829516; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Vp7j9UIVPVfcmzS3ebdgaNogytq2CMPS5JIHFBQjJdGuT3+1P7SoPHQgVvV7OR6i/M
+         RyUDZJl+hLEId9QrUsgHoKRmxCubIKps4uMLoRhMkgeMfb0eHjNSRKt9mAWyPIbFbUHL
+         rcCtNoTIPWwVLN/d33PoEtCTb6e9kPlMgckeZydKqvMr6n8dHKqQyvl66lGUO5AbNac+
+         bW6FTt7wBlUbBSKFu/vdKIC0Z+uCo0aAJTP9SJKrs7jHB1KwZDLrUtA+1YK0tBDk6IjD
+         3N7H+SVe3cLtEIQ8Vb2Bfzkqgx1aP8BWcsQgOFVxfZe9P4dP+I03bVNLsYtQ0Vag22DJ
+         R3Xg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=qpj07JFaNOLLgMQq9T25WHPfjVZ/LO/N9voSG+K620k=;
+        fh=A6Vivuh0th99pI8xmBv/sfZnnCXEKvaXEbIDLQ4Rrjo=;
+        b=jTDulmrcY7oBpdvepytEGSEA0eKDW8Mdd7rqdcvtfwGkfUe8ue9UMK270Hh1YZYEMR
+         4yb2VmoY4GUKkLLS1noEPLKUgaKr5e7QUPFDl1jwwzueMr/eICb6kfieAwDMRu3/nvMj
+         3yt5NebWYziyjIY/QFpZZDkQZ1bocNfm64gUn8DkABj8TevWl6fMleLkyG40fuNgj5Sq
+         R+SDUfDfGfvWZ4mZHVusJeU9fMfddJGDmb4x772iAQOG37haV7u8B7kfglYU692QaH8E
+         s65spCFuTRw52VHekE3UU8P209L54mpZDGEoIOhKLVaRZ74lJGqwKI70sA29P9bXYfzA
+         TKIQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=/Htp2KieJ6/cgAX682/ab3lBfaST2beGNS
-	QVIctYNZI=; b=VeEogsPXbQwniURyOxHk01AJaMHQ/McNRUZtDmAhNQneodgilb
-	Cpmi3v3bHrvaS1VIrkxishoxKEcUklwTDCZwLZIWzA/arbtOAQik07fCJFMZ3xBr
-	RDA/tRJ0pdb8Rs7fVxcRM6inZdOi8/uAA8ZnKjJliuKPTh6sWZlH/rTY8=
-Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web4 (Coremail) with UTF8SMTPA id ywQGZQBnNjr23zdr3NlTAA--.56350S2;
-	Sat, 02 Jan 2027 01:18:46 +0800 (CST)
-From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sujuan Chen <sujuan.chen@mediatek.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@kernel.org>,
-	Gleb Pesin <dormancygrace@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] net: ethernet: mtk_wed: AB-BA deadlock between rtnl_mutex and hw_lock
-Date: Sat,  2 Jan 2027 01:18:41 +0800
-Message-ID: <20270101171841.14544-1-wang-p23@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.54.0
+        d=gmail.com; s=20260707; t=1798829516; x=1799434316; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qpj07JFaNOLLgMQq9T25WHPfjVZ/LO/N9voSG+K620k=;
+        b=I0Gj6DeIbbDGoDDeYRaeSZ05nqJoeyVBQOkuU/M0YIddOjZPoud3KxwOAjmNZGgjAi
+         Fnpl+/h5khpVstWNitJFk2pyI2prAGLrPyZuk5xd6D6BaVw/X5iBVxRX6NS20TC1+smy
+         5anXe27XQ+ayWrqO+8nyag/QGQV6MEBGSDHE7uGf/LquN7zwdaK7yq9+68df0DozqOlG
+         LedQOQsfLy8SqhmlexVc+1RfwwB6ypoywTWBg/7hOiqnb7N39CNjEVr9I72IK1U6pXlR
+         ABUt38tQsWlsN39H494posIF5qD2sy5PDJ4VigTEXFpp7yx+KO37gwOP2zm70lutUEFJ
+         DJQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798829516; x=1799434316;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qpj07JFaNOLLgMQq9T25WHPfjVZ/LO/N9voSG+K620k=;
+        b=ybFl37zNabGKWEkKxyCuAga8jDW0b3cW9BNiQA6Hm79D6XwRQQfsAwxD2ln/GEPngm
+         lwojUgZ7lzNu2nrUmdkRiMIjzOOs6YMOTu/GdfPltXeN53ePMU3cpnHq0wkARpgOQfwm
+         ugUcM+qxhXuET6y9FWYNc4lszHMDnPqxDml8dgmFyfXoK0GIsTxMgHXVJJDI1d0gAjdT
+         JFuV5MQPfVMZTJEdbvLeE+bKOiQPFliYKJJpZo5H5QrrKag8DN2Lq6Lq/SSTiA34I7Xv
+         MyI6bsqz9x2I4sfyC/WN685xu7wer5+qf88TmnuB8vUcYfhMRJYxixo2gahBPLgaVtxT
+         pCZQ==
+X-Gm-Message-State: AB4q+uGc2BIYgeVwkVfwPTUu6tJRD5rjXO8LgoXd7m4Px3Rr8+r54Zk/
+	VQLYgjGlG46yuYRpOYNMBxyaF2z8WxuoBbfYIekjicBZkJoBg1jzbXg3LonwnVGr3GmErphC+EI
+	Na7+ntpvlEEN5JOOUoXUacKmHIVjTI24=
+X-Gm-Gg: AZFdTZfyPchpyCCr3eA3raBxk1mopyc4ZFT7HTnaq75fWD699bdXvVl+gXr3V48FJmh
+	xYVqggK8wesCfuBTXt9LZUr7/ewPzNyHmu7MYIedF7povXLXl0HKmNPfAQQkGiiFHzsCVCCDUtA
+	6J+ShyGrLgPnw8k0gEgsmE4uBISMRNVk3w436v//CXZGvoeDNwOKXQAyOFRw/DbeWoFCEYecd3m
+	GtEjU6Lvg5oqUlf2BoQCSL1I+E/aZ0E2X8zEuFBmFiXMGCsxDoJCv7zfi8fP/FXH2tpWA8U3iDb
+	87LjxQ3js4ZtlJw6aBES43GgJE/Xgd3u/7mvGFsocPzKo9dECPrSLgvy4Drnr9uEJmN5jhhR+1k
+	C013NSRWEHiEfu+h+3GsjNEydJe8FYQqDcsXIn7v0uhh1B9PAg0OKa8sqbfAl7ppf73LC4HQ8w5
+	t7YYaMBDH1C3C72dYTYsgR/CUb4VrgCFc+uF8LXMAYkZ4FEltP3baQ3Il8qcxyDQWSpITQewvZn
+	m9+lbKBjcx2i6Pa7IRaaGQMscl4zVE4fUM=
+X-Received: by 2002:a05:620a:4623:b0:94a:4944:dbfd with SMTP id
+ af79cd13be357-9562c5d205emr6674945785a.43.1798829515797; Fri, 01 Jan 2027
+ 10:51:55 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -75,94 +101,124 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQBnNjr23zdr3NlTAA--.56350S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxWr17ZrW3JFW7ZFyxZr1fZwb_yoW5ZF1DpF
-	1fur47GFyUWrykXr4Uuw48ZFyUWw4Ygr47Wrn5Cr1rCFy5ZF4FvrW0q3WfZayxKrZrG3s0
-	qF17X3ykWa1jyFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBKb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r
-	17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wrylc2xSY4AK67AK6r
-	4l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWU
-	JVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIYrxkI7V
-	AKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIx
-	AIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUYpxRPUUUUU=
-	=
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgETCWs21LCXGAAAsv
+From: Damian <lempickid@gmail.com>
+Date: Fri, 1 Jan 2027 19:51:44 +0100
+X-Gm-Features: Aa3M54pCbbNsdMoMI7czWGP3b5yu6A4yPVNVB0_MSgZ6MlDN2Txt1K7AuP2NeVE
+Message-ID: <CAE=1M64NfFKe1MvaTiW8+16B9D48fsr43GV+mkSuyxvPneU1tw@mail.gmail.com>
+Subject: [BUG] wifi: brcmfmac: interface teardown UAFs in fweh, msgbuf IRQ,
+ and brcmf_add_if
+To: arend.vanspriel@broadcom.com
+Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
+	brcm80211-dev-list.pdl@broadcom.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi maintainers,
+Hi brcmfmac maintainers,
 
-A static concurrency/deadlock analysis tool flagged an AB-BA lock-order
-inversion between rtnl_mutex and WED hw_lock in
-drivers/net/ethernet/mediatek/mtk_wed.c and mtk_eth_soc.c (inspected on
-mainline commit ec4bfec84a86), which we confirmed by manual inspection
-and reproduced in QEMU.
+I am reporting three interface-lifetime bugs (use-after-free and NULL
+pointer dereference) in drivers/net/wireless/broadcom/brcm80211/brcmfmac
+found during AI-assisted code review and verified against live mainline
+source. Per Documentation/process/security-bugs.rst, this is reported
+publicly with no embargo.
 
-Note on Prior Discussion
-------------------------
-An automated review of patch 5/8 in Gleb Pesin's v3 mtk_eth_soc
-cleanup series identified this pre-existing lock inversion.
-  https://lore.kernel.org/r/179825201336.179043.13233003784945196985@kernel.org
-Gleb split two fixes out of that series on Dec 30. Patch 1/2 handles
-clock cleanup on reset failure. Patch 2/2 drains reset work on
-teardown. Neither changes the RTNL and hw_lock ordering.
-  https://lore.kernel.org/r/20261230-mtk-eth-reset-fixes-v1-1-6c2f84c7ce3a@gmail.com
-  https://lore.kernel.org/r/20261230-mtk-eth-reset-fixes-v1-2-6c2f84c7ce3a@gmail.com
+Affected commit:
+  torvalds/linux master 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 
-Because fixing this spans Ethernet (mtk_eth_soc/mtk_wed) and WLAN
-(mt76) callbacks as well as multi-WED DMA device selection, we are
-reporting the full evidence here to coordinate across both sides.
+Affected locations (drivers/net/wireless/broadcom/brcm80211/brcmfmac/):
+  1. fweh.c:183-193, 261-320; p2p.c:2438-2455; core.c:962-993, 1541-1547
+  2. pcie.c:1112, 1154-1155; msgbuf.c:957, 968, 1200-1210, 1250, 1262;
+     cfg80211.c:967-979; core.c:962-993
+  3. core.c:881-906
 
-Root Cause & Locking Cycle
---------------------------
-Since commits 804775dfc288 ("net: ethernet: mtk_eth_soc: add support for
-Wireless Ethernet Dispatch (WED)") and 08a764a7c51b ("net: ethernet:
-mtk_wed: add reset/reset_complete callbacks"):
+Triggering conditions:
+  Active brcmfmac device (PCIe msgbuf for issue 2; any transport for
+  issues 1 and 3) with concurrent nl80211/P2P interface teardown and
+  firmware events (unsolicited BRCMF_E_IF_DEL, duplicate BRCMF_E_IF_ADD,
+  or normal TX/RX/event IRQ completions during VIF removal). Under
+  Documentation/process/threat-model.rst, firmware-triggered cases are
+  regular driver bugs, while concurrent P2P/VIF teardown vs IRQ/event
+  worker races can occur during normal operation.
 
-- mtk_pending_work() acquires rtnl_lock() and calls mtk_wed_fe_reset()
-  and mtk_wed_fe_reset_complete(), both of which acquire hw_lock
-  (rtnl_mutex -> hw_lock). In addition, mtk_wed_fe_reset() invokes
-  dev->wlan.reset(dev) while holding hw_lock, and WLAN handlers such as
-  mt7915_mmio_wed_reset() drop and re-acquire rtnl_lock().
-- Conversely, mtk_wed_attach() and mtk_wed_detach() acquire hw_lock and
-  call mtk_eth_set_dma_device(), which acquires rtnl_lock()
-  (hw_lock -> rtnl_mutex):
+1. fweh event worker ifp UAF and P2P double-unregister UAF
+----------------------------------------------------------
+Root cause:
+  brcmf_fweh_event_worker() (fweh.c:261) runs on a preemptible workqueue
+  without holding RTNL or wiphy_lock.
+  - In brcmf_fweh_handle_if_event() (fweh.c:186-192), upstream performs
+    no drvr->iflist[bsscfgidx] == ifp validation at all: after
+    brcmf_fweh_call_event_handler() returns, it checks
+    armed = brcmf_cfg80211_vif_event_armed(drvr->config) and, if !armed,
+    calls brcmf_remove_interface(ifp, false) -> unregister_netdev(),
+    which blocks on rtnl_lock(). Concurrently, brcmf_p2p_del_vif()
+    (p2p.c:2438-2445, holding RTNL) can time out waiting for
+    BRCMF_E_IF_DEL and call brcmf_remove_interface(vif->ifp, true). Once
+    RTNL is released, netdev_run_todo() frees ndev/ifp, and the waking
+    fweh worker runs unregister_netdev() on freed memory.
+  - Independently, fweh.c:314-319 reads drvr->iflist[emsg.bsscfgidx]
+    without locking or refcounting and passes ifp to sleepable event
+    handlers while concurrent VIF deletion frees ifp/ndev.
 
-  mtk_pending_work() [holds rtnl_mutex]
-    -> mtk_wed_fe_reset()
-      -> mutex_lock(&hw_lock) [blocks]
+Suggested fix direction:
+  - In fweh.c IF_DEL handling, take rtnl_lock() and
+    wiphy_lock(drvr->wiphy), re-read drvr->iflist[bsscfgidx], and if it
+    still matches ifp, call brcmf_remove_interface(ifp, true) (matching
+    core.c:1541-1547; calling with locked = false under RTNL deadlocks
+    in unregister_netdev()). Handle or refuse IF_DEL for bsscfgidx == 0
+    (or guard rtnl_lock() in brcmf_del_if() with if (!locked)), because
+    core.c:965 takes rtnl_lock() unconditionally for bsscfgidx == 0.
+  - Reference-count ifp across brcmf_fweh_call_event_handler() so
+    teardown does not flush the fweh worker while holding RTNL (which
+    would deadlock against IF_DEL handling).
 
-  mtk_wed_attach() / mtk_wed_detach() [holds hw_lock]
-    -> mtk_eth_set_dma_device()
-      -> rtnl_lock() [blocks]
+2. PCIe threaded IRQ iflist[]/mon_if UAF and mon_if ordering bug
+----------------------------------------------------------------
+Root cause:
+  - brcmf_pcie_isr_thread() (pcie.c:1112) is registered via
+    request_threaded_irq() (pcie.c:1154-1155), so it executes with BH
+    enabled and preemption allowed. It reads brcmf_get_ifp() and
+    msgbuf->drvr->mon_if (msgbuf.c:957, 968, 1200, 1250, 1262) without
+    rcu_read_lock() and without teardown calling synchronize_irq().
+  - In brcmf_del_if() (core.c:962-993), drvr->iflist[bsscfgidx] and
+    drvr->if2bss[ifidx] are cleared at core.c:990-992 only AFTER
+    brcmf_net_detach() / kfree(ifp), so adding rcu_read_lock() to
+    readers alone would still leave the UAF open.
+  - Similarly, brcmf_mon_del_vif() (cfg80211.c:974-976) calls
+    brcmf_net_detach(ndev, true) (running synchronize_net()) BEFORE
+    clearing cfg->pub->mon_if = NULL at line 976.
 
-Controlled QEMU Observation
----------------------------
-In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
-an out-of-tree module populated hw_list[0] with a dummy eth/WED device,
-added a 180 ms delay at mtk_eth_set_dma_device() during
-mtk_wed_attach(), and called mtk_wed_fe_reset() under rtnl_lock().
-Lockdep reported the circular locking dependency between rtnl_mutex and
-hw_lock, and both tasks blocked across our 4.5s watchdog window.
+Suggested fix direction:
+  - In brcmf_del_if() (core.c:962-993), clear drvr->iflist[bsscfgidx]
+    (via rcu_assign_pointer()) and drvr->if2bss[ifidx] FIRST, wait for
+    an RCU grace period (synchronize_rcu()/synchronize_net() or
+    synchronize_irq()), and only then detach/free ifp/ndev.
+  - In brcmf_mon_del_vif() (cfg80211.c:974-976), clear
+    cfg->pub->mon_if = NULL before calling brcmf_net_detach(ndev, true).
+  - Protect msgbuf.c iflist[]/mon_if lookups with rcu_read_lock() and
+    rcu_dereference(); in brcmf_msgbuf_process_event() (msgbuf.c:1209),
+    end rcu_read_lock() before calling brcmf_fweh_process_skb(...,
+    GFP_KERNEL) (passing msgbuf->drvr) or switch to GFP_ATOMIC so a
+    sleepable allocation never runs inside RCU.
 
-The test covered attach and front-end reset. We examined detach and
-the WLAN callbacks by inspection. We did not run kernel selftests or
-test on physical MediaTek Ethernet or mt76 WED hardware.
+3. Duplicate IF_ADD skips cleanup and NULL-derefs P2P_DEVICE
+------------------------------------------------------------
+Root cause:
+  When drvr->iflist[bsscfgidx] is already populated, brcmf_add_if()
+  (core.c:894-906) logs ifp->ndev->name without checking ifp->ndev !=
+  NULL in both the ifidx != 0 branch (core.c:897) and the ifidx == 0
+  branch (core.c:903), causing a NULL pointer dereference if the slot
+  holds a non-netdev P2P_DEVICE. In the ifidx != 0 branch, calling bare
+  brcmf_net_detach(ifp->ndev, false) (core.c:899) instead of
+  brcmf_remove_interface() also frees ifp->vif while skipping protocol
+  and p2p/btcoex VIF cleanup.
 
-Design Question
----------------
-How would the maintainers prefer to enforce a consistent rtnl_mutex ->
-hw_lock ordering across mtk_eth_set_dma_device() (including multi-WED
-DMA device selection), dev->wlan.reset(dev) callbacks, and
-mtk_wed_detach() / mtk_wed_exit() synchronization?
+Suggested fix direction:
+  Guard ifp->ndev == NULL before logging ifp->ndev->name in both
+  branches (core.c:897 and core.c:903), and replace core.c:898-900 with
+  brcmf_remove_interface(ifp, false).
+
+Reproducer and patch status:
+  Identified by static code analysis; not yet reproduced on hardware and
+  no compiled/tested patch or Fixes: tag is attached yet. Trigger
+  outlines can be shared privately with the maintainers on request.
 
 Best regards,
-Pei Wang
-
+Damian (kaczordodgers)
