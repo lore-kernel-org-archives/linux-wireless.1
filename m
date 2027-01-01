@@ -1,61 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798815828;
-	b=L75I1JsPLgeC4xdDSEYD+KrFJIczMZkF5YNLOIdWrfD6h0UDUi/hvLBxfSzi0D7K6y8Q
-	 34dMLGnxpnLv3ZJR0s/YcyMNut2VG4kVtm0hiYaw+KP2upxyEPmmZDrSwPFuZ3K0FRTps
-	 WkVKcGvjglNIpwwCsyaQPLwHqcw1A7auSe/brfTEcgAeTBipZ4nOwZXAgRF93hlzRE6q4
-	 W1rNQsFDNxL3RgSLwapqJlUivcXJgld5fgR1DXhC3BttR3A170ACojQDNqeDiJLGGviBB
-	 5ryfjAfn0/PPUwQHARoIP2HbkpzByM1+YAusRJqtCv3lCl4x2fq0dt8TXPqmJDErPsQ==
+	t=1798818152;
+	b=oYVssh447sOcw41bd/3a9W8koqQzPdLsqSBZQKfpTYXN+Aka8+HyYc6O7dz9Vpc51R4D
+	 9Yudn0u84KAkOauvgEkEjutm7t9nVkXCdfFSgaLUn2Elql/t6N0jAe5CwJsFvia/wqrEh
+	 hhb/QL4XjJhZVWyKzNQpDiwNZ/RwnZUmL3McXbL0Rd9dGaSvsa0GxpbM/n1eFdB2smA4/
+	 TnSLc/uOYt2pXoxC5D26cerzfqgS2wdEl48oH/ACnlPsBsW9BAhoGiDK7cv7/CAx4nQf6
+	 fhUqXZn1yNcPWsXIBobFD9fTCcGoHvIFh5SqSCy2MfN2SIXs1BDgv1zSCF4pdkjmmBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798815828;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=vjzED+yYo5+HAGwrQ8L0sDO2RD6AU9vAf7nhFhQ2n2A=;
-	b=mbzoLMRoShwxL1pcfkBYkRlCtpXVbOn3cNLG/wlUb+iqWRDgx7gGiQkTywa+/ozalwcs
-	 tYymhLWIw5YhCQ+lVfqFcuQqtt8EVpgMnf8Xc4f93BM7lEL+ColeEstIWX3q+PplTu3l5
-	 jQB2C0Zgu5elLnz4AvxzzSitDYfCiFzXBRLzSmHADJj+RBOaZ40yLQ9MmjhcN/6zzIP5Z
-	 ICBlOcDdLI0Ez+/eTy3lK/w3vWN0ofLqLiMdaKp8RLnm4vE0BlcsRK6UlSCtsKC0dvXXE
-	 CEOk5dvyBjcOIlsekrxRVbIZQyuSpYZT4oicCcdApacrEpXurKPQ384XIGYVn3oNvDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818152;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=aUaPfGJUvOdzxVT+pHOWllKmDZFSmGBmvtcuz8cV0/M=;
+	b=iE0GE+UcAZNPOkWMjM6fPeEW0/o7ZT3fTrA87A27A7Jdtpe1l3kI1/lXqCgxYp+nxhtN
+	 mBRZj3fmYlZgJ7CwNhzEXF0z5ae3WNDn9K4nevv+hlcjblw2s+T4oYIAs7HrQ5dql5oGo
+	 +sfWibJXqMaMuvjhFxnUtqg/9AbcN3C1IliFA+hnmwAbM/A7a9177pzDUKCOyjogI7cVT
+	 dL09MkUL9s1xJeDULjhmiOdiJKEeCNHrKORJdMllmJUEcVadz5YeFzBl/dG584RLdaGdf
+	 NWOQjZWFqzEVoM77DyaKlhbdz+93UEvYcF13r1v74vOpbSIx1BGTjHLuD9effcWS5gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=kWQf+xxN;
-	arc=none smtp.remote-ip=185.67.36.65
-Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3F0606A686
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 15:03:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F3F0606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=kWQf+xxN
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout01.posteo.de (Postfix) with ESMTPS id A7941240027
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 16:03:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798815824;
-	bh=vjzED+yYo5+HAGwrQ8L0sDO2RD6AU9vAf7nhFhQ2n2A=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:From;
-	b=kWQf+xxNQKZvHQVVLfxep1llOwgzscoKvKvdybdg3HVafcpKv7eBrz0yfYkyqXXbh
-	 Wwz02dRcLsRqw2lwjjcxo+Sq9GgRNr1q1LwW80RdcPOqA1Bg5UCigneiTbOwcUksX+
-	 q25zxDA62tRed3Go7Fo8pgXeBOxXmigIkMoVaQ8WvVcr9OxtIYDjzvBawRdodBNyjr
-	 JMbIhxDHKN4X5rMFlS8Dmb1gwmctyP6LiHivBLS2W68uX2ZG9sROwK1DMSIeB8hCjM
-	 StbInuCzg0n9ysgmQvGdQR3QnJcGG/6sFLpqkKYtDxT32A0RnLC0L4lN5FPzlmpFUf
-	 a8RAzsHPu4YLA==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4k16Ws1y1gz6twP;
-	Fri,  1 Jan 2027 16:03:37 +0100 (CET)
-From: Nick Hainke <nick.hainke@posteo.de>
-To: linux-wireless@vger.kernel.org
-Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Felix Fietkau <nbd@nbd.name>
-Subject: [PATCH ath-next 0/2] wifi: ath9k: DMA barriers for the descriptors
-Date: Fri, 01 Jan 2027 15:03:37 +0000
-Message-ID: <20270101150307.572389-1-nick.hainke@posteo.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE87606A31F;
+	Fri,  1 Jan 2027 15:42:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE87606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-05 (Coremail) with SMTP id zQCowAB32EFjyTdrgZOWAQ--.28048S2;
+	Fri, 01 Jan 2027 23:42:27 +0800 (CST)
+From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+To: johannes@sipsolutions.net
+Cc: linux-wireless@vger.kernel.org,linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] wifi: cfg80211: add smp_mb() before wake_up_var() in wdev_put()
+Date: Fri, 01 Jan 2027 23:42:27 +0800
+Message-ID: <179881814708.715276.4332065934513149466@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -65,38 +51,67 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:zQCowAB32EFjyTdrgZOWAQ--.28048S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ArW7CrWxKFyfZrWxWFyDKFg_yoW8ZFWkpr
+	yruF9Yqr1rGF48Zr4rJ3W7WFyrZF1YyFZ3urW0k3y3Wr98Jw1rtr15KFyjyryrtFZYy398
+	Zw4UXrWFkFWq9aDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUv0b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xS
+	Y4AK67AK6ryrMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWU
+	AwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
+	0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
+	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5
+	Aku3UUUUU==
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-ath9k relies on the order of its accesses to memory that it shares with
-the chip by DMA in two places without a barrier: it reads the status
-words after it has seen the done bit, and it writes the link to a new
-descriptor after it has filled that in.
+wdev_put() calls wake_up_var(&wdev->refcnt) immediately after
+refcount_dec_and_test(&wdev->refcnt) returns true. Unlike
+atomic_dec_and_test(), refcount_dec_and_test() performs
+atomic_fetch_sub_release() followed by smp_acquire__after_ctrl_dep()
+(dmb ishld on ARM64, fence r,r on RISC-V), neither of which orders the
+store of 0 before waitqueue_active() inside wake_up_var().
 
-I found both by reading the code and have not seen a failure.
+When _cfg80211_unregister_wdev() tears down a pure wdev (!wdev->netdev)
+while holding RTNL and rdev->wiphy.mtx, it can enqueue in
+wait_var_event(&wdev->refcnt, !refcount_read(&wdev->refcnt)) and sleep
+in TASK_UNINTERRUPTIBLE after wdev_put()'s waitqueue_active() check
+returned false. With refcnt already at 0, no further wdev_put() runs,
+hanging unregister indefinitely while holding RTNL and wiphy.mtx.
 
-Tested on x86-64 and on arm64 (Raspberry Pi 5) with an AR9280. On arm64
-the card was a station under TCP and UDP traffic in both directions for
-17 minutes, 10.6 million frames sent and 6.4 million received. No
-failure was seen and nothing appeared in its kernel log, with and
-without the series. The arm64 build gains six barrier instructions, x86
-none. The AR9003 paths were not tested.
+Add smp_mb() before wake_up_var(&wdev->refcnt) in wdev_put(), as
+documented above __wake_up_bit() in kernel/sched/wait_bit.c.
 
-An AI coding assistant (Claude) helped to find the problems and to
-write the patches.
-
-Nick Hainke (2):
-  wifi: ath9k: read the descriptor status only after the done bit
-  wifi: ath9k: finish a descriptor before it is linked into a queue
-
- drivers/net/wireless/ath/ath9k/ar9002_mac.c | 2 ++
- drivers/net/wireless/ath/ath9k/ar9003_mac.c | 6 +++++-
- drivers/net/wireless/ath/ath9k/mac.c        | 4 +++-
- drivers/net/wireless/ath/ath9k/recv.c       | 2 ++
- drivers/net/wireless/ath/ath9k/xmit.c       | 2 ++
- 5 files changed, 14 insertions(+), 2 deletions(-)
-
-
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
--- 
-2.98.0
+Fixes: 13c20e8be327 ("wifi: nl80211: prepare for unlocked wdev-only ops")
+Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+---
+Verified against torvalds/linux 4282ca8931bb and checked under an
+AArch64 ordering model (before: missed wakeup reachable; after:
+prevented). Not reproduced on ARM64/RISC-V hardware.
+diff --git a/net/wireless/core.h b/net/wireless/core.h
+index ef1a428..b00af8f 100644
+--- a/net/wireless/core.h
++++ b/net/wireless/core.h
+@@ -283,8 +283,15 @@ static inline void wdev_put(struct wireless_dev *wdev)
+ {
+ 	if (wdev->netdev)
+ 		dev_put(wdev->netdev);
+-	else if (refcount_dec_and_test(&wdev->refcnt))
++	else if (refcount_dec_and_test(&wdev->refcnt)) {
++		/*
++		 * Order the refcnt drop to zero before waitqueue_active() inside
++		 * wake_up_var(); pairs with prepare_to_wait_event() in
++		 * _cfg80211_unregister_wdev().
++		 */
++		smp_mb();
+ 		wake_up_var(&wdev->refcnt);
++	}
+ }
+ 
+ static inline bool cfg80211_has_monitors_only(struct cfg80211_registered_device *rdev)
 
