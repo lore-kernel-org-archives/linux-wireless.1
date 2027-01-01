@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818512;
-	b=4wO0TECdmh4XdEbPWLao5sS1AjjsEbQISLgWxvzjVzBvXMwDpupFJc4G8uibkZkIHuhu
-	 86GtS1FsDOM9pYFxeVP6Zjmn2GVSMleyyeYr9/kklTgW9Uj0990ySke+Gm0i6mGCF7MRs
-	 vuD5JaIlK2qdNkAfxVcran7ipuN0slFPpKL5L+s/HF70fZ84iE74QEzwq0nfxnFpKxwpv
-	 mfBSoVIL0leOU6mVHENPdjSvZDJz8oRSWxkknJON15acEtGht0G744oMGD2XddID+czQD
-	 1aAZ8XFvpWw2bNJz1dzMODElVqq4iNFpqowlOisT70SoW6Yyt+fUPz/aeVejOIVSPCg==
+	t=1798818532;
+	b=b+NybCUn1Xpx61D7SJAyBR96C82b0VNEtVncqcBKmF5m5zosGu+avOD0KBGRoau45A8f
+	 +8XfGWCOLnvMfDmyrRSpASy0e7o1N63Cti696mkrl8EdUgtGyk6pLJXu6W5BecOQvUrDL
+	 Hr+NjomjH2MeB3iy93JV6lfA5hB3y1I7UqsKVas1rmWvaYC913xQrxetatvh5zDMscVwa
+	 PM9WWpJltuVNHAUTOzNPBbVqZpPS+QWPX7JHmvVUyh3SOqyPe4AcB6bG4IDZkpIdPRmDZ
+	 vJJBM+T8aDrdKeczRL5NlEnZkRgN3t9x6tmI3CUkyWLFFV3+q8libP/mJtMbXMYwNEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818532;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=3M931TLJeelkAFSjp8jsHGub6da24LmE+goKH8CUMB4=;
-	b=EDCFn5z1URQ6par5dBupF97tDEJCvT09UNV+qx3hewX874blt6gT+6j4VB97pweqyZii
-	 /x116POv0UGN+4C8F5pnRII9I+NcphhUMo5M3PP/kt9G5CM2iZx8tPyKrXIHdz2jppexl
-	 Q+L9tkocyJbkF8TQTFfwbUMFVjMh0m3d10y2Zn8izGyNlEj1R/J2T6HnGOCBBPWGbkz0R
-	 FYilkvHVAayeTZjIapIrA881H4iAuME1b1pMfj1Im5mEbA0EBCnfshYQLrwwaX2OHQQce
-	 GbjuAjjepT0AHC6DXVVzStix+do5EzRcZw6W8xgjIsFzo+SuZpkJxiRvwiKdNi8h4PA==
+	bh=QZVCQleNV8ohMN+oXVuZxLLXqrm74swjXE/NvnE9sdY=;
+	b=JNSAZ64L7/KeIf13T7taQjb8wc0ha5nBhcAjkEwsvcODWYTI7jKSTfAkLjIfWROv7eBp
+	 QjDTKm6TH5MZYaXn6s7lmD5Wer5VbcE6nJR84zFODvr8DJO1g8sCXRzKsjUaEEj7NoMoG
+	 pq6c6gbcwxS5d4EkQrL+xBPTZs6AiZyxsGkSfDOVi0tR68Rm1xoFba9dvxc5GfhbdRIe3
+	 jtnl0l4o9+zAWdgRj+p+rMMa8PlEVJzTOYbnLB730A/g65zE21xmt67NW3SzOV4ZWldiB
+	 0IVhKtleT+uPRDK4nkC05tcGJagRTy5oYjH9R88OBmb+97orfNHsY/95kcCQdE5yRkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WvVUZtnP;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b="R4/m/63X";
 	arc=none smtp.remote-ip=132.226.202.154
 Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C57CA606A687;
-	Fri,  1 Jan 2027 15:48:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C57CA606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F2FA606A696;
+	Fri,  1 Jan 2027 15:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F2FA606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WvVUZtnP
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=R4/m/63X
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=3M931TLJeelkAFSjp8jsHGub6da24LmE+g
-	oKH8CUMB4=; b=WvVUZtnPeR90QBZL7KEcH97geHhmR8J7BEt9DA5zMUeNR6vroM
-	JYQCvmKSCb2cSnSG/ylTtO+4+jbJT0TThhuq34WjsvFznzhLBlJbYQlIzfys6IPS
-	iH+WgnJHmMPK5c0TcUqRIS6QdjmJhCEH22U83+QOCvphzScjM8lLkkZeY=
+	Date:Message-ID:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=QZVCQleNV8ohMN+oXVuZxLLXqrm74swjXE
+	/NvnE9sdY=; b=R4/m/63XuGaCxDvlrh1tpMp9X17HJ7qtz/m31sPQEHLQ+qchdH
+	VL8i3sJN+P0Ba5JwcAoL1NFAcbfuBnuMK4Nox0RGmA3upk63RWP92e9FDalx/fRu
+	t5sGB8KlukV78iCcirtRE9oGIIlzANSmdmN9W2/No7erQ2ho+lvSD+VPg=
 Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web4 (Coremail) with UTF8SMTPA id ywQGZQAH1jnHyjdrEKFTAA--.55678S2;
-	Fri, 01 Jan 2027 23:48:24 +0800 (CST)
+	by web2 (Coremail) with UTF8SMTPA id yQQGZQDHIbfbyjdrNj41AA--.14318S2;
+	Fri, 01 Jan 2027 23:48:44 +0800 (CST)
 From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Keqin Zhang <2024302183046@whu.edu.cn>,
-	Jeff Johnson <jjohnson@kernel.org>
-Cc: ath12k@lists.infradead.org,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
-	Harshitha Prem <harshitha.prem@oss.qualcomm.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jacobs Wu <jacobs.wu@mediatek.com>,
+	Stella Liu <yu-ching.liu@mediatek.com>,
 	linux-wireless@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [BUG] wifi: ath12k: ag->mutex/core_lock deadlock in ath12k_core_hw_group_create()
-Date: Fri,  1 Jan 2027 23:48:23 +0800
-Message-ID: <20270101154823.6081-1-wang-p23@mails.tsinghua.edu.cn>
+Subject: [BUG] wifi: mt76: mt7925: wiphy_lock deadlock between ieee80211_stop_device() and mt7925_nan_deferred_work()
+Date: Fri,  1 Jan 2027 23:48:43 +0800
+Message-ID: <20270101154843.6246-1-wang-p23@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <179788209634.243262.4974251892845813877@whu.edu.cn>
-References: <179788209634.243262.4974251892845813877@whu.edu.cn>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -70,88 +70,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQAH1jnHyjdrEKFTAA--.55678S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxWFy7ZrykXr1DKw13Cr1rZwb_yoW5ZrWrpF
-	W8Xrn8tFW8uFs7Wr1jqw1xZa48X3WkGrZ0gr13J3WrCFn8CrnayF1rtF4YvFZ5tF43A3Wj
-	kws0vry8AFyjyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+X-CM-TRANSID:yQQGZQDHIbfbyjdrNj41AA--.14318S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJrW5Cw4rKw4UGrWDtw4xWFg_yoW8Kr13pF
+	Waq3y7K3yUGw1UZrWUJr4UXFWUuw4UGF43Ar18Wr1fC3WayF1xXw1jkFyfta45CrZ7A3yx
+	uFWkJ3s5ArWj9a7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6ryrMx
-	AIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
-	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwI
-	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWx
-	JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcV
-	C2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8Ma0PUUUUU==
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgITCWs21LB0lwAFsF
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXw
+	Av7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW5Ww
+	CF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j
+	6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64
+	vIr41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_
+	Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42
+	IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUk0D7DUUUU
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQETCWs204CAZQABsw
 
-On Mon, Dec 21, 2026 at 07:41:36PM +0000, Keqin Zhang wrote:
-> While auditing probe and teardown synchronization in
-> drivers/net/wireless/ath/ath12k/core.c and
-> drivers/net/wireless/ath/ath12k/qmi.c, we found a deadlock between
-> ath12k_core_init() / ath12k_core_hw_group_create() and the asynchronous
-> QMI event worker ath12k_qmi_driver_event_work() (verified on v7.4-rc4,
-> commit 7cd8495c0f16).
+Hi maintainers,
 
-Hi Keqin and ath12k maintainers,
+A static concurrency/deadlock analysis tool flagged an AB-BA deadlock in
+drivers/net/wireless/mediatek/mt76/mt7925/ (inspected on mainline commit
+ec4bfec84a86), which we confirmed by manual inspection and reproduced in
+QEMU. Because fixing all cancellation points touches shared mt792x code
+as well as both PCI and USB teardown paths that we cannot exercise on
+real hardware, we are reporting the issue first for your feedback.
 
-I independently ran into this same teardown deadlock while auditing
-ath12k on mainline commit ec4bfec84a86, and wanted to add two pieces of
-evidence and a note on an overlapping patch rather than opening a
-duplicate report.
+Root Cause & Locking Cycle
+--------------------------
+Since commit 86bd20cb500a ("wifi: mt76: mt7925: support deferred NAN
+schedule update and cluster events"), mt7925 queues
+dev->nan_deferred_work onto mac80211's local->workqueue via
+ieee80211_queue_work(), and mt7925_nan_deferred_work() acquires
+wiphy_lock(dev->mt76.hw->wiphy).
 
-1. Earlier QMI events also hit ag->mutex before FW_READY
+However, mac80211 flushes local->workqueue while already holding
+wiphy_lock() in ieee80211_stop_device() and __ieee80211_suspend():
 
-In addition to ATH12K_QMI_EVENT_FW_READY ->
-ath12k_core_qmi_firmware_ready(), two earlier events handled on
-ab->qmi.event_work also acquire ag->mutex:
-- ATH12K_QMI_EVENT_HOST_CAP -> ath12k_qmi_host_cap_send()
-- ATH12K_QMI_EVENT_REQUEST_MEM -> ath12k_qmi_alloc_target_mem_chunk()
+  ieee80211_stop_device() / __ieee80211_suspend() [holds wiphy->mtx]
+    -> flush_workqueue(local->workqueue) [waits for nan_deferred_work]
 
-Because ath12k_core_soc_create() starts QMI via
-ath12k_qmi_init_service() before ath12k_hif_power_up(), a single-device
-power-up failure can deadlock in err_qmi_deinit ->
-ath12k_qmi_deinit_service() -> cancel_work_sync(&ab->qmi.event_work) as
-soon as HOST_CAP or REQUEST_MEM is queued, without needing FW_READY to
-have arrived yet.
+  mt7925_nan_deferred_work() [on local->workqueue]
+    -> wiphy_lock(dev->mt76.hw->wiphy) [blocks on wiphy->mtx]
 
-2. Controlled QEMU reproduction
+Controlled QEMU Observation
+---------------------------
+In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
+an out-of-tree module raced ieee80211_stop_device() against
+mt7925_nan_deferred_work() queued on local->workqueue. Lockdep reported
+the circular locking dependency between wiphy->mtx and local->workqueue,
+and both tasks blocked across our 4.5s watchdog window. No physical
+MediaTek MT7925 PCI or USB hardware was tested.
 
-Since I do not have physical ath12k MLO hardware, I tested this path in
-a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86
-using an out-of-tree module that simulates an ath12k_hif_power_up()
-failure while queuing ATH12K_QMI_EVENT_HOST_CAP on ab->qmi.event_wq
-(with an 80 ms synchronization window). This triggered a lockdep
-circular locking warning between ag->mutex and
-(work_completion)(&ab->qmi.event_work) and blocked both
-ath12k_core_init() (in cancel_work_sync()) and
-ath12k_qmi_driver_event_work() (on mutex_lock(&ag->mutex)).
-
-3. Overlap with the in-flight recursive core_lock patch
-
-There is also an in-flight patch on linux-wireless targeting the
-destroy: rollback loop in ath12k_core_hw_group_create():
-  https://lore.kernel.org/r/20261218164746.3544038-1-sashal@kernel.org
-
-That patch removes the outer ab->core_lock around
-ath12k_core_soc_destroy() to avoid recursive locking in
-ath12k_reg_free(), but ag->mutex remains held across both
-err_qmi_deinit (ath12k_core_soc_create()) and the multi-device destroy:
-loop, so the ag->mutex <-> ab->qmi.event_work deadlock on HOST_CAP,
-REQUEST_MEM, and FW_READY still occurs with that change alone.
-
-When dropping ag->mutex around ath12k_qmi_deinit_service() / rollback,
-keeping ath12k_hw_group_mutex held across group creation and rollback,
-marking members as tearing down so late QMI events do not start a core
-or allocate target memory, and still protecting shared ag->mlo_mem
-cleanup in ath12k_qmi_free_target_mem_chunk() under ag->mutex appear to
-be needed to avoid races in multi-device MLO groups.
-
-Not tested on real ath12k hardware.
+Design Question
+---------------
+Converting dev->nan_deferred_work from struct work_struct to struct
+wiphy_work (like dev->reset_vif_work) would keep the NAN work off
+local->workqueue. mac80211 would still flush that queue under
+wiphy_lock(), but the flush would no longer wait for the NAN work.
+Could the maintainers advise which layers should own wiphy_work_cancel()
+and pending-flag clearing across mt7925_stop_nan(),
+mt7925_remove_interface(), mt7925_stop()/mt7925u_stop(), PCI
+unregister, and shared mt792x USB disconnect?
 
 Best regards,
 Pei Wang
