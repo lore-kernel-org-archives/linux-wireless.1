@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798807602;
-	b=tjmOkoiZEF8g+YephcZoHexzqHP19nIJ9FRgcNfVovll9MaWQzaj6WiKCu2ww8kuauvH
-	 03qpFvw2mM3nIyE7VxK9iewHRARYZR8np7le042vwkOOSz1VoKtrY+6scGOPUGecUOpyZ
-	 2pWDaAEKTuefOYEmKvbj8piL9FzxzoFAvdAnaJM6NxwJgz8v/d/r7sBZoBq7YqyoE504J
-	 3GTSUbGIRthTi+C5Pj3XiL80wINildTiLs79LDHrxRegQVELBlNmWqwpv+QxIHoFQxWei
-	 zQxZ/EqqkG5XIm8+FMyCE9+ZpSy5UF5f9BGPJHqK92pVJyPtIzFvK8dRVE6uTGOcPGQ==
+	t=1798809995;
+	b=aEVsnZUu6xn48bdrFbNKhlQ3NpMsH4afE3kx6WMhft/zuo907Hc200nes82Jr5xAASTh
+	 2ReJzxlhXY4+vXu9HR7YLvhvBduoGWWaMOcRDlRQd2L3H00Odg9/R+rSuU8NBDW4o5YhQ
+	 krXCO6ubEqFcq2hv4Lj6SvGw3Ljapy5l+hUnYioDMUlrfPa/69Smh3TP1mjNTpRxFTTyU
+	 1HwZLxhDaNnGYMrC8LPC1d0TV4K9NVSq2hckZKC4AInwaSmb+x0Kza/7MWaYZaKOO3pJY
+	 GSdldHJbRFkRYETLMUd/2YQMzh5jf2mGVFS0LQGvX+Y2J+6OHIJLhp0gyOVWrSqX+8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798807602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798809995;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
 	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=IvOxpOwYZCG4+SRv7ftZAUX3Wb9g+N/CtFeNMZMPwzg=;
-	b=yUyY2O29ZO04nJLngXVZGGtinq6vzBbKfrQ0izu6rEtHWmsHSs0VFwvfU2UYYhPidrw2
-	 t1ipSr0X4G2TJsRMqqrBpXhCFZYVXbmud9bUweuGklwyoO/wnRnfYGdeZSwYIy175XDKL
-	 z1iNs4jcXcVV9QACSTRofYklWR3S5NdANggmj04D9MJJ6DzFYlb53As05HNDJroquW8U7
-	 HNoMz+XcGEPCwT4YhcrpebMEdbSz3xNO/88W4aPuoXwJ62C0ftOOwQ2t+ch+nGDTSh2Op
-	 yrPCy+aqYcW94CL+2FuiLLbdWwFzqHADgE/pSK09c81sfPF/WFdTQj/DMZ+IHmSuBmw==
+	bh=wAKtD/ouUlcTW1tTjm8jNVAHsh4012McHI5Xl0O4Qu4=;
+	b=Tl5nOqymNvXTzUy6+m46Z88stI6dK27xm4LWvCTdQgaB97H9VlyTHxKloVhH2yvy2C7Q
+	 7yLJoJF0B5RUpOgAvEfcjNJE2x1+2q9vpWA7ZWHaml9exFLw8dm9wE26cpkRM6AzmuuhP
+	 HN8ZQ87sJRV3MDJXtLoR+pLHhcH0PBPwmUlWcJXSf6/QL127Q4vluV7sl2jy9yrL8o6cp
+	 418acnoifR044wBKvrBDAO6ijrOqG+7jdK/Y90lU6XF5HiQqsmvlbKOoot4zdQtDIKt3c
+	 fYnobVejFxTeZwGlnA8R6C/vBaBqk9tVWmrDAd0MWuRHsTAvxuk3p0H7V3/7WT5BEHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=QYHwr0AO;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=GOorXekQ;
 	arc=none smtp.remote-ip=185.67.36.66
 Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A185D606A683
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 12:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A185D606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 486C5606A31F
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 13:26:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 486C5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=QYHwr0AO
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=GOorXekQ
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 0BFB7240103
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 13:46:40 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id 77ADF240101
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 14:26:31 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798807600;
-	bh=IvOxpOwYZCG4+SRv7ftZAUX3Wb9g+N/CtFeNMZMPwzg=;
+	s=1984.8680eb; t=1798809991;
+	bh=wAKtD/ouUlcTW1tTjm8jNVAHsh4012McHI5Xl0O4Qu4=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding:From;
-	b=QYHwr0AO6wJURQ3Qo1qFvZ5FkS/mKv4gSpAnbkKvPOIXi27LhmQKZFblopJBcot9c
-	 xTNbPyP+ceUzq6/35JKNua2gmABXKgPWWMXRMZpOE2npQO7f2QnNuBTSdWseT75n5u
-	 xil3VxCJFfTt9NXpoPRJjFYmm25qPNXIIf2710KL/3vOm+YG2Xzhaahr068zoyz4eu
-	 0pFPeWyKdMYQkW+oel9/u1DUvQJ5247f/wFVgtdhMDn72QoxqvZwuSoi79FGDFGxU7
-	 CSuU84KPeK6OPwMgWtKDH4oMl4pY8DgWA5ruP72Hpw3U1SaSJsBRWpkHSq25BX7WAr
-	 ohJfBQlryzWSw==
+	b=GOorXekQf/Uk4e9Cq5kOyCze6fQOGGBmmJ0B+gK8mZ7TkbQ3PtKHog9MAQWB+Y/aV
+	 290nTvV7YzMCfu50hCp/pyEmzgX9WPvLgMIAjZyyC64Kyc120wBQLXLbpbcJjK6wAQ
+	 PPE2r25qAkpWow0e6hbqfy2GTpVAaEdPrXkR9bSIeAi61nrnbZhPbA/7PaBFBdjhBY
+	 TzPJOtuOCgA8YOmfSnBXDvITnLou46ce5BYEepwqtvI/qzyGu50NbTYnpMiuu/4vvB
+	 R14NcPpZXQYUazZ7sX/cfQ2nXKjMgDRpqT1pA27ahsYU8GFheV8FRzve427S9x+lyM
+	 8qxQLDd94CNKw==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4k13Tm56n3z6txs;
-	Fri,  1 Jan 2027 13:46:36 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4k14Mm3wtjz9rxG;
+	Fri,  1 Jan 2027 14:26:28 +0100 (CET)
 From: Nick Hainke <nick.hainke@posteo.de>
 To: linux-wireless@vger.kernel.org
 Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Simon Wunderlich <sw@simonwunderlich.de>,
-	Sven Eckelmann <se@simonwunderlich.de>,
-	stable@vger.kernel.org
-Subject: [PATCH ath-next] wifi: ath9k: fix use-after-free of the spectral relay channel
-Date: Fri, 01 Jan 2027 12:46:37 +0000
-Message-ID: <20270101124629.218606-1-nick.hainke@posteo.de>
+	Felix Fietkau <nbd@nbd.name>
+Subject: [PATCH ath-next 0/2] wifi: ath9k: two fixes for U-APSD service periods
+Date: Fri, 01 Jan 2027 13:26:28 +0000
+Message-ID: <20270101132616.238434-1-nick.hainke@posteo.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -69,70 +67,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath9k_deinit_device() closes the relay channel of the spectral scan
-before it unregisters the hardware, because that removes the debugfs
-directory the channel is in. The interface can still be up then, and
-the RX tasklet keeps passing FFT reports to ath_cmn_process_fft(),
-which writes to the channel while relay_close() frees it.
+ath9k ends a U-APSD service period for mac80211 but does not set the
+EOSP bit in the last frame, so the station is not told. Patch 2 sets
+it. Patch 1 comes first because the frame that ends a release can be a
+fragment in the middle of an MSDU, and that is where the bit would
+then go.
 
-Take the channel away under sc_pcu_lock, which the RX path holds, and
-close it afterwards.
+Tested on ath-next on two AR9280 (PCIe) boards. ath9k has no U-APSD
+client side; the station ran test-only changes for it.
 
-On an AR9280 AP on wireless-next with KASAN and a background spectral
-scan, unbinding the PCI device gave "BUG: KASAN: vmalloc-out-of-bounds
-in relay_write" or "slab-use-after-free in relay_write" in 9 of 11
-attempts. With the patch 45 unbinds gave no report.
+An AI coding assistant (Claude) helped to find the causes and to write
+the patches.
 
-An AI coding assistant (Claude) helped to find the cause and to write
-the patch.
+Nick Hainke (2):
+  wifi: ath9k: release whole MSDUs to a sleeping station
+  wifi: ath9k: set EOSP in the last frame of a U-APSD service period
 
-Fixes: af690092ce91 ("ath9k: Fix crash on module unload")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
----
-ath9k_htc closes its relay channel in the same order (before
-ieee80211_unregister_hw()). It is not changed here, I cannot test it.
+ drivers/net/wireless/ath/ath9k/xmit.c | 58 +++++++++++++++++++++++----
+ 1 file changed, 51 insertions(+), 7 deletions(-)
 
-Tested on a kernel with KASAN and lockdep; the reports need root and a
-running spectral scan. The test steps are available on request.
-
- drivers/net/wireless/ath/ath9k/debug.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/ath/ath9k/debug.c b/drivers/net/wireless/ath/ath9k/debug.c
-index 042a4f542a94..0655e6b74812 100644
---- a/drivers/net/wireless/ath/ath9k/debug.c
-+++ b/drivers/net/wireless/ath/ath9k/debug.c
-@@ -17,6 +17,7 @@
- #include <linux/slab.h>
- #include <linux/vmalloc.h>
- #include <linux/export.h>
-+#include <linux/relay.h>
- #include <linux/unaligned.h>
- 
- #include "ath9k.h"
-@@ -1371,7 +1372,20 @@ void ath9k_get_et_stats(struct ieee80211_hw *hw,
- 
- void ath9k_deinit_debug(struct ath_softc *sc)
- {
--	ath9k_cmn_spectral_deinit_debug(&sc->spec_priv);
-+	struct ath_spec_scan_priv *spec_priv = &sc->spec_priv;
-+	struct rchan *rc;
-+
-+	if (!IS_ENABLED(CONFIG_ATH9K_COMMON_SPECTRAL))
-+		return;
-+
-+	/* The RX path writes samples to the channel under sc_pcu_lock. */
-+	spin_lock_bh(&sc->sc_pcu_lock);
-+	rc = spec_priv->rfs_chan_spec_scan;
-+	spec_priv->rfs_chan_spec_scan = NULL;
-+	spin_unlock_bh(&sc->sc_pcu_lock);
-+
-+	if (rc)
-+		relay_close(rc);
- }
- 
- int ath9k_init_debug(struct ath_hw *ah)
 
 base-commit: 6c17058df51333bde765894cdb421862187d8c9d
 -- 
