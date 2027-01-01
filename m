@@ -1,95 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798773725;
-	b=cve2nTlqxTHE/8BaGQuhi4Ece5YM8r7+tbAoAWMfBq1aukf2ougKXW4+vPR8Zgb6HbU0
-	 h72y19V5OGyC67scxe4spyI2gPXGIjA94cfbXhCMY4jvtpC5YDAceGbVm2+mODLOEYdMJ
-	 FiaAURKtzwK9F9DwzqaA02ApOzoCVVf7Y5yrWQfk1fYawfVzFMyaJGpxwQtn3Y1n0ktd2
-	 EFjR46ZCI76fsyyIR4rBqeBLwqVDOZfHJDivnPuTV8alOMJ1Dad/1vjE+wSNkgmIKOwId
-	 VxdvY//dOEnUVGuX8H5+WMNaOFrdO1+Ff21B0gikGlhUeqkERHAkBh6v4mF3BVHrQjQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798773725;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:MIME-Version:
-	 X-Received:Received:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=H/hxMjEzwAFBixEMecG8TtdxVy347EmIJWyJfZNTqFA=;
-	b=pKZdpjY528HWD5t9OqwRT18vswgmplKXrGOkpztXkJBreIZ2GkHs6xDMBj9XqG2OKjw7
-	 T74wAvfkLVie+Y7VBzaKaYn1ZADN8KtrWdmJ0dolOpjRj5S+FdG6IsN6LXInuVp3Wab/l
-	 4an7sGF8+RpYHS/MfYaxE9rbhQLpCPMyWbzQtZhfEHTxIZzyb49zu2JWtYD8qmdAE6o4B
-	 YUn5tc7jPX+FzuAg0EeIePjnCWgsFNTThmqWPw0yPAHwo51kOrQvFBbvxc2fU2EK8pBIZ
-	 dY/07u2yKEuj+tLgWQUF/Gl9Jpqc+wS26PUNU0ZZjVUhnukNFNLWimfZZb+Lvs7e0EQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dkllcshj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798788313;
+	b=xnx3slQpM6WiqLL1ThovkXXkSeC7gagsuvy++0TleEArPaqyAeh2yD8ISve6FErN9SQT
+	 NsxH4rpocCQdj8sFKj2Ko16xvMU7XEsyZhQivxvXE1FYRyLdobyPdJGkpqK6eqAPJC43T
+	 PL4+MemOj84BvF9bxz/CwpffPt81MJlzdovCKta5GJoC6TvshPf1ezGRFznDnwWNVVATG
+	 T1BGq6mLTKJVGCVx6j+lSnw3plXJqlv3K8AWQmyRnTYGqv56GtPoNyf4onw2/IVnjE1Wv
+	 1UFkHW4AFztAh88YpTdQqdbB/BV6BSW69P83oiQ86FjgBG3T7rTzQSqq18TIYvNHCMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798788313;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=zAoCHNDhLWanCiglmI3fukQuNCeq2qyzdqRGvYO0IZc=;
+	b=auwefVAXEZ41LPyAU57LahMPcWLEM4Y5WxMNDuVORXEOZpStIe/KmbVnWgEcN7AH+YZN
+	 uQt1p8RlOS7qjq0EX2UK9KHdOKBLxR9OCLG61ttzRdJda2fR5oaI4lDKK1UvLfUm86+gV
+	 e71y0ns6AA6v3UpAXepn2jY6wwDNf0U849MKEg6eLNdfeWa8UnO26JXIh+ScOf+Foho5U
+	 8LjQ7zdF/xk0co17on+RFULuz3PYZGe7fFH+eGZrtpD1nrdSnZnTQeq5UJTGU4MNSQdD5
+	 GHBQpFSmyvz1AUNSExq/spMf3NmA9bQW2URjjSspiMsMFmf1l490k4QlW8FS4rOqfQQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QGaZUUnd;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C736606A31F
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 03:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C736606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCD9606A31F
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 07:25:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FCD9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dkllcshj
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-68093fbb824so5555777d50.3
-        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 19:22:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798773724; cv=none;
-        d=google.com; s=arc-20260327;
-        b=roaZobeTFFWNLYfgUua0HOa3UxeyJIIb49TB/iYTSyRI2/Qy6GYVIsIzVQFzjDhU1H
-         tb/Z81y2COIz+GLexgGdx5iZD/9KZzLplDIPgQ/PvC5oklZCR2Ou2imSIVot3EmpdJvC
-         PrAHMHpzGUVIEDY0g4uhElH9/STLaqG4/2f7/3j5yXZ86Te3G7wu3PJ91XHO0NdzuQoy
-         IM9ZF4Iq+8orSEeP2/nXcsyG6jkDnlqc27dVfaGuiMOkRBSmT++ZumUiu15+Fyt2E6Eg
-         9G/iUjlXvsp13XSTRXmPJXHyGvpxix4AoceVEhJWmREjReNiCSs6QuSK4IpBIXEb54Ja
-         7GPQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=H/hxMjEzwAFBixEMecG8TtdxVy347EmIJWyJfZNTqFA=;
-        fh=mj4sayIv6YnazGrA2aM94n2XGuP+5QLuZHdl9qODbTM=;
-        b=ptBq0S7GS7beaq+gS+/yuqmKw0JcEVkoHQFgPh4RF8aNog3UYxozGMWDN/wMGtYjf1
-         rokasLFTaXJq5vC8DffdzeckS8DPvjIEWUVAGV51qb/LD+M4Jh+Y8K5eRUB/vG4ddthP
-         4gEAji/FYQG2g5+Kz9ysaAtFaJMGKBOQfpj/4GxcXMiNP7eF6JN0tJfP+npglfF/l0C7
-         bSMxERQU2f8BhFTN8+yf5IBrv2sTASSSNDkeiKKhEkUwaOO3zUu+iSWkY2Ix1bSqd4z3
-         sn+7qQhQm6971vhk/KGIYeLzgBiiYQMXlS6erECXwSEj8E22RZSJU2p/HsnJg4w89mCV
-         /V7w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798773724; x=1799378524; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H/hxMjEzwAFBixEMecG8TtdxVy347EmIJWyJfZNTqFA=;
-        b=DkllcshjCMsr2/IhvjYDrxPdoH72sFDx3TZDQYaSlcKiwhuMw6sVSars6RvCuRI9kh
-         ZDrfX5E+oQf+jgjnXWug7/wl2jjLE+jbAmXto9QXQ9diO1okdlRhEiT3vZEZs2hKvYLs
-         l3Cp9GCY2lAK8waDGRS5ib0Q1TNZGGBuey1Q0nfRAmihxZP58iCt1RbQQ1V+JHmvKWW4
-         JJz3QTvEzZ47JU1IqOD0ZmGlNZTiz7zOZwWONzPHBbehoi8OmvRyezKhu97dd1tkJti2
-         8zhxiw0DMn8Ki0zm/NvCDN64Vxx88j3pQoNndqSyKsq+B2ihLc44rq5PJeioERuQpKF9
-         byfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798773724; x=1799378524;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=H/hxMjEzwAFBixEMecG8TtdxVy347EmIJWyJfZNTqFA=;
-        b=sqZXvtUYh8tZK4YOHJj8TZcY/p/oHwxLyOQXM9TkpwItuOUb9dfTaGKcttalA3U+um
-         6LqWqiqQjtr5tP3AtpfAeYeQ0S0LZ4hVblDN6K6AcxhA7D/01eRN0wWCdVpGCBwJTQIb
-         OdluCPamM37T19gZ2PB5+mnBcxLoEn2Pr9Z/3gcAAG9roW2KppvUq70JARIpzKy/CkDR
-         gQae3xLaxKUE97H6CieEXNAop0UJA2h59FyjOBOZ6Oa7OalhQEvHkR3sCth0OvRBqqvx
-         3UUQxo7jHOQK1QpFY94qoG+WeanIufZWeMuubVpqJUmunyb5ui7l9Nmu+p3x1jM5JCH+
-         XkEg==
-X-Forwarded-Encrypted: i=1; AL+hErH61q5lkeiUeehDI8GCvKj5LizEFYgEqbBHoGMKVRlFKpTfCUbMOUbYh8pnYevxof1ymXBUHE6bRZ6Unep/6g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmjT1/AaRb9OEKbvyx9ORmv0nYen8TbRiR9azRpLrJMM5Q36YD
-	eN3pCANrgUB6ZzfNecKo/2gn2z/H0bQlwg3pPXxQKEIxFDnZ/kp3W+Q6bS5a2ANoE7gNBrjdoY8
-	GiArW3FDf1T6UPbOt9iLuX/lKJt70qBWjbY84mJc=
-X-Gm-Gg: AZFdTZfJekjkLjG14IDxz3aBrVn9OGFQ8k7iaCZEzZOGanaTVSbgyjudTMSI1HPQWEL
-	eUBv08cg9TPtN0JtJYfBos9cw5nXvZFZYaoGwLmBgcgeAO9K55Ib6bCfjRjToF1YvgH2rfCJEra
-	dTfmzVph+fwkMeVe7VYaqYqrLP58wI0cgoFKEQgRIu1XoO927QXpRRm2dvYYzzHy0ONwKVC0mga
-	i+bckj4vFlmMhUXsl84bAHXxXzBP6iRkC0tc300heb3p9LcxslqbRV1Xc/yzJYWJqxtS3RjE5Fh
-	40CfaxqhoMmdE9I9on4ayJ/k4jGq9ZeRo0RUl9ToMI9JXbdPQq41hojWLwhFmgzYZfZV/sOkT9r
-	ly3kxxR4qn7m7MUTERIM4m+inVNOGYtNV7g42R0kpdCm+SP1NMotmbQJO65vhvtkYPRkUoGanhk
-	ybG1/I0ITziRBL8Y0HYyCq3Ej4a3XU7A==
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QGaZUUnd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=zAoCHNDhLWanCiglmI3fukQuNCeq2qyzdqRGvYO0IZc=;
+	b=QGaZUUnd+1MStyLkVx6DyMIV1bUByqL20gqZG/zueeM4mJFNeMJTZRgwqOzl3I
+	Vq233WwfdBIvsNLfOnfu545UDH0zmFapNkELudpPv8+Ah0AoiCl1xzpCO6obQKn5
+	wyfAIpWK3A6xs5plsBT5FebrJ/aki2DfxlKbJMgmULfj0=
+Message-ID: <ace63142-2780-4300-9ce7-8092c8227855@163.com>
+Date: Fri, 1 Jan 2027 15:24:39 +0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -99,283 +51,1089 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:690e:400d:b0:682:690:4c24 with SMTP id
- 956f58d0204a3-6820eb54803mr8285509d50.64.1798773724291; Thu, 31 Dec 2026
- 19:22:04 -0800 (PST)
-Received: from 138594053405 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 31 Dec 2026 19:22:02 -0800
-From: David Fisk <lord.xidious@gmail.com>
-Date: Thu, 31 Dec 2026 19:22:02 -0800
-X-Gm-Features: Aa3M54qP-wPk3mvEWw6sAgUBRu_k3xCO64AXANcHHIY7OqJvzx6qrwkDe9MaNcU
-Message-ID: <CAJiLh+28uOL=-OEizxZ9k99NUY5Nq6cO7-+5qM4oZuSoKAAjQw@mail.gmail.com>
-Subject: Unbounded heap out-of-bounds read in nxpwifi HW_SPEC response parsing
-To: jeff.chen_1@nxp.com
-Cc: francesco@dolcini.it, johannes@sipsolutions.net, 
-	linux-wireless@vger.kernel.org
-Content-Type: multipart/mixed; boundary="000000000000de75d70663f9a413"
+User-Agent: Mozilla Thunderbird
+Subject: Re: mt7921e: failure to reset causes network drop
+To: Devin Wittmayer <lucid_duck@justthetip.ca>,
+ moosager <moosager90@gmail.com>
+Cc: linux-wireless@vger.kernel.org, Felix Fietkau <nbd@nbd.name>
+References: <anG46qbvCqCHGF-f@fedora.fritz.box>
+ <20260910055018.29328-1-lucid_duck@justthetip.ca>
+ <aqVwl7fe5zHVYXT9@fedora.fritz.box>
+ <20260914212726.15728-1-lucid_duck@justthetip.ca>
+Content-Language: en-US
+From: Alex <18612298931@163.com>
+In-Reply-To: <20260914212726.15728-1-lucid_duck@justthetip.ca>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnr1C3VDdrGIkMUA--.13833S2
+X-Coremail-Antispam: 1Uf129KBjvAXoWDAw4UXrWkJrWUZrWfJF43Jrb_yoWrArW3Jo
+	WrK3y2vw48Gry8Xw4Iqw1xJwsrGr4xAFWfJF1jvr1xKFWUCFW2gF4vkr1fCay8XayFywn7
+	Xr4vkrZ5Kw4Y9a4kn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUU4SrDUUUU
+X-CM-SenderInfo: rpryliqsszmmitr6il2tof0z/xtbC-RnrrGs3VLkhLwAA3c
 
---000000000000de75d70663f9a413
-Content-Type: text/plain; charset="UTF-8"
+Hi Devin,
 
-Hello Jeff,
+Thank you for taking the time to provide the debugging instructions.
 
-I found an unbounded heap out-of-bounds read in the nxpwifi driver and
-wanted to report it, with a fix attached.
+For context, I'm just an ordinary Linux user with no background in 
+kernel development or debugging. I don't understand the code or the 
+debugging procedures myself, and I'm relying heavily on an LLM to help 
+me follow the instructions, interpret the output, and communicate the 
+results.
 
-In nxpwifi_ret_sta_get_hw_spec(), the driver walks a list of
-variable-length fields that the firmware includes in its response to a
-hardware-spec command sent during interface bring-up. Each field
-declares its own length, and the driver uses that declared length both
-to move to the next field and to track how much of the response buffer
-is left. The problem is that the declared length is never checked
-against what is actually left in the buffer before it is used. A
-firmware response with one oversized field makes the remaining-length
-tracker go negative, and because of how the loop compares it, a
-negative value is treated as a huge positive one instead of stopping
-the loop. The walk then keeps going well past the end of the response
-buffer, reading whatever heap memory happens to follow it.
+I've run the commands you provided. The collected system information and 
+diagnostic output are included below.
 
-I did not have the real hardware to test this against, so I pulled the
-exact loop out into a small standalone program, changed nothing about
-how it works, and fed it a fake firmware response with one field whose
-declared length is larger than what is left in the buffer. Running
-that under AddressSanitizer gives a clean, reproducible
-heap-buffer-overflow read every time, while a normal well-formed
-response with two valid fields parses correctly and does not crash. I
-also tried a response with a much larger bad length, which instead
-runs far enough past the buffer to hit unmapped memory and crash
-outright rather than just reading adjacent heap, so this isn't
-specific to one particular bad value. That harness and its output are
-attached.
+root@server:~# modprobe -r mt7921e
+root@server:~# modprobe mt76
+root@server:~# cd /sys/kernel/tracing
+root@server:/sys/kernel/tracing# echo 'reg == 0xe0010' > 
+events/mt76/reg_rr/filter
+root@server:/sys/kernel/tracing# echo 1 > events/mt76/reg_rr/enable
+root@server:/sys/kernel/tracing# modprobe mt7921e
+root@server:/sys/kernel/tracing# cat trace
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 511/511   #P:20
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+         modprobe-1733234 [008] ..... 204414.650294: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.650297: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.652184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.654185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.656181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.658178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.660195: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.662185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.664183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.666180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.668176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.670190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.672176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.674180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.676178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.678180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.680176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.682176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.684176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204414.686190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.688184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.690189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.692183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204414.694179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204414.696176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204414.698176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204414.700261: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204414.702183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204414.704174: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204414.706605: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.708318: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.710180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.712177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.714179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.716177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.718177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.720178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.722180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.724178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.726181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.728177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.730180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.732178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.734181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.736179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204414.738186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204414.740179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204414.742179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204414.744178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204414.746180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.748182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.750182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.752178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.754179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.756178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.758182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.760177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.762178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.764178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.766181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.768179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.770181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.772178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [003] ..... 204414.774180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.777276: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.779245: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.781255: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.783180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.785269: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.787280: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.789190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.791176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.793176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.795178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.797185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.799177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.801180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.803177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.805185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.807184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.809182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.811186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.813185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.815181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.817176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.819179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.821178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.823177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.825176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.827178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.829176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.831177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.833177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.835179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.837178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.839178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.841177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.843180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.845178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.847178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.849186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.851180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.853184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.855179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.857186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.859183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.861177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.863191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.865185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.867199: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.869186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.871177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.873185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.875191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.877185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.879184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.881177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.883194: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.885178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.887192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.889177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.891180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204414.893188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.895183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.897180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.899179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.901179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.903179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.905179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.907178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.909179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.911178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [018] ..... 204414.913177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204414.915187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.917200: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.919193: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.921183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.923172: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.925185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.927190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.929184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.931190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.933176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.935190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.937183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.939187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.941183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.943176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.945178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.947188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.949188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.951185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.953183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.955184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.957185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.959176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.961182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.963176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.965178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204414.967188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204414.969188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.971186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.973178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.975178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.977184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.979178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.981185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.983177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.985179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.987189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.989177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.991182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.993177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.995177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.997177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204414.999177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.001178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.003189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.005185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.007178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.009177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.011177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.013184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.015177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.017177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.019183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.021188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.023181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.025194: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.027185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.029179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.031186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.033198: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.035178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.037180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.039197: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.041191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.043186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.045190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.047186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.049186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.051181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.053187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.055192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.057179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.059181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.061179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.063179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.065179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.067179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.069179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.071179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.073179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.075195: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.077197: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.079188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204415.081227: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204415.083286: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204415.085181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204415.087259: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204415.089265: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.091203: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.093534: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.095198: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.097191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.099188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.101182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.103188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.105194: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.107195: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.109179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.111192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.113178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.115178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.117178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.119182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.121196: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.123186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.125186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.127178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.129179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.131185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.133184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.135177: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.137178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.139178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.141191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.143179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.145179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.147181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.149178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.151186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.153185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.155180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.157188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.159178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.161186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.163178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.165185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.167178: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.169179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.171185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204415.173186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204415.175180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204415.177208: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] .n... 204415.179189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.181203: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.183179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.185187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.187187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.189182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.191191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.193197: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.195189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.197193: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.199179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.201185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.203185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.205179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.207192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.209199: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.211195: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.213188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.215192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.217189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.219192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.221186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.223198: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.225179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.227186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.229192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.231188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.233183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.235180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.237179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.239186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.241186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.243181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.245181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.247184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [002] ..... 204415.249190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.251191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.253181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.255185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.257191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.259183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.261191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.263183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.265189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.267202: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.269180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.271196: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204415.273185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204415.275250: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204415.277185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204415.279184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [017] ..... 204415.281182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.283279: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.285280: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.287287: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.289263: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.291257: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.293180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.295187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.297189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.299182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.301180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.303180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.305187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.307187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.309238: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.311201: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.313209: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.315192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.317201: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.319196: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.321189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.323180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.325186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.327182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.329179: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.331180: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.333186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.335195: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.337185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.339191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.341201: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.343188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.345184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.347183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.349183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.351184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.353197: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.355182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.357226: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.359185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.361342: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.363190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.365183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.367184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.369183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.371190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.373192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [016] ..... 204415.375199: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.377190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.379190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.381188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.383196: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.385191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.387195: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.389188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.391188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.393192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.395188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.397191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.399201: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.401182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.403186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.405183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.407189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.409194: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [015] ..... 204415.411224: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [015] ..... 204415.413225: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [015] ..... 204415.415255: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [015] ..... 204415.417216: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [015] ..... 204415.419240: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [015] ..... 204415.421255: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [015] ..... 204415.423224: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [015] ..... 204415.425267: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [015] ..... 204415.427228: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [015] ..... 204415.429234: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [015] ..... 204415.431233: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [015] ..... 204415.433184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [015] ..... 204415.435186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.437191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.439195: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.441192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.443181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.445183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.447190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.449194: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.451188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.453190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.455186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.457195: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [006] ..... 204415.459187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.461186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.463185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.465204: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.467185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.469184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.471192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.473182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.475191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.477191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.479187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.481270: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.483182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.485187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.487181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.489195: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.491181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.493192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.495187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.497183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.499183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.501196: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.503181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.505181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.507189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.509183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.511189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.513181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.515181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.517181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.519183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.521181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.523182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.525188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.527192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.529192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.531183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.533188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.535182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.537193: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.539188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.541181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.543235: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.545196: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.547182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.549199: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.551184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.553189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.555184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.557184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [000] ..... 204415.559184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.561192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.563185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.565193: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.567185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.569255: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.571275: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.573187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.575272: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.577187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.579183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.581183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.583176: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.585187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.587194: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.589182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.591181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.593183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.595181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.597196: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.599181: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.601192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [004] ..... 204415.603189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.605199: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.607187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.609187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.611191: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.613187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204415.615194: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204415.617187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204415.619202: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204415.621184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204415.623186: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [013] ..... 204415.625199: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.627227: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.629182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.631202: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.633182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.635207: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.637183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.639195: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.641189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.643192: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.645189: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [008] ..... 204415.647187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.649193: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.651183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.653187: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.655184: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.657185: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.659183: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.661202: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.663182: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.665188: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [010] ..... 204415.667190: reg_rr: phy3 
+e0010=00000004
+         modprobe-1733234 [012] ..... 204415.669190: reg_rr: phy3 
+e0010=00000004
 
-I also checked the driver's other response parser that walks the same
-kind of field list, nxpwifi_ret_11ax_cfg() in a different file, and it
-already has exactly this check, added in a fix earlier this year. This
-function never received the same check.
+I'm not sure whether I've collected everything correctly or whether the 
+output is useful. Please let me know if I made any mistakes or if you 
+need me to run any additional commands.
 
-The fix is a small patch, attached, that adds the same check right
-before the field is used, in the same style as the existing one. It
-applies cleanly against the current tree. I was not able to build it
-against a real kernel configuration with this driver enabled in this
-environment, so I am flagging that the fix has only been proven
-correct in the standalone test, not with a full kernel build of this
-file.
+Thank you again for your help.
 
-Happy to answer any questions or provide more detail if it would help.
+Best regards,
+Alex
 
-Thank you,
-David Fisk
-
---000000000000de75d70663f9a413
-Content-Type: text/plain; charset="US-ASCII"; name="fix.patch"
-Content-Disposition: attachment; filename="fix.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: 561fec4211b654d1_0.1
-
-LS0tIGEvZHJpdmVycy9uZXQvd2lyZWxlc3MvbnhwL254cHdpZmkvc3RhX2NtZC5jCTIwMjctMDEt
-MDEgMDI6MjQ6MjMuMjQxNTU2ODYwICswMDAwCisrKyBiL2RyaXZlcnMvbmV0L3dpcmVsZXNzL254
-cC9ueHB3aWZpL3N0YV9jbWQuYwkyMDI3LTAxLTAxIDAzOjA5OjE4Ljk0MDk3NDA0NyArMDAwMApA
-QCAtOTMsNiArOTMsMTggQEAKIAkJbGVmdF9sZW4gPSByZXNwX3NpemUgLSBzaXplb2Yoc3RydWN0
-IGhvc3RfY21kX2RzX2dldF9od19zcGVjKTsKIAkJd2hpbGUgKGxlZnRfbGVuID4gc2l6ZW9mKHN0
-cnVjdCBueHB3aWZpX2llX3R5cGVzX2hlYWRlcikpIHsKIAkJCXRsdiA9ICh2b2lkICopJmh3X3Nw
-ZWMtPnRsdiArIHBhcnNlZF9sZW47CisKKwkJCS8qIFJlamVjdCBhIFRMViB3aG9zZSBmaXJtd2Fy
-ZS1kZWNsYXJlZCBsZW5ndGggd291bGQKKwkJCSAqIHJ1biBwYXN0IHdoYXQgaXMgYWN0dWFsbHkg
-bGVmdCBpbiB0aGUgcmVzcG9uc2UKKwkJCSAqIGJ1ZmZlciwgaW5zdGVhZCBvZiB0cnVzdGluZyBp
-dCBhbmQgZHJpdmluZworCQkJICogbGVmdF9sZW4gbmVnYXRpdmUgKHdoaWNoIHRoZW4gY29tcGFy
-ZXMgYXMgYSBodWdlCisJCQkgKiB1bnNpZ25lZCB2YWx1ZSBhZ2FpbnN0IHNpemVvZigqdGx2KSBh
-Ym92ZSBhbmQKKwkJCSAqIG5ldmVyIHRlcm1pbmF0ZXMgdGhlIGxvb3ApLgorCQkJICovCisJCQlp
-ZiAoc2l6ZW9mKHN0cnVjdCBueHB3aWZpX2llX3R5cGVzX2hlYWRlcikgKworCQkJICAgIGxlMTZf
-dG9fY3B1KHRsdi0+bGVuKSA+IChzaXplX3QpbGVmdF9sZW4pCisJCQkJYnJlYWs7CisKIAkJCXN3
-aXRjaCAobGUxNl90b19jcHUodGx2LT50eXBlKSkgewogCQkJY2FzZSBUTFZfVFlQRV9BUElfUkVW
-OgogCQkJCWFwaV9yZXYgPSAoc3RydWN0IGh3X3NwZWNfYXBpX3JldiAqKXRsdjsK
---000000000000de75d70663f9a413
-Content-Type: text/plain; charset="US-ASCII"; name="poc_harness.c"
-Content-Disposition: attachment; filename="poc_harness.c"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: 561fec4211b654d1_0.2
-
-LyoKICogU3RhbmRhbG9uZSBoYXJuZXNzIGZvciB0aGUgdnVsbmVyYWJsZSBUTFYtcGFyc2luZyBs
-b29wIGluc2lkZQogKiBkcml2ZXJzL25ldC93aXJlbGVzcy9ueHAvbnhwd2lmaS9zdGFfY21kLmM6
-bnhwd2lmaV9yZXRfc3RhX2dldF9od19zcGVjKCkKICoKICogVGhlIGxvb3AgYm9keSBiZWxvdyBp
-cyBjb3BpZWQgdmVyYmF0aW0gZnJvbSB0aGUga2VybmVsIGRyaXZlciAodHlwZXMsCiAqIGFyaXRo
-bWV0aWMgYW5kIGNvbnRyb2wgZmxvdyB1bmNoYW5nZWQpOyBvbmx5IHRoZSB1bnJlbGF0ZWQgcGVy
-LWZpZWxkCiAqIHNpZGUgZWZmZWN0cyAoZGVidWcgcHJpbnRzLCBzdHJ1Y3QgZmllbGQgc3RvcmVz
-IGludG8gYGFkYXB0ZXJgL2Bwcml2YCkKICogYXJlIHN0dWJiZWQgb3V0LCBzaW5jZSB0aGV5IGRv
-IG5vdCBhZmZlY3QgdGhlIG1lbW9yeS1zYWZldHkgYnVnLgogKgogKiBCdWc6IGBsZWZ0X2xlbmAg
-YW5kIGBwYXJzZWRfbGVuYCBhcmUgZGVjbGFyZWQgYGludGAgKHNpZ25lZCkuIFRoZSBUTFYKICog
-bGVuZ3RoIChgdGx2LT5sZW5gLCBhIGxpdHRsZS1lbmRpYW4gdTE2IHRha2VuIHN0cmFpZ2h0IGZy
-b20gdGhlCiAqIGZpcm13YXJlLXN1cHBsaWVkIEdFVF9IV19TUEVDIGNvbW1hbmQgcmVzcG9uc2Up
-IGlzIG5ldmVyIGNoZWNrZWQKICogYWdhaW5zdCBgbGVmdF9sZW5gIGJlZm9yZSBiZWluZyBzdWJ0
-cmFjdGVkIGZyb20gaXQgLyBhZGRlZCB0bwogKiBgcGFyc2VkX2xlbmAuIEEgc2luZ2xlIFRMViB3
-aG9zZSBkZWNsYXJlZCBsZW5ndGggZXhjZWVkcyB3aGF0IGlzIGxlZnQKICogaW4gdGhlIGJ1ZmZl
-ciBkcml2ZXMgYGxlZnRfbGVuYCBkZWVwbHkgbmVnYXRpdmUuIFRoZSBsb29wIGd1YXJkCiAqICAg
-ICB3aGlsZSAobGVmdF9sZW4gPiBzaXplb2Yoc3RydWN0IG54cHdpZmlfaWVfdHlwZXNfaGVhZGVy
-KSkKICogdGhlbiBwcm9tb3RlcyB0aGUgbmVnYXRpdmUgYGludGAgdG8gdGhlIHVuc2lnbmVkIGBz
-aXplX3RgIG9mIHRoZQogKiBzaXplb2YoKSBvcGVyYW5kICh1c3VhbCBhcml0aG1ldGljIGNvbnZl
-cnNpb25zKSwgdHVybmluZyBpdCBpbnRvIGEKICogaHVnZSBwb3NpdGl2ZSB2YWx1ZSwgc28gdGhl
-IGxvb3AgZG9lcyBub3QgdGVybWluYXRlLiBFYWNoIGZ1cnRoZXIKICogaXRlcmF0aW9uIGFkdmFu
-Y2VzIGB0bHZgIGJ5IGBwYXJzZWRfbGVuYCBieXRlcyAoaXRzZWxmIHVuYm91bmRlZCkKICogYW5k
-IGRlcmVmZXJlbmNlcyBgdGx2LT50eXBlYC9gdGx2LT5sZW5gIGZhciBwYXN0IHRoZSBmaXJtd2Fy
-ZQogKiByZXNwb25zZSBidWZmZXIsIHdoaWNoIGluIHRoZSByZWFsIGRyaXZlciBpcyBhIGZpeGVk
-CiAqIE5YUFdJRklfU0laRV9PRl9DTURfQlVGRkVSICgyMDQ4IGJ5dGUpIHNrYi4KICovCgojaW5j
-bHVkZSA8c3RkaW8uaD4KI2luY2x1ZGUgPHN0ZGxpYi5oPgojaW5jbHVkZSA8c3RyaW5nLmg+CiNp
-bmNsdWRlIDxzdGRpbnQuaD4KCnR5cGVkZWYgdWludDhfdCB1ODsKdHlwZWRlZiB1aW50MTZfdCB1
-MTY7CnR5cGVkZWYgdWludDMyX3QgdTMyOwp0eXBlZGVmIHVpbnQ2NF90IHU2NDsKdHlwZWRlZiB1
-aW50MTZfdCBfX2xlMTY7CnR5cGVkZWYgdWludDMyX3QgX19sZTMyOwp0eXBlZGVmIHVpbnQ2NF90
-IF9fbGU2NDsKCiNkZWZpbmUgbGUxNl90b19jcHUoeCkgKHgpCiNkZWZpbmUgbGUzMl90b19jcHUo
-eCkgKHgpCgpzdHJ1Y3Qgbnhwd2lmaV9pZV90eXBlc19oZWFkZXIgewoJX19sZTE2IHR5cGU7Cglf
-X2xlMTYgbGVuOwp9IF9fYXR0cmlidXRlX18oKHBhY2tlZCkpOwoKc3RydWN0IGh3X3NwZWNfYXBp
-X3JldiB7CglzdHJ1Y3Qgbnhwd2lmaV9pZV90eXBlc19oZWFkZXIgaGVhZGVyOwoJX19sZTE2IGFw
-aV9pZDsKCXU4IG1ham9yX3ZlcjsKCXU4IG1pbm9yX3ZlcjsKfSBfX2F0dHJpYnV0ZV9fKChwYWNr
-ZWQpKTsKCnN0cnVjdCBod19zcGVjX21heF9jb25uIHsKCXN0cnVjdCBueHB3aWZpX2llX3R5cGVz
-X2hlYWRlciBoZWFkZXI7Cgl1OCByZXNlcnZlZDsKCXU4IG1heF9zdGFfY29ubjsKfSBfX2F0dHJp
-YnV0ZV9fKChwYWNrZWQpKTsKCnN0cnVjdCBod19zcGVjX2V4dGVuc2lvbiB7CglzdHJ1Y3Qgbnhw
-d2lmaV9pZV90eXBlc19oZWFkZXIgaGVhZGVyOwoJdTggZXh0X2lkOwoJdTggdGx2W107Cn0gX19h
-dHRyaWJ1dGVfXygocGFja2VkKSk7CgpzdHJ1Y3QgaHdfc3BlY19md19jYXBfaW5mbyB7CglzdHJ1
-Y3Qgbnhwd2lmaV9pZV90eXBlc19oZWFkZXIgaGVhZGVyOwoJX19sZTMyIGZ3X2NhcF9pbmZvOwoJ
-X19sZTMyIGZ3X2NhcF9leHQ7Cn0gX19hdHRyaWJ1dGVfXygocGFja2VkKSk7CgpzdHJ1Y3QgaHdf
-c3BlY19zZWN1cmVfYm9vdF91dWlkIHsKCXN0cnVjdCBueHB3aWZpX2llX3R5cGVzX2hlYWRlciBo
-ZWFkZXI7CglfX2xlNjQgdXVpZF9sbzsKCV9fbGU2NCB1dWlkX2hpOwp9IF9fYXR0cmlidXRlX18o
-KHBhY2tlZCkpOwoKLyogVHJpbW1lZDogb25seSB0aGUgdGFpbCAoInRsdltdIikgbWF0dGVycyBm
-b3IgdGhpcyBoYXJuZXNzLiAqLwpzdHJ1Y3QgaG9zdF9jbWRfZHNfZ2V0X2h3X3NwZWMgewoJdTgg
-Zml4ZWRfcGFydFs0NF07IC8qIG1hdGNoZXMgc2l6ZW9mKCkgb2YgdGhlIHJlYWwgc3RydWN0IHVw
-IHRvIC0+dGx2ICovCgl1OCB0bHZbXTsKfSBfX2F0dHJpYnV0ZV9fKChwYWNrZWQpKTsKCiNkZWZp
-bmUgVExWX1RZUEVfQVBJX1JFViAgICAgICAgICAgIDB4MDEwMAojZGVmaW5lIFRMVl9UWVBFX01B
-WF9DT05OICAgICAgICAgICAweDAxMDEKI2RlZmluZSBUTFZfVFlQRV9FWFRFTlNJT05fSUQgICAg
-ICAgMHgwMGZmCiNkZWZpbmUgVExWX1RZUEVfRldfQ0FQX0lORk8gICAgICAgIDB4MDEwMgojZGVm
-aW5lIFRMVl9UWVBFX1NFQ1VSRV9CT09UX1VVSUQgICAweDAxMDMKI2RlZmluZSBXTEFOX0VJRF9F
-WFRfSEVfQ0FQQUJJTElUWSAgMHgyMwoKLyogLS0tLSB2ZXJiYXRpbSBjb3B5IG9mIHRoZSB2dWxu
-ZXJhYmxlIGxvb3AgZnJvbSBueHB3aWZpX3JldF9zdGFfZ2V0X2h3X3NwZWMoKSAtLS0tICovCnN0
-YXRpYyB2b2lkIHZ1bG5lcmFibGVfdGx2X3dhbGsoc3RydWN0IGhvc3RfY21kX2RzX2dldF9od19z
-cGVjICpod19zcGVjLAoJCQkJdTE2IHJlc3Bfc2l6ZSkKewoJc3RydWN0IG54cHdpZmlfaWVfdHlw
-ZXNfaGVhZGVyICp0bHY7CglzdHJ1Y3QgaHdfc3BlY19hcGlfcmV2ICphcGlfcmV2OwoJc3RydWN0
-IGh3X3NwZWNfbWF4X2Nvbm4gKm1heF9jb25uOwoJc3RydWN0IGh3X3NwZWNfZXh0ZW5zaW9uICpo
-d19oZV9jYXA7CglzdHJ1Y3QgaHdfc3BlY19md19jYXBfaW5mbyAqZndfY2FwOwoJc3RydWN0IGh3
-X3NwZWNfc2VjdXJlX2Jvb3RfdXVpZCAqc2JfdXVpZDsKCXUxNiBhcGlfaWQ7CglpbnQgaSwgbGVm
-dF9sZW4sIHBhcnNlZF9sZW4gPSAwOwoJaW50IGl0ZXJhdGlvbnMgPSAwOwoKCSh2b2lkKWk7ICh2
-b2lkKWFwaV9pZDsKCglpZiAocmVzcF9zaXplID4gc2l6ZW9mKHN0cnVjdCBob3N0X2NtZF9kc19n
-ZXRfaHdfc3BlYykpIHsKCQlsZWZ0X2xlbiA9IHJlc3Bfc2l6ZSAtIHNpemVvZihzdHJ1Y3QgaG9z
-dF9jbWRfZHNfZ2V0X2h3X3NwZWMpOwoJCS8qID09PSBleGFjdCBjb3B5IG9mIHRoZSBrZXJuZWwn
-cyB3aGlsZS1sb29wIGNvbmRpdGlvbiA9PT0gKi8KCQl3aGlsZSAobGVmdF9sZW4gPiBzaXplb2Yo
-c3RydWN0IG54cHdpZmlfaWVfdHlwZXNfaGVhZGVyKSkgewoJCQl0bHYgPSAodm9pZCAqKSZod19z
-cGVjLT50bHYgKyBwYXJzZWRfbGVuOwoKCQkJLyogRGVmZW5zaXZlIHN0b3Agc28gdGhlIFBvQyBw
-cmludHMgYSBkaWFnbm9zaXMKCQkJICogaW5zdGVhZCBvZiBmcmVlLXJ1bm5pbmcgZm9yZXZlciBv
-bmNlIEFTYW4gaXMgbm90CgkJCSAqIGF2YWlsYWJsZTsgYSByZWFsIGtlcm5lbCBoYXMgbm8gc3Vj
-aCBzdG9wIGFuZAoJCQkgKiBrZWVwcyBkZXJlZmVyZW5jaW5nIHRsdiB1bnRpbCBpdCBmYXVsdHMu
-ICovCgkJCWlmICgrK2l0ZXJhdGlvbnMgPiAxMDAwMCkgewoJCQkJZnByaW50ZihzdGRlcnIsCgkJ
-CQkJIltQb0NdIGxvb3AgZGlkIG5vdCB0ZXJtaW5hdGUgYWZ0ZXIgIgoJCQkJCSIlZCBpdGVyYXRp
-b25zIChsZWZ0X2xlbj0lZCwgIgoJCQkJCSJwYXJzZWRfbGVuPSVkKSAtLSBjb25maXJtcyB1bmJv
-dW5kZWQgIgoJCQkJCSJ3YWxrLCBhYm9ydGluZyBoYXJuZXNzIG9ubHlcbiIsCgkJCQkJaXRlcmF0
-aW9ucywgbGVmdF9sZW4sIHBhcnNlZF9sZW4pOwoJCQkJcmV0dXJuOwoJCQl9CgoJCQlwcmludGYo
-IltQb0NdIGl0ZXI9JWQgbGVmdF9sZW4oaW50KT0lZCBwYXJzZWRfbGVuPSVkICIKCQkJICAgICAg
-ICJ0bHY9JXAgcmVhZGluZyB0bHYtPnR5cGUvbGVuIG5vdy4uLlxuIiwKCQkJICAgICAgIGl0ZXJh
-dGlvbnMsIGxlZnRfbGVuLCBwYXJzZWRfbGVuLCAodm9pZCAqKXRsdik7CgoJCQlzd2l0Y2ggKGxl
-MTZfdG9fY3B1KHRsdi0+dHlwZSkpIHsKCQkJY2FzZSBUTFZfVFlQRV9BUElfUkVWOgoJCQkJYXBp
-X3JldiA9IChzdHJ1Y3QgaHdfc3BlY19hcGlfcmV2ICopdGx2OwoJCQkJYXBpX2lkID0gbGUxNl90
-b19jcHUoYXBpX3Jldi0+YXBpX2lkKTsKCQkJCWJyZWFrOwoJCQljYXNlIFRMVl9UWVBFX01BWF9D
-T05OOgoJCQkJbWF4X2Nvbm4gPSAoc3RydWN0IGh3X3NwZWNfbWF4X2Nvbm4gKil0bHY7CgkJCQko
-dm9pZCltYXhfY29ubi0+bWF4X3N0YV9jb25uOwoJCQkJYnJlYWs7CgkJCWNhc2UgVExWX1RZUEVf
-RVhURU5TSU9OX0lEOgoJCQkJaHdfaGVfY2FwID0gKHN0cnVjdCBod19zcGVjX2V4dGVuc2lvbiAq
-KXRsdjsKCQkJCSh2b2lkKWh3X2hlX2NhcC0+ZXh0X2lkOwoJCQkJYnJlYWs7CgkJCWNhc2UgVExW
-X1RZUEVfRldfQ0FQX0lORk86CgkJCQlmd19jYXAgPSAoc3RydWN0IGh3X3NwZWNfZndfY2FwX2lu
-Zm8gKil0bHY7CgkJCQkodm9pZClsZTMyX3RvX2NwdShmd19jYXAtPmZ3X2NhcF9pbmZvKTsKCQkJ
-CWJyZWFrOwoJCQljYXNlIFRMVl9UWVBFX1NFQ1VSRV9CT09UX1VVSUQ6CgkJCQlzYl91dWlkID0g
-KHN0cnVjdCBod19zcGVjX3NlY3VyZV9ib290X3V1aWQgKil0bHY7CgkJCQkodm9pZClzYl91dWlk
-LT51dWlkX2xvOwoJCQkJYnJlYWs7CgkJCWRlZmF1bHQ6CgkJCQlicmVhazsKCQkJfQoKCQkJLyog
-PT09IHRoZSBhY3R1YWwgYnVnOiBubyBib3VuZCBjaGVjayBvZiB0bHYtPmxlbgoJCQkgKiBhZ2Fp
-bnN0IGxlZnRfbGVuIGJlZm9yZSB0aGVzZSB1cGRhdGVzID09PSAqLwoJCQlwYXJzZWRfbGVuICs9
-IGxlMTZfdG9fY3B1KHRsdi0+bGVuKSArCgkJCQkgICAgICBzaXplb2Yoc3RydWN0IG54cHdpZmlf
-aWVfdHlwZXNfaGVhZGVyKTsKCQkJbGVmdF9sZW4gLT0gbGUxNl90b19jcHUodGx2LT5sZW4pICsK
-CQkJCSAgICAgIHNpemVvZihzdHJ1Y3Qgbnhwd2lmaV9pZV90eXBlc19oZWFkZXIpOwoJCX0KCX0K
-fQoKaW50IG1haW4odm9pZCkKewoJLyoKCSAqIE1pcnJvciB0aGUgcmVhbCBhbGxvY2F0aW9uOiB0
-aGUgZmlybXdhcmUgY29tbWFuZCByZXNwb25zZSBsYW5kcwoJICogaW4gYW4gc2tiIGFsbG9jYXRl
-ZCB3aXRoIGRldl9hbGxvY19za2IoTlhQV0lGSV9TSVpFX09GX0NNRF9CVUZGRVIpCgkgKiBpLmUu
-IDIwNDggYnl0ZXMgKGRyaXZlcnMvbmV0L3dpcmVsZXNzL254cC9ueHB3aWZpL2NmZy5oLAoJICog
-Y21kZXZ0LmM6bnhwd2lmaV9hbGxvY19jbWRfYnVmZmVyKCkpLiBXZSBoZWFwLWFsbG9jYXRlIGV4
-YWN0bHkKCSAqIHRoYXQgbWFueSBieXRlcyBzbyBBU2FuJ3MgcmVkem9uZSBtYXJrcyB0aGUgcmVh
-bCBvdXQtb2YtYm91bmRzCgkgKiByZWFkIHRoZSBzYW1lIHdheSBpdCB3b3VsZCBtYXJrIGl0IGlu
-IHRoZSBrZXJuZWwncyBzbGFiCgkgKiBhbGxvY2F0aW9uLgoJICovCgljb25zdCBzaXplX3QgQ01E
-X0JVRl9TSVpFID0gMjA0ODsKCXU4ICpidWYgPSBtYWxsb2MoQ01EX0JVRl9TSVpFKTsKCXN0cnVj
-dCBob3N0X2NtZF9kc19nZXRfaHdfc3BlYyAqaHdfc3BlYzsKCXN0cnVjdCBueHB3aWZpX2llX3R5
-cGVzX2hlYWRlciAqZmlyc3RfdGx2OwoJdTE2IHJlc3Bfc2l6ZTsKCglpZiAoIWJ1ZikgewoJCXBl
-cnJvcigibWFsbG9jIik7CgkJcmV0dXJuIDE7Cgl9CgltZW1zZXQoYnVmLCAwLCBDTURfQlVGX1NJ
-WkUpOwoKCS8qIGh3X3NwZWMgc3RhcnRzIHJpZ2h0IGFmdGVyIHRoZSAoc3R1YmJlZCkgU19EU19H
-RU4gZ2VuZXJpYyBoZWFkZXIsCgkgKiBzYW1lIGFzIGAmcmVzcC0+cGFyYW1zLmh3X3NwZWNgIGlu
-IHRoZSByZWFsIHJlc3BvbnNlLiAqLwoJaHdfc3BlYyA9IChzdHJ1Y3QgaG9zdF9jbWRfZHNfZ2V0
-X2h3X3NwZWMgKilidWY7CgoJLyogT25lIG1hbGljaW91cyBUTFYsIHBsYWNlZCByaWdodCBhdCBo
-d19zcGVjLT50bHYsIHdob3NlIGRlY2xhcmVkCgkgKiBsZW5ndGggKGZpcm13YXJlLWNvbnRyb2xs
-ZWQpIGlzIGZhciBsYXJnZXIgdGhhbiB0aGUgYnl0ZXMgdGhhdAoJICogYXJlIGFjdHVhbGx5IGxl
-ZnQgaW4gdGhlIDIwNDggYnl0ZSBidWZmZXIuICovCglmaXJzdF90bHYgPSAoc3RydWN0IG54cHdp
-ZmlfaWVfdHlwZXNfaGVhZGVyICopaHdfc3BlYy0+dGx2OwoJZmlyc3RfdGx2LT50eXBlID0gVExW
-X1RZUEVfQVBJX1JFVjsKCWZpcnN0X3Rsdi0+bGVuID0gMjIwMDsgLyogc21hbGwgb3ZlcnNob290
-OiBqdXN0IHBhc3QgdGhlIDIwNDgtYnl0ZSBidWZmZXIgKi8gLyogNjU1MjAgLS0gZmlybXdhcmUt
-Y29udHJvbGxlZCwgdW5jaGVja2VkICovCgoJLyogcmVzcF9zaXplIG1pcnJvcnMgYGxlMTZfdG9f
-Y3B1KHJlc3AtPnNpemUpIC0gU19EU19HRU5gOiBqdXN0CgkgKiBlbm91Z2ggdG8gZW50ZXIgdGhl
-ICJ3ZSBoYXZlIHZhcmlhYmxlIEhXIFNQRUMgaW5mb3JtYXRpb24iCgkgKiBicmFuY2gsIGkuZS4g
-YSBoYW5kZnVsIG9mIGJ5dGVzIG1vcmUgdGhhbiBzaXplb2YoaHdfc3BlYyBmaXhlZAoJICogcGFy
-dCkuIFRoaXMgaXMgaXRzZWxmIGEgZmlybXdhcmUtY29udHJvbGxlZCBmaWVsZCB3aXRoIG5vCgkg
-KiByZWxhdGlvbiBlbmZvcmNlZCB0byB0aGUgVExWIGNvbnRlbnRzIHRoYXQgZm9sbG93IGl0LiAq
-LwoJcmVzcF9zaXplID0gc2l6ZW9mKHN0cnVjdCBob3N0X2NtZF9kc19nZXRfaHdfc3BlYykgKyA4
-OwoKCXByaW50ZigiW1BvQ10gQ01EX0JVRl9TSVpFPSV6dSBzaXplb2YoaHdfc3BlYyk9JXp1IHJl
-c3Bfc2l6ZT0ldSAiCgkgICAgICAgImZpcnN0X3Rsdi0+bGVuPSV1XG4iLAoJICAgICAgIENNRF9C
-VUZfU0laRSwgc2l6ZW9mKHN0cnVjdCBob3N0X2NtZF9kc19nZXRfaHdfc3BlYyksCgkgICAgICAg
-cmVzcF9zaXplLCBmaXJzdF90bHYtPmxlbik7CglwcmludGYoIltQb0NdIGNhbGxpbmcgdGhlIHZl
-cmJhdGltIHZ1bG5lcmFibGUgbG9vcCBub3cgLS0gZXhwZWN0ICIKCSAgICAgICAiQVNhbiBoZWFw
-LWJ1ZmZlci1vdmVyZmxvdyBvbiB0aGUgdmVyeSBmaXJzdCBUTFYgaGVhZGVyICIKCSAgICAgICAi
-cmVhZCBwYXN0IGh3X3NwZWMtPnRsdltdXG4iKTsKCgl2dWxuZXJhYmxlX3Rsdl93YWxrKGh3X3Nw
-ZWMsIHJlc3Bfc2l6ZSk7CgoJcHJpbnRmKCJbUG9DXSByZXR1cm5lZCBXSVRIT1VUIGEgZGV0ZWN0
-ZWQgb3ZlcmZsb3cgLS0gdW5leHBlY3RlZFxuIik7CglmcmVlKGJ1Zik7CglyZXR1cm4gMDsKfQo=
---000000000000de75d70663f9a413
-Content-Type: text/plain; charset="US-ASCII"; name="asan_output.txt"
-Content-Disposition: attachment; filename="asan_output.txt"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: 561fec4211b654d1_0.3
-
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT0KPT0xODIyND09RVJST1I6IEFkZHJlc3NTYW5pdGl6ZXI6IGhlYXAtYnVmZmVyLW92
-ZXJmbG93IG9uIGFkZHJlc3MgMHg1MWQwMDAwMDA5NDggYXQgcGMgMHg1NjU0YzQyOWI1N2MgYnAg
-MHg3ZmZlNzMwZTk3ZDAgc3AgMHg3ZmZlNzMwZTk3YzAKUkVBRCBvZiBzaXplIDIgYXQgMHg1MWQw
-MDAwMDA5NDggdGhyZWFkIFQwCiAgICAjMCAweDU2NTRjNDI5YjU3YiBpbiB2dWxuZXJhYmxlX3Rs
-dl93YWxrIHBvY19oYXJuZXNzLmM6MTMxCiAgICAjMSAweDU2NTRjNDI5YmE4MSBpbiBtYWluIHBv
-Y19oYXJuZXNzLmM6MjE1CiAgICAjMiAweDdmNWY3OTYyYTFjOSBpbiBfX2xpYmNfc3RhcnRfY2Fs
-bF9tYWluIC4uL3N5c2RlcHMvbnB0bC9saWJjX3N0YXJ0X2NhbGxfbWFpbi5oOjU4CiAgICAjMyAw
-eDdmNWY3OTYyYTI4YSBpbiBfX2xpYmNfc3RhcnRfbWFpbl9pbXBsIC4uL2NzdS9saWJjLXN0YXJ0
-LmM6MzYwCiAgICAjNCAweDU2NTRjNDI5YjJhNCBpbiBfc3RhcnQgKHBvY19oYXJuZXNzKzB4MjJh
-NCkgKEJ1aWxkSWQ6IGIxMjIzY2YwNDgyODhjMjE2YWZlZjljNGNjZjRkOGEwYTY2YzFiZmQpCgow
-eDUxZDAwMDAwMDk0OCBpcyBsb2NhdGVkIDIwMCBieXRlcyBhZnRlciAyMDQ4LWJ5dGUgcmVnaW9u
-IFsweDUxZDAwMDAwMDA4MCwweDUxZDAwMDAwMDg4MCkKYWxsb2NhdGVkIGJ5IHRocmVhZCBUMCBo
-ZXJlOgogICAgIzAgMHg3ZjVmN2EyZmQ5YzcgaW4gbWFsbG9jIC4uLy4uLy4uLy4uL3NyYy9saWJz
-YW5pdGl6ZXIvYXNhbi9hc2FuX21hbGxvY19saW51eC5jcHA6NjkKICAgICMxIDB4NTY1NGM0Mjli
-N2ZlIGluIG1haW4gcG9jX2hhcm5lc3MuYzoxNzgKICAgICMyIDB4N2Y1Zjc5NjJhMWM5IGluIF9f
-bGliY19zdGFydF9jYWxsX21haW4gLi4vc3lzZGVwcy9ucHRsL2xpYmNfc3RhcnRfY2FsbF9tYWlu
-Lmg6NTgKICAgICMzIDB4N2Y1Zjc5NjJhMjhhIGluIF9fbGliY19zdGFydF9tYWluX2ltcGwgLi4v
-Y3N1L2xpYmMtc3RhcnQuYzozNjAKICAgICM0IDB4NTY1NGM0MjliMmE0IGluIF9zdGFydCAocG9j
-X2hhcm5lc3MrMHgyMmE0KSAoQnVpbGRJZDogYjEyMjNjZjA0ODI4OGMyMTZhZmVmOWM0Y2NmNGQ4
-YTBhNjZjMWJmZCkKClNVTU1BUlk6IEFkZHJlc3NTYW5pdGl6ZXI6IGhlYXAtYnVmZmVyLW92ZXJm
-bG93IHBvY19oYXJuZXNzLmM6MTMxIGluIHZ1bG5lcmFibGVfdGx2X3dhbGsKU2hhZG93IGJ5dGVz
-IGFyb3VuZCB0aGUgYnVnZ3kgYWRkcmVzczoKICAweDUxZDAwMDAwMDY4MDogMDAgMDAgMDAgMDAg
-MDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAKICAweDUxZDAwMDAwMDcwMDogMDAg
-MDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAKICAweDUxZDAwMDAw
-MDc4MDogMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAKICAw
-eDUxZDAwMDAwMDgwMDogMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAgMDAg
-MDAgMDAKICAweDUxZDAwMDAwMDg4MDogZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEg
-ZmEgZmEgZmEgZmEgZmEKPT4weDUxZDAwMDAwMDkwMDogZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEg
-ZmFbZmFdZmEgZmEgZmEgZmEgZmEgZmEKICAweDUxZDAwMDAwMDk4MDogZmEgZmEgZmEgZmEgZmEg
-ZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEKICAweDUxZDAwMDAwMGEwMDogZmEgZmEg
-ZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEKICAweDUxZDAwMDAwMGE4
-MDogZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEKICAweDUx
-ZDAwMDAwMGIwMDogZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEg
-ZmEKICAweDUxZDAwMDAwMGI4MDogZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEgZmEg
-ZmEgZmEgZmEgZmEKU2hhZG93IGJ5dGUgbGVnZW5kIChvbmUgc2hhZG93IGJ5dGUgcmVwcmVzZW50
-cyA4IGFwcGxpY2F0aW9uIGJ5dGVzKToKICBBZGRyZXNzYWJsZTogICAgICAgICAgIDAwCiAgUGFy
-dGlhbGx5IGFkZHJlc3NhYmxlOiAwMSAwMiAwMyAwNCAwNSAwNiAwNyAKICBIZWFwIGxlZnQgcmVk
-em9uZTogICAgICAgZmEKICBGcmVlZCBoZWFwIHJlZ2lvbjogICAgICAgZmQKICBTdGFjayBsZWZ0
-IHJlZHpvbmU6ICAgICAgZjEKICBTdGFjayBtaWQgcmVkem9uZTogICAgICAgZjIKICBTdGFjayBy
-aWdodCByZWR6b25lOiAgICAgZjMKICBTdGFjayBhZnRlciByZXR1cm46ICAgICAgZjUKICBTdGFj
-ayB1c2UgYWZ0ZXIgc2NvcGU6ICAgZjgKICBHbG9iYWwgcmVkem9uZTogICAgICAgICAgZjkKICBH
-bG9iYWwgaW5pdCBvcmRlcjogICAgICAgZjYKICBQb2lzb25lZCBieSB1c2VyOiAgICAgICAgZjcK
-ICBDb250YWluZXIgb3ZlcmZsb3c6ICAgICAgZmMKICBBcnJheSBjb29raWU6ICAgICAgICAgICAg
-YWMKICBJbnRyYSBvYmplY3QgcmVkem9uZTogICAgYmIKICBBU2FuIGludGVybmFsOiAgICAgICAg
-ICAgZmUKICBMZWZ0IGFsbG9jYSByZWR6b25lOiAgICAgY2EKICBSaWdodCBhbGxvY2EgcmVkem9u
-ZTogICAgY2IKPT0xODIyND09QUJPUlRJTkcK
---000000000000de75d70663f9a413--
