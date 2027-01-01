@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762828;
-	b=BxadkvekFDnnLRUg0+zRX+8dFSBLISFQjA2h17D9+Ahu479ePGRI5n4nHRPy3jtZaoND
-	 4cHb8Wj7gHcWj9xlieWzrExzoc23AIMIUQrj4/3ssufzNBTwD/xw6S50PavAIWI0rH1K+
-	 eCCv754w+NoufXBUla//GtieOagj3wsTHFauXMqwOzVxUoKHvketEAuWLKgtlo5Hz8epy
-	 nfx26DDo4/Wqs0kg+nX2ZTl+fDiOVu++ab3jbMIeIBxKT6NeYqu5L9Ak+BJikvOkL6ZZU
-	 b+D47q4sBEE/kBRRoxS07D17GTLcTOFJCOKLi+SJjbHwVcIvNj5Y4ZWwEnetOUvUopg==
+	t=1798762846;
+	b=C9cNFgWqpsE6QdBws1b8WXKCDBdruLVFtcGAjDyE3pMBbQTBo5Lt6zrwS7wTOCmHAaDh
+	 A3F2+/gHODblK66ROVM3TUwaq1HT6iXF60W6XxmDaTW4nj8zTEmxMaJjFnhinsNnk0TZk
+	 R+RMHlMmq2z2LamADN+5XmuMW9Qkmg/rBTgGh0a/pBNcYhT3fHlEnsk9DFTBbwyhfA0uM
+	 tPJW/iJWaOqBm+BrMxr8ynM/FUwAfVebUSJhpcvLsfUYQ9ILT25h7Eps59YzCLWarfUgh
+	 XPzngNSiFLOd/QhKnEDMkQKfm1/0lolXvVAr5V6oNK8n3ge52yAgUC3S8HqJeIvcEnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762846;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=WmpD0j5Ycu+nDt6prIn5L0azy2edGcoZyziY9WsemeU=;
-	b=QK8R5qTvl5yL+5fvStkQBJAV8QD+F9K46a+p1UlHFHHYlEu3a/9/FDFm4WfmsUi55VyG
-	 e8lX7E5fHaEEjuzlqNwCzd14argaf2CNeiLxE/O9iYi4+ca1qsflp+TDXiFm4vSFKDdrr
-	 V3l6oXaKMfPZ4AcVtfgbdCi1f93fv6YAYRtlPxJh0tk4x/5A/iH7jSiu3Q+xtMmtuBNoW
-	 Br01nbRTXeNNRTaLshg9xLGTtzoFJDTSOqiX1abN5eGhjW+JZrEpLpkumMr4L2F6YDuRL
-	 ov8eNd8crYSkHmFKA6C0cXZ2+mwVKGfRl2mZa9EbjaE/YGCpYWmRL8MglR6OBOXsjFg==
+	bh=/k5zorNro95YuL4pQS3e88o4TkzNdF/c2iIcy6nTJD4=;
+	b=4TGrQmcvSg1qHOx3BLijf/BttwuuK4OCyIKYoNQi7o795JhT5HVHhpxns+0Ne5vgNDpK
+	 ZNAWEq2+JrGIpUmCsRmAClS6c2pOX9kbRxypIgol7YoQQxNmDzSdPv4SY3N4BWFikjWna
+	 iT7kNSE3loL5iA8zShU5CyTxBq8nvS5FC6eT2pF9EqVjlSi6AK6yy6I+7DIpiC3TwDd2p
+	 Kd9dcbrDkPdswIc5HbnL8wZyRAbw6hF3g1unxBhZR31RIaoliACl6BBBzUAgGV7nkv+bO
+	 pXmgS4MNEI6ubMplLSxw7ntfj0BhsMZS+zLgZTe/dEXMDXfUXr2w8ceGlFhgVRYUEQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PYyn/ztI";
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PGg7H71g;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14129606A68A
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 00:20:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14129606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6375606A683
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 00:20:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6375606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PYyn/ztI
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bf4883872eso5793945e9.1
-        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 16:20:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PGg7H71g
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso77527825e9.0
+        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 16:20:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762827; x=1799367627; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WmpD0j5Ycu+nDt6prIn5L0azy2edGcoZyziY9WsemeU=;
-        b=PYyn/ztIQguP2RkRTP00t4bF8yODoAbkY3bfy9r83JFBFJrNU5yV25ZHwhF8T2MNyL
-         w2+hnOfzObD0t0JEzqK9EfJNYRJP1wdWdIIAGrt+fKPJRFAB/Y8e/7pubOYIqOiEJueY
-         55NfO5PFdXPKlL/32R0VXLThE3MOHpytCt/dX+k4zna6SDG86PAr6wh1/FTWvpzI3Wjp
-         illfJhXum2/mCSFsE9/m2JyFml/4MviQKG1SauELHj6O6eH3INrQhKeCJ4jX3a4dOGpQ
-         6Hny7WzG5w5ygTd/azfP5GH8dbGcYLCLJtN09aIskM6QLySmUcKna63sP1u55ZqNQnie
-         MxjQ==
+        d=gmail.com; s=20260707; t=1798762844; x=1799367644; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/k5zorNro95YuL4pQS3e88o4TkzNdF/c2iIcy6nTJD4=;
+        b=PGg7H71gknHz7ab3yioEHmOS6vezEl5BmiQSIM2JOWx/9bujUOB7qoXytP7KN2sS1f
+         lSXzTUAYcKr91jOeC5PkUYXikom87ltQMygX/wuqX33D35/yACbfSXLqZlc6M1bCp6He
+         oowZFU4m1CW0OmzSGJ0wHgdPv73+iByfWRvJWNQjjmP2RNQnTsA1BadY3Wvf/L6Y/Vhn
+         b5ZDKBztxY50XmjLk+nBZtvWs2d4dEXCU8a2xxbDtBuX2qN3/Iny2pn2zd6Hb5T2MR9E
+         gFpldsTFKq9qb+PbHLjD2R9P8MNysawqwuFAuXgTTXtUMsYivHhpK0wXyfi6mrOzYynd
+         mC5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762827; x=1799367627;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WmpD0j5Ycu+nDt6prIn5L0azy2edGcoZyziY9WsemeU=;
-        b=JBaGgMqVha6YYzvvr8CZkpwG97ctvtvtpTR9oCb6UzST03cpuhrAUkNed0FylXuXK+
-         aFppAtVTyaj01gExK8j5gFTM/i7cFm0x5+la19wUWjuWj/u6AZAEYyG0t49Nac+rwBt7
-         oIuoJWW2O7T9dPnZXLpQpGuvCd4+oLVzXpMBPkp308nPKdC9vnMn2AgDGJ3rRPmYlxcd
-         ALJwzwOIOBBPPSeldviJiJ+mTy+Ym0jH8QMseIml1mALuiy0/LHqJ/T+RvTTnDVGJT6z
-         oBfj64gP+9Xx6lZKi4UYkHNn8JOrzZV4YWuMOvwvK7wW/kmYx/LqOa3r5IcuaWQlv5MI
-         nbaw==
-X-Forwarded-Encrypted: i=1; AL+hErGgC3/neC+KAQYNwDNF+snM5t0+7c6mu7Wa2irDYNqo+BQICwrVq/LnaCczKe2sePMdr3I8tMR3zgFIJN7QyQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrCeXHl2xvYoGybptJ8f8k/qAHpZh/h4fOPsL+eZBdK8sUpKZ2
-	SZ6CmfmcC2mfdj+Onlazss1dby8y2vjb4CPF8lj7flESc+ddZ7ywiplD
-X-Gm-Gg: AZFdTZdWoGbBah/CuIUVeFgXaEHi7DuvQ4TpyeFXudZcHdbq3tF/jKlbiHVaPKXaxTd
-	2lw+ng8C9hDmznQ9H/ipo2eYOt8ICO/cP/G3aXCv1hNasQZfZnRiUEBuGDaqj0NSVe+YRYw9pl2
-	oGX/EJbbNhZjrjUg5D331ASHGrfym7EMkiuqy6+3qLAQJyVOWqc5Vty8SsOt42Jfg4sXXynN5X8
-	h0bR/6djIfvWx8P1PzcJ4UOZpfYS9lHuamIA3U9oZs+Cx/2sr0GxUB+AItUF5BFaa9rbAmVaHDA
-	iw/z4iIo6s79jYZCC4VX4/PMwQK818RKyjycF1oBTR1byuj0RwRXKSTayNSJ8vhjv75Ro9R+zVX
-	xp7tqg2MxRugVyq8/yI/ScHZCBsybD7IZiqEnmeCnEkDWL5rcZ/23YFGTmaYDCeQjVXbb2GNKEb
-	QSVSo2W3fxTCuOaFz8NyviR9f+xN+2jGqI2yIsgR3H/Yjh/Zje7Ci4PxuM6m78tC1mRJzj2h/lR
-	r6czBHdW5rhjyIz6qfYziYyWCNxoA4nav0g6mn51zZLxzOjQICMtTSu15KK/GNOpIu+9xsVcwrl
-	HrDeWaSN34rujvvwtwFpAlI4y+Mnf6/SgLFDftZXNQ9d7XBSXTfc81yv/Q==
-X-Received: by 2002:a05:600c:c096:b0:4bd:c6db:18ab with SMTP id 5b1f17b1804b1-4bdcf8c0893mr401176065e9.14.1798762826556;
-        Thu, 31 Dec 2026 16:20:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798762844; x=1799367644;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/k5zorNro95YuL4pQS3e88o4TkzNdF/c2iIcy6nTJD4=;
+        b=rQoc5DRvN++sckw5j9Tq4YRDxRBqKceZSPu9KTCv9dl3tnFjMHMacRMGnOSmuwnjFE
+         xTUnJ3z75Wp9bOZX0TEQu0OGReNVA4bjBye5BVpznT0KmoQR1I7kP+Qq3DU3kUS1w6Zi
+         YQaEeX/sb+qMch8oq5SXfIJPZKG2Acb95cx1PU4SIi6wAi+zJtKZbo9pCDdC9fT5nROr
+         69WJrQBw0boYlY7zGe2JpIIkbvk635biZTpc37XC3i4ix/iN7IXW8EJkIBGFeq1DW6EB
+         g7hyQj9RnM5pheTySf2nB8wHc2YCerkIDhk82PglarvaZSp6OWKPd9vpVJXDpEbXPkzB
+         p73A==
+X-Forwarded-Encrypted: i=1; AL+hErHqO06uBkuZrfjc9f6AcmIwKKoyNzayM/LEFNeiqc89uGr3ckOyCzmWjm+KXrxSNGVu1cwoAjSwwlY0ECOB0g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uED+xVxe7K2Y34hFkmkRt4r5yDJpRoCs23+zGGZVeMM793qxCal
+	3qcj6E8ZYDIQxmeIMNpXUqY4yOSk+83nl6FkcwGq46Lb3uzlNaVuujtEcBU+5DG+
+X-Gm-Gg: AZFdTZflQr/F0Xs59mM11pIkn0THu6uxBw/On9Bv+w0j0YSPdo/pvfiBPuZWsNtWibQ
+	u6ZiTfDcEH7QPPBlSyHQdTF3IDnIDMA8iL6VHH9Iua10Xx5bG/UIdtj/B38REIWTUUUYnQ79NrW
+	LyloIGo1EX7rVeAuUDEY/n/ISIHR0ys8lgg1ceJNo0xsvu09zuLoGDOOn4usw3KWFWk4p34TAe/
+	Wud91MQRGGZYrOeU3DP2rRSx3tNVtoCArQiBXzvApKtCw0nrg4jdDtAPZKltKgacdFgcxdxLODB
+	NtNjOyo9x9SkVt++Nh0QfYcUfxllJA1bSfubgQUwz3q3O7ob5HUSgxvD/FLgxnuKbdYNhPX8R2v
+	8MUfR1Pf2vaOidR42x1dgD9aR56DitIXMkVeWYaxzuiouGss8CnPJ/bfCMIjZfNbPSNHZDvGkdu
+	6p6QWAVBzFgOaUcp7KNxWUjn2Gk0DHuGwoF/gL3Yp/iKyq9VQJFxlYUCznSJ1UFl6QkNSNJR7Kq
+	LKn1eb7dAI2CCjnD/c1wC2xLedfr7R86n55vxzSKfHYtDk3m87RX+4uH/b2KkG/YC7ItdwJRfsL
+	UO1ABn2yA1DazscOxO2iaAIYZeV2WxCvrTUqaSZcz49P8JsG17PIT1ZrLA==
+X-Received: by 2002:a05:600c:8b71:b0:4bd:c099:7cba with SMTP id 5b1f17b1804b1-4bdcf8dca05mr469360525e9.31.1798762844166;
+        Thu, 31 Dec 2026 16:20:44 -0800 (PST)
 Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf47c57cbdsm93255835e9.4.2026.12.31.16.20.25
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm887858945e9.1.2026.12.31.16.20.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:20:26 -0800 (PST)
+        Thu, 31 Dec 2026 16:20:43 -0800 (PST)
 From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:20:19 +0300
-Subject: [PATCH 2/2] wifi: ath12k: Fix the tailroom check when reassembling
- RX fragments
+Date: Fri, 01 Jan 2027 03:20:37 +0300
+Subject: [PATCH] wifi: mt76: mt7925: Only walk the linear part of probe
+ frames
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -95,69 +94,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-ath-defrag-tailroom-v1-2-1a5d81b509ec@gmail.com>
-References: <20270101-ath-defrag-tailroom-v1-0-1a5d81b509ec@gmail.com>
-In-Reply-To: <20270101-ath-defrag-tailroom-v1-0-1a5d81b509ec@gmail.com>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
- ath12k@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, 
+Message-Id: <20270101-mt7925-p2p-headlen-v1-1-ee96681a4bf9@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CMBBG4Vchs3YSOlwUX8W4wPIXxmhtWjQmh
+ He3wvJbnLNQQlQkOhcLRXw06ctnmENBdur9CNYhm6SU1khl+DkfO2k4SOAJ/fCA5651rq5sfTI
+ lKIchwul3m16uu9P7doed/yda1x8V9w4EdgAAAA==
+X-Change-ID: 20261231-mt7925-p2p-headlen-96ff43c4810e
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Ryder Lee <ryder.lee@mediatek.com>, 
+ Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ James-LY Huang <james-ly.huang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
  =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762822; l=2179;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762842; l=2843;
  i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=mBqfbfJ6i82m/LloOlPPcqIWYjDFfUWwVR7WyeYBQYU=;
- b=HUr/bNC1fxU22nOGBG0LzF2Nr17ak9G3PgV3OVeYM2jx0GTeH3MBuH8Ttwz1pOi9nYW5KHV/5
- of4EP2HTtIjBB/oVlk2JI5sTfmz6I+LB5/3dzOWKRxv+1h6783xHPbJ
+ bh=8opIOkyiCaDyeM9MtQns5rUIJqXmbzYNEXVNlqmvpWA=;
+ b=qe+3flqVBdiMQoDEz+vcMIrLOnHj/uzaEDc3H1Yug2IyU6BsYpqWByg2nd5vyldd9GQDqFpBs
+ vD9LHektfeuAwVcQqJOGLdE6ZMOoqnO5YvaDWDLG9MZ1ZAMak+yXRNX
 X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
  pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-ath12k_wifi7_dp_rx_h_defrag() expands the first fragment when
+mt7925_rx_drop_p2p_probe_resp() looks for the P2P and channel elements
+of a probe response through skb->data, with the element length taken
+from skb->len. On MMIO, frames that don't fit in the first RX buffer are
+continued in page fragments by mt76_add_fragment(), so skb->len can be
+larger than the linear part, and the element walk then reads past it,
+into skb_shared_info and beyond. A probe response larger than the first
+RX buffer, received while scanning or during a remain-on-channel, is
+enough.
 
-	msdu_len > DP_RX_BUFFER_SIZE + skb_tailroom(first_frag)
+Bound the walks by skb_headlen() instead. Elements in the fragments are
+then not seen, which only means such a frame is not dropped here and is
+handled by mac80211 as before this check existed.
 
-and then appends the other fragments to it with skb_put_data().
-msdu_len is the length of all fragments, the first one included, so
-what has to fit in the tailroom is msdu_len - first_frag->len. The
-check instead allows for an extra DP_RX_BUFFER_SIZE (2048) bytes that
-are not there: below the threshold nothing is expanded, and above it the
-expansion is still short by DP_RX_BUFFER_SIZE - first_frag->len.
-
-So once the appended fragments need more than the tailroom of the first
-RX buffer, about 2 KB with a short first fragment, skb_put_data() runs
-past the end of first_frag and hits skb_over_panic(), unless allocator
-rounding happens to leave enough slack. For example, a short first
-fragment followed by two fragments of about 1200 bytes each: every
-fragment fits in its own RX buffer, but the reassembled MSDU doesn't.
-The fragment sizes are chosen by the transmitter, i.e. the associated
-station in AP mode or the AP in station mode.
-
-Compute the missing room from what is actually appended.
-
-Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
-Cc: stable@vger.kernel.org
+Fixes: bf9493ce214b ("wifi: mt76: mt7925: drop probe frames received on a foreign channel")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
- drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The read is out of bounds but only steers the drop decision, so nothing
+leaks; KASAN may still flag it. New in this merge window, so no stable
+tag. James, Cc'ing you as the author of the P2P series.
 
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-index 473887ed4b..cdc4bf3a88 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-@@ -1137,7 +1137,8 @@ static int ath12k_wifi7_dp_rx_h_defrag(struct ath12k_pdev_dp *dp_pdev,
- 		msdu_len += skb->len;
- 	}
+Based on current mainline (f69035c81d). Build-tested with LLVM=1 W=1 on
+x86_64. Not tested on hardware.
+---
+ drivers/net/wireless/mediatek/mt76/mt7925/p2p.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/p2p.c b/drivers/net/wireless/mediatek/mt76/mt7925/p2p.c
+index 042a05de24..7dba97d0c3 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/p2p.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/p2p.c
+@@ -167,11 +167,15 @@ mt7925_rx_drop_p2p_probe_resp(struct mt792x_dev *dev, struct sk_buff *skb,
+ 	    !test_bit(MT76_STATE_ROC, &dev->mphy.state))
+ 		return false;
  
--	extra_space = msdu_len - (DP_RX_BUFFER_SIZE + skb_tailroom(first_frag));
-+	/* msdu_len includes first_frag, which is already in place */
-+	extra_space = msdu_len - first_frag->len - skb_tailroom(first_frag);
- 	if (extra_space > 0 &&
- 	    (pskb_expand_head(first_frag, 0, extra_space, GFP_ATOMIC) < 0))
- 		return -ENOMEM;
+-	if (skb->len <= hdr_len)
++	/*
++	 * Large frames are received into page fragments, so only the linear
++	 * part can be walked through skb->data.
++	 */
++	if (skb_headlen(skb) <= hdr_len)
+ 		return false;
+ 
+ 	ies = mgmt->u.probe_resp.variable;
+-	ies_len = skb->len - hdr_len;
++	ies_len = skb_headlen(skb) - hdr_len;
+ 
+ 	if (!cfg80211_find_vendor_ie(WLAN_OUI_WFA, WLAN_OUI_TYPE_WFA_P2P,
+ 				     ies, ies_len))
+@@ -253,7 +257,8 @@ mt7925_p2p_rx_drop_chan_mismatch(struct mt792x_dev *dev, struct sk_buff *skb)
+ 	struct mt76_rx_status *status = (struct mt76_rx_status *)skb->cb;
+ 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
+ 
+-	if (skb->len < sizeof(struct ieee80211_hdr_3addr) || !status->freq)
++	if (skb_headlen(skb) < sizeof(struct ieee80211_hdr_3addr) ||
++	    !status->freq)
+ 		return false;
+ 
+ 	if (ieee80211_is_probe_resp(hdr->frame_control))
 
--- 
-2.98.0
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261231-mt7925-p2p-headlen-96ff43c4810e
+
+Best regards,
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
 
