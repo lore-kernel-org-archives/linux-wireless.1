@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798807360;
-	b=aCDjBnlktmZic1sFy/CaffCUgf8A1LV0EYwlbWyP1cSFhsb0WKwZN1ZG2kVFe9q1yWYC
-	 xCJErXIix8rFP8TXbr9iRQE8qmTl9PK7R9Hzyl++bVAY97KcJn6tryWIgU15mBqzOTlcn
-	 59AjyrRn1sXZG5Y4p4QUnFLbF9SCLGovcaDY0tiIIKFNcIc1nJCRGMOH7ByOmRNDLG71R
-	 KOJH0k/UEjD5nIxXIfqRfJyqSgw0wJpklpzkk5oHBC5DZA8uiz+fEic6EV+O/1tmK6wOU
-	 w0e3yhUFZTilG8h8NqqajZQVyJNgm8xpbGwgh7BcIQiwQNU/k4MgXsePq+vD9ZaZ+Gw==
+	t=1798807602;
+	b=tjmOkoiZEF8g+YephcZoHexzqHP19nIJ9FRgcNfVovll9MaWQzaj6WiKCu2ww8kuauvH
+	 03qpFvw2mM3nIyE7VxK9iewHRARYZR8np7le042vwkOOSz1VoKtrY+6scGOPUGecUOpyZ
+	 2pWDaAEKTuefOYEmKvbj8piL9FzxzoFAvdAnaJM6NxwJgz8v/d/r7sBZoBq7YqyoE504J
+	 3GTSUbGIRthTi+C5Pj3XiL80wINildTiLs79LDHrxRegQVELBlNmWqwpv+QxIHoFQxWei
+	 zQxZ/EqqkG5XIm8+FMyCE9+ZpSy5UF5f9BGPJHqK92pVJyPtIzFvK8dRVE6uTGOcPGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798807360;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798807602;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
 	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=jz78JVTpPthxbYlGhPrdOL+dq0lrsErOEB9YMx61Ih4=;
-	b=gZIZAw7HfOL8X7rupSZKz19T9p5hrQdppUU9IEhFOgqlD4pMm6P0EOOyFQEo2tPio29z
-	 Skawp0d03vPN7Uj5rLqR3XfASgxqX7SL8nAQjz7YkDy3mGf5iiOYhopdZvAMbWdZ2uH18
-	 J/gkCHWkcK5LTTKADfQcNHxZzOrWRluVueoZ/hdJaQpcd4Q0/AarBWB9AHyop3iYNP3Io
-	 4z1L5Nmx4fK5+zGE1VfZ0FAZrYlC+J/bxdQPOYCP+eDe4b2+/hXDjAfJt07c4mZf5Yc1T
-	 MR6oS/PkFfqSqRSp/1bxej+kgCVRhMuj/qLz8dMAvZxxohYYmzzDR8Wvrqba2fFtajQ==
+	bh=IvOxpOwYZCG4+SRv7ftZAUX3Wb9g+N/CtFeNMZMPwzg=;
+	b=yUyY2O29ZO04nJLngXVZGGtinq6vzBbKfrQ0izu6rEtHWmsHSs0VFwvfU2UYYhPidrw2
+	 t1ipSr0X4G2TJsRMqqrBpXhCFZYVXbmud9bUweuGklwyoO/wnRnfYGdeZSwYIy175XDKL
+	 z1iNs4jcXcVV9QACSTRofYklWR3S5NdANggmj04D9MJJ6DzFYlb53As05HNDJroquW8U7
+	 HNoMz+XcGEPCwT4YhcrpebMEdbSz3xNO/88W4aPuoXwJ62C0ftOOwQ2t+ch+nGDTSh2Op
+	 yrPCy+aqYcW94CL+2FuiLLbdWwFzqHADgE/pSK09c81sfPF/WFdTQj/DMZ+IHmSuBmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b="DMxR/oTa";
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=QYHwr0AO;
 	arc=none smtp.remote-ip=185.67.36.66
 Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E6E606A31F
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 12:42:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1E6E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A185D606A683
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 12:46:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A185D606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=DMxR/oTa
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=QYHwr0AO
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id C00F8240101
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 13:42:36 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id 0BFB7240103
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 13:46:40 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798807356;
-	bh=jz78JVTpPthxbYlGhPrdOL+dq0lrsErOEB9YMx61Ih4=;
+	s=1984.8680eb; t=1798807600;
+	bh=IvOxpOwYZCG4+SRv7ftZAUX3Wb9g+N/CtFeNMZMPwzg=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding:From;
-	b=DMxR/oTaOofb1PeqOn3p3E5+y9uTLUuwCtFZ72Nf8CiU8BZs2zB0pswZDLlVhnUB1
-	 /pr6oE5/4GzhNLEb/iNq/s0xgCGOURu/t64fGZ1uKikkuKis8nioNl14DvRzX9Otn+
-	 uFpVMBLMCFblXO7F1JVi7aZJzxpqNLvhlU+ODI3UfWpDFAq9Psm9OF4DxipPbukUJr
-	 J541fUhkgs8i7ko3dVwPcg3yZnb73J+9wD1ACNI4U9mBHnK0n0SpzFsewEFDwws0vV
-	 PSJFbF/ELQRdUmB2bKC8o+W0iEwTd2wd06YA8goNQlFlVriSOShgojjsgm9r+BiCIk
-	 PBF6PDUAxKzOg==
+	b=QYHwr0AO6wJURQ3Qo1qFvZ5FkS/mKv4gSpAnbkKvPOIXi27LhmQKZFblopJBcot9c
+	 xTNbPyP+ceUzq6/35JKNua2gmABXKgPWWMXRMZpOE2npQO7f2QnNuBTSdWseT75n5u
+	 xil3VxCJFfTt9NXpoPRJjFYmm25qPNXIIf2710KL/3vOm+YG2Xzhaahr068zoyz4eu
+	 0pFPeWyKdMYQkW+oel9/u1DUvQJ5247f/wFVgtdhMDn72QoxqvZwuSoi79FGDFGxU7
+	 CSuU84KPeK6OPwMgWtKDH4oMl4pY8DgWA5ruP72Hpw3U1SaSJsBRWpkHSq25BX7WAr
+	 ohJfBQlryzWSw==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4k13P55FwBz9rxL;
-	Fri,  1 Jan 2027 13:42:33 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4k13Tm56n3z6txs;
+	Fri,  1 Jan 2027 13:46:36 +0100 (CET)
 From: Nick Hainke <nick.hainke@posteo.de>
 To: linux-wireless@vger.kernel.org
-Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Subject: [PATCH ath-next] wifi: ath9k: do not charge airtime for flushed frames
-Date: Fri, 01 Jan 2027 12:42:33 +0000
-Message-ID: <20270101124217.214176-1-nick.hainke@posteo.de>
+Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Simon Wunderlich <sw@simonwunderlich.de>,
+	Sven Eckelmann <se@simonwunderlich.de>,
+	stable@vger.kernel.org
+Subject: [PATCH ath-next] wifi: ath9k: fix use-after-free of the spectral relay channel
+Date: Fri, 01 Jan 2027 12:46:37 +0000
+Message-ID: <20270101124629.218606-1-nick.hainke@posteo.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -66,46 +69,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a reset drains the hardware queues, ath_drain_txq_list() completes
-every pending buffer with a zeroed TX status and ATH9K_TX_FLUSH.
-ath_tx_process_buffer() still registers airtime for it, and with a
-zeroed status that is one transmission at the first rate of the frame,
-whatever happened to the frame on the air.
+ath9k_deinit_device() closes the relay channel of the spectral scan
+before it unregisters the hardware, because that removes the debugfs
+directory the channel is in. The interface can still be up then, and
+the RX tasklet keeps passing FFT reports to ath_cmn_process_fft(),
+which writes to the channel while relay_close() frees it.
 
-Skip the airtime for flushed buffers, like the rate control status.
+Take the channel away under sc_pcu_lock, which the RX path holds, and
+close it afterwards.
 
-On an AR9280 AP on ath-next with a saturated UDP downlink, 21 queue
-drains registered 59 ms of airtime in 32 calls. With the patch 24
-drains registered none.
+On an AR9280 AP on wireless-next with KASAN and a background spectral
+scan, unbinding the PCI device gave "BUG: KASAN: vmalloc-out-of-bounds
+in relay_write" or "slab-use-after-free in relay_write" in 9 of 11
+attempts. With the patch 45 unbinds gave no report.
 
 An AI coding assistant (Claude) helped to find the cause and to write
 the patch.
 
-Fixes: 63fefa050477 ("ath9k: Introduce airtime fairness scheduling between stations")
+Fixes: af690092ce91 ("ath9k: Fix crash on module unload")
+Cc: stable@vger.kernel.org
 Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
 ---
-Test: kprobes on ath_drain_all_txq() and
-ieee80211_sta_register_airtime() during 10 pairs of resets through
-debugfs, 100 Mbit/s of UDP offered to one station. The probes count
-what is registered during a drain, not what was on the air.
+ath9k_htc closes its relay channel in the same order (before
+ieee80211_unregister_hw()). It is not changed here, I cannot test it.
 
- drivers/net/wireless/ath/ath9k/xmit.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Tested on a kernel with KASAN and lockdep; the reports need root and a
+running spectral scan. The test steps are available on request.
 
-diff --git a/drivers/net/wireless/ath/ath9k/xmit.c b/drivers/net/wireless/ath/ath9k/xmit.c
-index c8b9ef6dd6f7..fcdb71ff911a 100644
---- a/drivers/net/wireless/ath/ath9k/xmit.c
-+++ b/drivers/net/wireless/ath/ath9k/xmit.c
-@@ -750,7 +750,8 @@ static void ath_tx_process_buffer(struct ath_softc *sc, struct ath_txq *txq,
- 	if (sta) {
- 		struct ath_node *an = (struct ath_node *)sta->drv_priv;
- 		tid = ath_get_skb_tid(an, bf->bf_mpdu);
--		ath_tx_count_airtime(sc, sta, bf, ts, tid->tidno);
-+		if (!flush)
-+			ath_tx_count_airtime(sc, sta, bf, ts, tid->tidno);
- 		if (ts->ts_status & (ATH9K_TXERR_FILT | ATH9K_TXERR_XRETRY))
- 			tid->clear_ps_filter = true;
- 	}
+ drivers/net/wireless/ath/ath9k/debug.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/ath/ath9k/debug.c b/drivers/net/wireless/ath/ath9k/debug.c
+index 042a4f542a94..0655e6b74812 100644
+--- a/drivers/net/wireless/ath/ath9k/debug.c
++++ b/drivers/net/wireless/ath/ath9k/debug.c
+@@ -17,6 +17,7 @@
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
+ #include <linux/export.h>
++#include <linux/relay.h>
+ #include <linux/unaligned.h>
+ 
+ #include "ath9k.h"
+@@ -1371,7 +1372,20 @@ void ath9k_get_et_stats(struct ieee80211_hw *hw,
+ 
+ void ath9k_deinit_debug(struct ath_softc *sc)
+ {
+-	ath9k_cmn_spectral_deinit_debug(&sc->spec_priv);
++	struct ath_spec_scan_priv *spec_priv = &sc->spec_priv;
++	struct rchan *rc;
++
++	if (!IS_ENABLED(CONFIG_ATH9K_COMMON_SPECTRAL))
++		return;
++
++	/* The RX path writes samples to the channel under sc_pcu_lock. */
++	spin_lock_bh(&sc->sc_pcu_lock);
++	rc = spec_priv->rfs_chan_spec_scan;
++	spec_priv->rfs_chan_spec_scan = NULL;
++	spin_unlock_bh(&sc->sc_pcu_lock);
++
++	if (rc)
++		relay_close(rc);
+ }
+ 
+ int ath9k_init_debug(struct ath_hw *ah)
 
 base-commit: 6c17058df51333bde765894cdb421862187d8c9d
 -- 
