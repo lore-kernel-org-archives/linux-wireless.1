@@ -1,68 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798806852;
-	b=pHZnGp7EkegNpRHH1fxCXAlWv6vgVzBRje1UZTlFA6oPxs/b0Z+KKv5A+wFBuBhCSEdu
-	 /9GdHu6RIzVTHfI4ybvyQcE5qnqpYWmcy6Cx8+OuGu3zPl24ulBQosax6KFvZps7vVhDF
-	 4mC58zy348zePUrOyqnRGmeH9JFiyWecXoAEzfMqiMhC2/faqyRwLvnM06WnAkLV4zFK/
-	 ukby+T7obHObYBbFci8uSp1Gwj8MA6ocBfjjm5WTs567We2JGFKhfBMg81w5X2rIDFQ4d
-	 v/Q5cG9AJO2iJ5MaziQnn0k6QR+uiua4LJ5EAa8FndYE/Brw19E+/FAuDqWYzrMZTNQ==
+	t=1798807360;
+	b=aCDjBnlktmZic1sFy/CaffCUgf8A1LV0EYwlbWyP1cSFhsb0WKwZN1ZG2kVFe9q1yWYC
+	 xCJErXIix8rFP8TXbr9iRQE8qmTl9PK7R9Hzyl++bVAY97KcJn6tryWIgU15mBqzOTlcn
+	 59AjyrRn1sXZG5Y4p4QUnFLbF9SCLGovcaDY0tiIIKFNcIc1nJCRGMOH7ByOmRNDLG71R
+	 KOJH0k/UEjD5nIxXIfqRfJyqSgw0wJpklpzkk5oHBC5DZA8uiz+fEic6EV+O/1tmK6wOU
+	 w0e3yhUFZTilG8h8NqqajZQVyJNgm8xpbGwgh7BcIQiwQNU/k4MgXsePq+vD9ZaZ+Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798806852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798807360;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=N0+9W/MJe3Pq42TOJ1+lcQOSEJ7HQcwx2YLVkKXi7WI=;
-	b=nwTMVlsNkkSk5r6EAje2ZWLi3rNv7TW8z7PUKV7gT7ayHtulkd5qYDKxm3AyMW5C688t
-	 r/Jr5Hmg8cKc1eRPvWUyLNu9kfJO0tHZ3qiWmROSpY03U4mv4A+Gw4/If+gzAJxRZSrz0
-	 at4UM3mW+RoD1FeRQCsaSnjeU0DqV7nyXNdkzNS0vDSxwOv+0DfgiYTpfoeDYJhJoOftP
-	 IlArxOBiUCNotCNY8ngTbyXMc/hb0U/CoxBxzx2cq91LJ5d+4/ssay5o8v3R50kDhOAT8
-	 h1u60ouoYlSqVYinax5QPfp9J0oNKvnIoQuflan/muG8B+ZOqYEcTPj9Mdm/0IwbwVQ==
+	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=jz78JVTpPthxbYlGhPrdOL+dq0lrsErOEB9YMx61Ih4=;
+	b=gZIZAw7HfOL8X7rupSZKz19T9p5hrQdppUU9IEhFOgqlD4pMm6P0EOOyFQEo2tPio29z
+	 Skawp0d03vPN7Uj5rLqR3XfASgxqX7SL8nAQjz7YkDy3mGf5iiOYhopdZvAMbWdZ2uH18
+	 J/gkCHWkcK5LTTKADfQcNHxZzOrWRluVueoZ/hdJaQpcd4Q0/AarBWB9AHyop3iYNP3Io
+	 4z1L5Nmx4fK5+zGE1VfZ0FAZrYlC+J/bxdQPOYCP+eDe4b2+/hXDjAfJt07c4mZf5Yc1T
+	 MR6oS/PkFfqSqRSp/1bxej+kgCVRhMuj/qLz8dMAvZxxohYYmzzDR8Wvrqba2fFtajQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=BnFIZrgw;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b="DMxR/oTa";
 	arc=none smtp.remote-ip=185.67.36.66
 Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8833606A690
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 12:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8833606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E6E606A31F
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 12:42:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1E6E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=BnFIZrgw
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=DMxR/oTa
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 6AD50240101
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 13:34:10 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id C00F8240101
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 13:42:36 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798806850;
-	bh=N0+9W/MJe3Pq42TOJ1+lcQOSEJ7HQcwx2YLVkKXi7WI=;
+	s=1984.8680eb; t=1798807356;
+	bh=jz78JVTpPthxbYlGhPrdOL+dq0lrsErOEB9YMx61Ih4=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding:From;
-	b=BnFIZrgwtkJ2XZlBcJlSz/phodOKGavSHDIWpoENxjh+OzBJPUc9UXgf4FzufgtHc
-	 5HL5UGyyhoSS0ISWTh+Q7blIGh82lcTxAMSY/fKgh7hNksQ81HHuLEQXkkQEDNapP7
-	 O8k0GOs+EnFK93zaVdZ2FTrgQDJUOqEOrGmYX3Bew4wNl5AKLE3S1Dxf8mqXjqf/Bc
-	 ybnlBhpFHyYg1+5lZQxRtkTLr2/FRSF+bN6KIJu1ViU7w7rwlmNTQQARMaUYDLqpkf
-	 M3rk+9VzTf1Afr512EzVbQSks6DLUzK/ZoS3KLrPLATlYPHE0Fny0Jpvo3b9JWFS0e
-	 SX3fvH4+6usQg==
+	b=DMxR/oTaOofb1PeqOn3p3E5+y9uTLUuwCtFZ72Nf8CiU8BZs2zB0pswZDLlVhnUB1
+	 /pr6oE5/4GzhNLEb/iNq/s0xgCGOURu/t64fGZ1uKikkuKis8nioNl14DvRzX9Otn+
+	 uFpVMBLMCFblXO7F1JVi7aZJzxpqNLvhlU+ODI3UfWpDFAq9Psm9OF4DxipPbukUJr
+	 J541fUhkgs8i7ko3dVwPcg3yZnb73J+9wD1ACNI4U9mBHnK0n0SpzFsewEFDwws0vV
+	 PSJFbF/ELQRdUmB2bKC8o+W0iEwTd2wd06YA8goNQlFlVriSOShgojjsgm9r+BiCIk
+	 PBF6PDUAxKzOg==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4k13CM1RPSz9rxB;
-	Fri,  1 Jan 2027 13:34:07 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4k13P55FwBz9rxL;
+	Fri,  1 Jan 2027 13:42:33 +0100 (CET)
 From: Nick Hainke <nick.hainke@posteo.de>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org,
-	Alexander Wetzel <Alexander@wetzel-home.de>,
-	Manikanta Pubbisetty <manikanta.pubbisetty@oss.qualcomm.com>,
-	Felix Fietkau <nbd@nbd.name>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Jason Self <j@jxself.org>
-Subject: [PATCH wireless-next 2/2] wifi: mac80211: mark a stopped TXQ for waking under the queue lock
-Date: Fri, 01 Jan 2027 12:34:07 +0000
-Message-ID: <20270101123354.162922-3-nick.hainke@posteo.de>
-In-Reply-To: <20270101123354.162922-1-nick.hainke@posteo.de>
-References: <20270101123354.162922-1-nick.hainke@posteo.de>
+To: linux-wireless@vger.kernel.org
+Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Subject: [PATCH ath-next] wifi: ath9k: do not charge airtime for flushed frames
+Date: Fri, 01 Jan 2027 12:42:33 +0000
+Message-ID: <20270101124217.214176-1-nick.hainke@posteo.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -74,65 +66,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__ieee80211_tx_dequeue() reads the stop reasons under
-queue_stop_reason_lock and sets IEEE80211_TXQ_DIRTY after it has
-dropped the lock. If the queue is woken in between,
-__ieee80211_wake_txqs() finds the TXQ unmarked and does not wake it,
-and its frames stay there until something else schedules it.
+When a reset drains the hardware queues, ath_drain_txq_list() completes
+every pending buffer with a zeroed TX status and ATH9K_TX_FLUSH.
+ath_tx_process_buffer() still registers airtime for it, and with a
+zeroed status that is one transmission at the first rate of the frame,
+whatever happened to the frame on the air.
 
-Set the bit while the lock is held. The wake path clears the stop
-reason under the same lock before it looks at the TXQs.
+Skip the airtime for flushed buffers, like the rate control status.
 
-I have only seen this with the window widened: with ath9k as AP on
-wireless-next and an artificial 40 ms delay at that place, a frame
-queued about 20 ms before ieee80211_wake_queues() reached the station
-only together with the next frame, sent 3 s later, in 10 of 10 rounds.
-With the patch and the same delay it arrived right after the wake in
-10 of 10.
+On an AR9280 AP on ath-next with a saturated UDP downlink, 21 queue
+drains registered 59 ms of airtime in 32 calls. With the patch 24
+drains registered none.
 
 An AI coding assistant (Claude) helped to find the cause and to write
 the patch.
 
-Fixes: 4444bc2116ae ("wifi: mac80211: Proper mark iTXQs for resumption")
+Fixes: 63fefa050477 ("ath9k: Introduce airtime fairness scheduling between stations")
 Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
 ---
-Test: as for patch 1, with a unicast datagram sent from another CPU at
-a planned 20 ms before the wake, and udelay(40000) in front of the
-set_bit(), for the test only. In the patched kernel the same delay is
-at the same place, which is then inside the lock. The test says
-nothing about how often the race is lost without the delay.
+Test: kprobes on ath_drain_all_txq() and
+ieee80211_sta_register_airtime() during 10 pairs of resets through
+debugfs, 100 Mbit/s of UDP offered to one station. The probes count
+what is registered during a drain, not what was on the air.
 
-A missed wake leaves the mark set, so the next wake of that queue finds
-the TXQ even if it loses the race again. The test therefore clears the
-mark with an empty stop/wake cycle after each round. Without that only
-the first round after loading the module showed the stuck frame.
+ drivers/net/wireless/ath/ath9k/xmit.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- net/mac80211/tx.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index 9568be77c3b1..faf076dead40 100644
---- a/net/mac80211/tx.c
-+++ b/net/mac80211/tx.c
-@@ -4387,14 +4387,14 @@ static struct sk_buff *__ieee80211_tx_dequeue(struct ieee80211_hw *hw,
- 
- 		spin_lock_irqsave(&local->queue_stop_reason_lock, flags);
- 		q_stopped = local->queue_stop_reasons[q];
-+		/* mark for waking later */
-+		if (unlikely(q_stopped))
-+			set_bit(IEEE80211_TXQ_DIRTY, &txqi->flags);
- 		spin_unlock_irqrestore(&local->queue_stop_reason_lock, flags);
+diff --git a/drivers/net/wireless/ath/ath9k/xmit.c b/drivers/net/wireless/ath/ath9k/xmit.c
+index c8b9ef6dd6f7..fcdb71ff911a 100644
+--- a/drivers/net/wireless/ath/ath9k/xmit.c
++++ b/drivers/net/wireless/ath/ath9k/xmit.c
+@@ -750,7 +750,8 @@ static void ath_tx_process_buffer(struct ath_softc *sc, struct ath_txq *txq,
+ 	if (sta) {
+ 		struct ath_node *an = (struct ath_node *)sta->drv_priv;
+ 		tid = ath_get_skb_tid(an, bf->bf_mpdu);
+-		ath_tx_count_airtime(sc, sta, bf, ts, tid->tidno);
++		if (!flush)
++			ath_tx_count_airtime(sc, sta, bf, ts, tid->tidno);
+ 		if (ts->ts_status & (ATH9K_TXERR_FILT | ATH9K_TXERR_XRETRY))
+ 			tid->clear_ps_filter = true;
  	}
- 
--	if (unlikely(q_stopped)) {
--		/* mark for waking later */
--		set_bit(IEEE80211_TXQ_DIRTY, &txqi->flags);
-+	if (unlikely(q_stopped))
- 		return NULL;
--	}
- 
- 	spin_lock_bh(&fq->lock);
- 
+
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
 -- 
 2.98.0
 
