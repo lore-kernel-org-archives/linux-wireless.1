@@ -1,64 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.146.49.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798810593;
-	b=nzCfh/3tqTX2tsSKkhsRMN+Gsle/D4YlMAnMDKyvOWbNbyTiSZFh2FmMfyI3BRMvdTQ3
-	 aZR0+QVS03C9RWFDxQ2bhKi94Vr3lnM1XUd5kmgGChDrY9cCabvlW6pCDpX4jzgblmnKW
-	 FrTsDr4cRzXLkrNG4L6MnA9uevZw+ZrPNUyQmWiLqsLIlnBkmYjRMvkplvn1/ORUrT/t/
-	 0AgOFPCK2Emm6rldEktTD1BU4oQHK1+8HsBCGvKGVMw5WDMThtS5G/Yz6/z6H2WIy0USK
-	 dRwOroHthiXNOJzyhciM8hNWzGZZxWX+mutnwKCYYth6sKYZNALQ61gB+e1rUQERCsw==
+	t=1798815436;
+	b=b6vgDXO2KpGPndmF316HloK9RcrZXvduUs4QdKLK18h3Flu3nXTXx5cIW+YqzHJ1l4/D
+	 O7KWUg2uWErqq6LPkHNKxqIkoP6dXn+yl8Kok0XFGSD3ONxrltCkdVgGBGhSAZGWWkfpy
+	 ioE45V2OsBP6Nnfu58dAVUDHg4ftno2LPqjoAmw9eLUFiwsWBYE3mxyQVYFun6WP9U0IM
+	 t2dYq3nFy4PacO8gNeeMqvRVn1axPYmaiu9PCtsHuPQV1i5ssPYxWXSjB0qmAU95clh1E
+	 RKWRQS5kW8VA2q4Wh7lc/A99FAfE01HFQP7RCDF6KxOCr2ilYxEe+2YFCWaovzQWarg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798810593;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=V+uRl6L6kVD0GL2cFL2TzFgFy+3U57UgB4Nqi1+OnoI=;
-	b=sYz9VZLiASYks/MCqVnhHU0jDNUkT94YikcW4s0ywdc/V7KXnkEiLCLpjr+oixvcDw7k
-	 KfovRJieKt+ZPRev+/+aIoMOUwSJzmha63T12PUdBh6+KB6cHHXmCEx8wqXmV0qdGWqlb
-	 JyJMbI1Rz6Ssaewt8f+yq4VEe6qwPe1JFu9mL7ebXEI6q2kpqcZHlW9SY2ioyn5Io/9Xz
-	 9c2Lecdew7Sd+RgZJT+KvF9XI/AdU4w/5eN/9n2d80ZRi69dR4jIV3HKn56WbLxdyDeuC
-	 xGq9RvyFrJfp+leuP+SwArQ3ghGtPC6LMYKrK9PgP6L7UBQQAu4A5SOtX57/S7eusrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798815436;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
+	bh=kTtQgB4h5RZ3De7+mNsh2I4U/pnmRjnmWv080KJ+Zy4=;
+	b=yMZvj1bp37mAsKbw3Nn5tuSRKnZkY19vycXOUBq2u5CdliCp7Jku3rI1HMLM9hdNIX/o
+	 MhclQx2j4PS7PFA1fG6DfDnC5waJRWOAgNILMdgVF7XqUaoLtBps8wozCiK9+JBNbqVhd
+	 9/6LdJJ7AF9gZl9KPjbaos4sklTExmv7qcYVKkGcFq55byhucd+eRWhnSSX9Rj7qmZpy4
+	 rQcKfY//SEFORJhz3Mqz3MPqg9lk0SPuXt9Ga6/JyyuVK7U1K2+Dr4uKgn1EKAaqrDTtg
+	 dJ8bzvaSwP1QBKqcjnQocdvcci9iCS5wwoF74IlCu/X94ddlGb2Le6hoMTHkLUT0+9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=AsFdQQhY;
-	arc=none smtp.remote-ip=185.67.36.65
-Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
+	dmarc=pass header.from=blue-wave.net;
+	spf=pass smtp.mailfrom=blue-wave.net;
+	dkim=pass header.d=blue-wave.net header.i=@blue-wave.net header.a=rsa-sha256 header.s=default header.b=jrYoGc2d;
+	arc=none smtp.remote-ip=194.146.49.187
+Received: from mailgate2.quickhost.uk (mailgate2.quickhost.uk [194.146.49.187])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40B2C606A683
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 13:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40B2C606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EEB606A31F
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 14:57:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8EEB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=blue-wave.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blue-wave.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=AsFdQQhY
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout01.posteo.de (Postfix) with ESMTPS id 9DCC5240027
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 14:36:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798810585;
-	bh=V+uRl6L6kVD0GL2cFL2TzFgFy+3U57UgB4Nqi1+OnoI=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:From;
-	b=AsFdQQhY4Wwoorka5e5QFJ9BpnmlkP5pcxED9pJQwxPcFdmRy12ISt1vGt6rzSNGe
-	 7Ei6LcL2O4wUBppdMl2ogZua3pPydMHkxIaK2WUy1Ff/eMq0gCTfUKvQbDPzmpeQu4
-	 zG3H84aLatooSkCGaHUbs3ArKxSkpFAJhsMbKG+1VCrGmYbmebyv7twLPY0mgSyDY5
-	 EZcRrC5b9+/dDakg1MHgMlHXFQ4scptWT9Hpxb9HE1A7xT28FmsVH0zhw5s0/T8QMo
-	 kGHxFcJVB4b5ZKjCfzjlLDPAiqP6//UwRqUKw2mcKjyunfMGR3X3DtWKxEj73zpmbr
-	 yHtTt6ENiditQ==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4k14bC0k7Nz6v56;
-	Fri,  1 Jan 2027 14:36:23 +0100 (CET)
-From: Nick Hainke <nick.hainke@posteo.de>
-To: linux-wireless@vger.kernel.org
-Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Felix Fietkau <nbd@nbd.name>
-Subject: [PATCH ath-next 2/2] wifi: ath9k: do not let a reset outlive ath9k_stop()
-Date: Fri, 01 Jan 2027 13:36:23 +0000
-Message-ID: <20270101133615.242289-3-nick.hainke@posteo.de>
-In-Reply-To: <20270101133615.242289-1-nick.hainke@posteo.de>
-References: <20270101133615.242289-1-nick.hainke@posteo.de>
+	dkim=pass (2048-bit key, unprotected) header.d=blue-wave.net header.i=@blue-wave.net header.a=rsa-sha256 header.s=default header.b=jrYoGc2d
+Received: from mailgate2.quickhost.uk (localhost.localdomain [127.0.0.1])
+	by mailgate2.quickhost.uk (QuickMail) with ESMTP id D5A7E2410ED
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 14:57:05 +0000 (GMT)
+Received: from cpanel98.myserverhost.uk (cpanel98.myserverhost.uk [80.64.217.98])
+	by mailgate2.quickhost.uk (QuickMail) with ESMTPS
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 14:57:05 +0000 (GMT)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=blue-wave.net; s=default; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=kTtQgB4h5RZ3De7+mNsh2I4U/pnmRjnmWv080KJ+Zy4=; b=jrYoGc2dnOO3
+	OG4caIaA/xNwmyqA/kVORpH85hgXI+aVa7Qlz5xO82jlSzBUFnJbmtGQdMypi5hEqaMYwxa+BQIRx
+	96FLM6NlJ+ezhluyJL1A6mCsyGyNMXgeLz7hnycTBWkgNHNk0xNdPFLrZMXc1axMLCr7KnHUQMgQY
+	jVzeebZ0vWpOrqw/H28powcW8EOujwi6sm00xSoUFSHNhCO6HXCFoDSsL5SpqyMqMaZn4liizuhZz
+	gALA1cwfRyUPsFCGEbWw7vXJwV1KpHBDDCYGFwNDq0Nk2cBE7J8A5CobIZMKklY7a+8zUPQrk5Dug
+	us8xcr9JHEGieFqE21DfEQ==;
+Received: from [150.228.39.83] (port=7651 helo=lx-15.lan)
+	by cpanel98.myserverhost.uk with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <rob@blue-wave.net>)
+	id 1xje42-000000078Pv-1hvI;
+	Fri, 01 Jan 2027 14:57:04 +0000
+From: Rob White <rob@blue-wave.net>
+To: lucid_duck@justthetip.ca
+Cc: nbd@nbd.name,
+	lorenzo@kernel.org,
+	ryder.lee@mediatek.com,
+	shayne.chen@mediatek.com,
+	sean.wang@mediatek.com,
+	albecken@mtu.edu,
+	martin@rfdeck.de,
+	linux-wireless@vger.kernel.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH mt76] wifi: mt76: connac: set a retry limit so injected rates are used
+Date: Fri,  1 Jan 2027 14:56:04 +0000
+Message-ID: <20270101145604.152107-1-rob@blue-wave.net>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261231204638.29502-1-lucid_duck@justthetip.ca>
+References: <20261231204638.29502-1-lucid_duck@justthetip.ca>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -69,71 +86,33 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cpanel98.myserverhost.uk
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - blue-wave.net
+X-Get-Message-Sender-Via: cpanel98.myserverhost.uk: authenticated_id: rob@blue-wave.net
+X-Authenticated-Sender: cpanel98.myserverhost.uk: rob@blue-wave.net
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-ath9k_stop() cancels hw_reset_work before it has shut down the
-interrupts and tasklets. Until then a fatal interrupt, the baseband
-watchdog or a stuck beacon can queue the work again. It then runs after
-the hardware has been stopped, or waits for sc_pcu_lock while that
-happens, and resets the chip and starts RX on a stopped device. A reset
-that completes in between can have started the periodic works again.
+Hi Devin,
 
-Return from ath_reset_internal() when ATH_OP_INVALID is set, and cancel
-the works once more after ath9k_stop() has set it.
+Thanks for this. I've tested it on mt7915 (MT7981, GL-MT3000) running
+OpenWrt snapshot with kernel 6.18 and mt76 8ff5a5a1 plus my connac fix,
+injecting from one 802.11s mesh node and capturing on another.
 
-With a reset queued from inside ath9k_stop() by a test hook, an AR9280
-on ath-next called ath9k_hw_reset() and ath_startrecv() once more than
-the stop itself does. With the patch the work still runs, but the two
-extra calls are gone.
+With your patch, injected legacy frames went out at the requested rate
+at every rate from 1 to 54 Mbit/s. Before it, the legacy rates I tried
+(6, 12, 24 and 54 Mbit/s) all went out at 1 Mbit/s. HT MCS 7, HT MCS 15
+at 40 MHz and VHT MCS 8 were still honoured. Injected unicast data
+frames also went out at the requested rate, legacy, HT and VHT.
 
-An AI coding assistant (Claude) helped to find the cause and to write
-the patch.
+Normal mesh multicast still goes at the basic rate, and the mesh stayed
+up with no change in airtime accounting.
 
-Fixes: 236de5149b9c ("ath9k: always call ath_reset from workqueue context")
-Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
----
-Test: a module parameter, for the test only, queues hw_reset_work
-inside ath9k_stop(), after the first ath_cancel_work() or under
-sc_pcu_lock before the shutdown. kprobes counted the calls of
-ath9k_hw_reset() and ath_startrecv() over the stop: 3 and 2 without
-the patch (6 and 4 where two resets were queued), 2 and 1 with it on
-an AP, and 2 and 1 against 1 and 0 on an idle managed interface. The
-counts do not show when exactly the extra calls ran relative to the
-return of ath9k_stop().
+Tested-by: Rob White <rob@blue-wave.net> # mt7915
 
-On this path the periodic works were not started again: after an
-ifdown the channel context is gone and cur_chan->offchannel is set,
-and ath_complete_reset() skips ath_restart_work() then. The second
-ath_cancel_work() is for a stop with the channel still set.
-
- drivers/net/wireless/ath/ath9k/main.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/net/wireless/ath/ath9k/main.c b/drivers/net/wireless/ath/ath9k/main.c
-index 4204971a4fd5..0f983b798412 100644
---- a/drivers/net/wireless/ath/ath9k/main.c
-+++ b/drivers/net/wireless/ath/ath9k/main.c
-@@ -295,6 +295,11 @@ static int ath_reset_internal(struct ath_softc *sc, struct ath9k_channel *hchan)
- 	tasklet_disable(&sc->bcon_tasklet);
- 	spin_lock_bh(&sc->sc_pcu_lock);
- 
-+	if (test_bit(ATH_OP_INVALID, &common->op_flags)) {
-+		r = -EIO;
-+		goto out;
-+	}
-+
- 	/* A reset that ran since the caller set the flag has cleared it. */
- 	set_bit(ATH_OP_HW_RESET, &common->op_flags);
- 
-@@ -970,6 +975,9 @@ static void ath9k_stop(struct ieee80211_hw *hw, bool suspend)
- 
- 	spin_unlock_bh(&sc->sc_pcu_lock);
- 
-+	/* a reset since the cancel above may have started them again */
-+	ath_cancel_work(sc);
-+
- 	for (i = 0; i < ATH_KEYMAX; i++)
- 		ath9k_pending_key_del(sc, i);
- 
--- 
-2.98.0
+Rob
 
