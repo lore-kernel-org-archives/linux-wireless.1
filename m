@@ -1,81 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.146.49.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798815436;
-	b=b6vgDXO2KpGPndmF316HloK9RcrZXvduUs4QdKLK18h3Flu3nXTXx5cIW+YqzHJ1l4/D
-	 O7KWUg2uWErqq6LPkHNKxqIkoP6dXn+yl8Kok0XFGSD3ONxrltCkdVgGBGhSAZGWWkfpy
-	 ioE45V2OsBP6Nnfu58dAVUDHg4ftno2LPqjoAmw9eLUFiwsWBYE3mxyQVYFun6WP9U0IM
-	 t2dYq3nFy4PacO8gNeeMqvRVn1axPYmaiu9PCtsHuPQV1i5ssPYxWXSjB0qmAU95clh1E
-	 RKWRQS5kW8VA2q4Wh7lc/A99FAfE01HFQP7RCDF6KxOCr2ilYxEe+2YFCWaovzQWarg==
+	t=1798815824;
+	b=37mK0DC027cUReckGOaz9bR85XLBIk1qFLyIrUoNVNVW5AJqEElHV5NQAlfR5qtLYK3f
+	 R17sm8h6rc5mw+2oKdDvzlFHNtIGO9OC+Jqln+NoONYg881r6ArIXFV7PWJBoApXgI4mi
+	 QenZoq8UdpJ/FocxENhhs8bfCQspSivNhmwzPFbzi2jiU72UszmVIuLVFSXAEBPN5dh59
+	 DJ5uXbuEmKVfc5gwH09GQ3WxOLgXyaFqvBb4HJal3ymXRbbbBfg17wcuuieRkgWlthd6/
+	 b4XdDKl+2kWYpLN4TrqRpaaQiQkigx8ZX6TsAgTFV/MB3af8HbiMHBUgbZXtcCO5nXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798815436;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=kTtQgB4h5RZ3De7+mNsh2I4U/pnmRjnmWv080KJ+Zy4=;
-	b=yMZvj1bp37mAsKbw3Nn5tuSRKnZkY19vycXOUBq2u5CdliCp7Jku3rI1HMLM9hdNIX/o
-	 MhclQx2j4PS7PFA1fG6DfDnC5waJRWOAgNILMdgVF7XqUaoLtBps8wozCiK9+JBNbqVhd
-	 9/6LdJJ7AF9gZl9KPjbaos4sklTExmv7qcYVKkGcFq55byhucd+eRWhnSSX9Rj7qmZpy4
-	 rQcKfY//SEFORJhz3Mqz3MPqg9lk0SPuXt9Ga6/JyyuVK7U1K2+Dr4uKgn1EKAaqrDTtg
-	 dJ8bzvaSwP1QBKqcjnQocdvcci9iCS5wwoF74IlCu/X94ddlGb2Le6hoMTHkLUT0+9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798815824;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4ibj2x5G6G0iTPTM8XT8yYwhF51EBg37QDOTXPbXvS4=;
+	b=QkH0GwIwjh0IroLVHPud3vzdzqCfvu82w3w7e3eAZdFEwn1TJKYK8Nxmj48TnZ9WXIZ4
+	 kacJ+LPwhRGxBV2E0pNYqdsqMNx95xVvzQay8NGiByIw1eulWOEA064LCIbUu2K4yCnjo
+	 hn/mh+XXcFDhSc42ZHnWg2pX3ekDArU5HDQQdyw+xjD0Ou139+Nn32b9LIlZiNQrbtA8Q
+	 bhMCiguK+fLXk+h0HKwLsaK96qsYXuX1Y3ER93EbttX4uk6WQFzPesGSF2QGHPVH8vjZM
+	 eHoyvIFa+bUxnHrsxNlq6477w3uNMD2vZx42Gi5IZfYjoAcWrzO2bagkhevNOe9pGSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=blue-wave.net;
-	spf=pass smtp.mailfrom=blue-wave.net;
-	dkim=pass header.d=blue-wave.net header.i=@blue-wave.net header.a=rsa-sha256 header.s=default header.b=jrYoGc2d;
-	arc=none smtp.remote-ip=194.146.49.187
-Received: from mailgate2.quickhost.uk (mailgate2.quickhost.uk [194.146.49.187])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=iUNRzqvK;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EEB606A31F
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 14:57:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8EEB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=blue-wave.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blue-wave.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B274606A683
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 15:03:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B274606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=blue-wave.net header.i=@blue-wave.net header.a=rsa-sha256 header.s=default header.b=jrYoGc2d
-Received: from mailgate2.quickhost.uk (localhost.localdomain [127.0.0.1])
-	by mailgate2.quickhost.uk (QuickMail) with ESMTP id D5A7E2410ED
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 14:57:05 +0000 (GMT)
-Received: from cpanel98.myserverhost.uk (cpanel98.myserverhost.uk [80.64.217.98])
-	by mailgate2.quickhost.uk (QuickMail) with ESMTPS
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 14:57:05 +0000 (GMT)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=blue-wave.net; s=default; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=kTtQgB4h5RZ3De7+mNsh2I4U/pnmRjnmWv080KJ+Zy4=; b=jrYoGc2dnOO3
-	OG4caIaA/xNwmyqA/kVORpH85hgXI+aVa7Qlz5xO82jlSzBUFnJbmtGQdMypi5hEqaMYwxa+BQIRx
-	96FLM6NlJ+ezhluyJL1A6mCsyGyNMXgeLz7hnycTBWkgNHNk0xNdPFLrZMXc1axMLCr7KnHUQMgQY
-	jVzeebZ0vWpOrqw/H28powcW8EOujwi6sm00xSoUFSHNhCO6HXCFoDSsL5SpqyMqMaZn4liizuhZz
-	gALA1cwfRyUPsFCGEbWw7vXJwV1KpHBDDCYGFwNDq0Nk2cBE7J8A5CobIZMKklY7a+8zUPQrk5Dug
-	us8xcr9JHEGieFqE21DfEQ==;
-Received: from [150.228.39.83] (port=7651 helo=lx-15.lan)
-	by cpanel98.myserverhost.uk with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <rob@blue-wave.net>)
-	id 1xje42-000000078Pv-1hvI;
-	Fri, 01 Jan 2027 14:57:04 +0000
-From: Rob White <rob@blue-wave.net>
-To: lucid_duck@justthetip.ca
-Cc: nbd@nbd.name,
-	lorenzo@kernel.org,
-	ryder.lee@mediatek.com,
-	shayne.chen@mediatek.com,
-	sean.wang@mediatek.com,
-	albecken@mtu.edu,
-	martin@rfdeck.de,
-	linux-wireless@vger.kernel.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH mt76] wifi: mt76: connac: set a retry limit so injected rates are used
-Date: Fri,  1 Jan 2027 14:56:04 +0000
-Message-ID: <20270101145604.152107-1-rob@blue-wave.net>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231204638.29502-1-lucid_duck@justthetip.ca>
-References: <20261231204638.29502-1-lucid_duck@justthetip.ca>
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=iUNRzqvK
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 3C5BE240101
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 16:03:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1798815822;
+	bh=4ibj2x5G6G0iTPTM8XT8yYwhF51EBg37QDOTXPbXvS4=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:From;
+	b=iUNRzqvKOYXuHZ4vAHUX8aasHZ+W/JPThlruYX2jQRFxrgLeLC9daYBbHKP2nt+Uu
+	 8rdWnKMuu9sl4ByjiYUcaftM7Qznqx7Dspw63Qp/88cZmAwmzWwT5pVENd2Qp1xOGC
+	 bZumL3ZHfXD72a9c5iVw3IRcIxQK9n6aUlCe7k6ySX9MznkRWjGZzMU6l+wOFRKoji
+	 C+cKH35hXIB5JaVjI019TCtlJRPZIB+Ky5uWjf0LmSGxDwdOf1loclADZqZG70trqI
+	 AYlZHRIy+qu8/ny1gk/Lms9DUMzfxsS2e7rn9xksUrmY20yNR741qmWz+W2JSXtuHB
+	 CBo2SZ6FcujFQ==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4k16Wv0NLfz6v2b;
+	Fri,  1 Jan 2027 16:03:39 +0100 (CET)
+From: Nick Hainke <nick.hainke@posteo.de>
+To: linux-wireless@vger.kernel.org
+Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Felix Fietkau <nbd@nbd.name>
+Subject: [PATCH ath-next 1/2] wifi: ath9k: read the descriptor status only after the done bit
+Date: Fri, 01 Jan 2027 15:03:39 +0000
+Message-ID: <20270101150307.572389-2-nick.hainke@posteo.de>
+In-Reply-To: <20270101150307.572389-1-nick.hainke@posteo.de>
+References: <20270101150307.572389-1-nick.hainke@posteo.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -86,33 +69,87 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - cpanel98.myserverhost.uk
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - blue-wave.net
-X-Get-Message-Sender-Via: cpanel98.myserverhost.uk: authenticated_id: rob@blue-wave.net
-X-Authenticated-Sender: cpanel98.myserverhost.uk: rob@blue-wave.net
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
 
-Hi Devin,
+The TX and RX completion paths test the done bit of a status block that
+the chip writes by DMA, and then read the status words that the chip
+wrote before it set the bit. Nothing orders the two reads: on a weakly
+ordered CPU the done bit can be seen set while a status word is still
+read with its old content.
 
-Thanks for this. I've tested it on mt7915 (MT7981, GL-MT3000) running
-OpenWrt snapshot with kernel 6.18 and mt76 8ff5a5a1 plus my connac fix,
-injecting from one 802.11s mesh node and capturing on another.
+Add dma_rmb() between them, as Documentation/memory-barriers.txt
+describes for this case, and read the done bit of the two RX paths
+with READ_ONCE(), as the TX paths do.
 
-With your patch, injected legacy frames went out at the requested rate
-at every rate from 1 to 54 Mbit/s. Before it, the legacy rates I tried
-(6, 12, 24 and 54 Mbit/s) all went out at 1 Mbit/s. HT MCS 7, HT MCS 15
-at 40 MHz and VHT MCS 8 were still honoured. Injected unicast data
-frames also went out at the requested rate, legacy, HT and VHT.
+Found by reading the code, no failure has been seen. On x86, where the
+patch was run, the barrier adds no instruction. An arm64 build gains
+one barrier instruction in each of the four places.
 
-Normal mesh multicast still goes at the basic rate, and the mesh stayed
-up with no change in airtime accounting.
+An AI coding assistant (Claude) helped to find the problem and to write
+the patch.
 
-Tested-by: Rob White <rob@blue-wave.net> # mt7915
+Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
+---
+ drivers/net/wireless/ath/ath9k/ar9002_mac.c | 2 ++
+ drivers/net/wireless/ath/ath9k/ar9003_mac.c | 6 +++++-
+ drivers/net/wireless/ath/ath9k/mac.c        | 4 +++-
+ 3 files changed, 10 insertions(+), 2 deletions(-)
 
-Rob
+diff --git a/drivers/net/wireless/ath/ath9k/ar9002_mac.c b/drivers/net/wireless/ath/ath9k/ar9002_mac.c
+index e355f94a9390..76e93331b4c2 100644
+--- a/drivers/net/wireless/ath/ath9k/ar9002_mac.c
++++ b/drivers/net/wireless/ath/ath9k/ar9002_mac.c
+@@ -323,6 +323,8 @@ static int ar9002_hw_proc_txdesc(struct ath_hw *ah, void *ds,
+ 	if ((status & AR_TxDone) == 0)
+ 		return -EINPROGRESS;
+ 
++	/* read the status only after the done bit */
++	dma_rmb();
+ 	ts->ts_tstamp = ads->AR_SendTimestamp;
+ 	ts->ts_status = 0;
+ 	ts->ts_flags = 0;
+diff --git a/drivers/net/wireless/ath/ath9k/ar9003_mac.c b/drivers/net/wireless/ath/ath9k/ar9003_mac.c
+index 97027d286317..ed37956f9902 100644
+--- a/drivers/net/wireless/ath/ath9k/ar9003_mac.c
++++ b/drivers/net/wireless/ath/ath9k/ar9003_mac.c
+@@ -377,6 +377,8 @@ static int ar9003_hw_proc_txdesc(struct ath_hw *ah, void *ds,
+ 	if ((status & AR_TxDone) == 0)
+ 		return -EINPROGRESS;
+ 
++	/* read the status only after the done bit */
++	dma_rmb();
+ 	ah->ts_tail = (ah->ts_tail + 1) % ah->ts_size;
+ 
+ 	if ((MS(ads->ds_info, AR_DescId) != ATHEROS_VENDOR_ID) ||
+@@ -497,9 +499,11 @@ int ath9k_hw_process_rxdesc_edma(struct ath_hw *ah, struct ath_rx_status *rxs,
+ 	struct ar9003_rxs *rxsp = buf_addr;
+ 	unsigned int phyerr;
+ 
+-	if ((rxsp->status11 & AR_RxDone) == 0)
++	if ((READ_ONCE(rxsp->status11) & AR_RxDone) == 0)
+ 		return -EINPROGRESS;
+ 
++	/* read the status only after the done bit */
++	dma_rmb();
+ 	if (MS(rxsp->ds_info, AR_DescId) != 0x168c)
+ 		return -EINVAL;
+ 
+diff --git a/drivers/net/wireless/ath/ath9k/mac.c b/drivers/net/wireless/ath/ath9k/mac.c
+index b070403e083f..95d4432066ad 100644
+--- a/drivers/net/wireless/ath/ath9k/mac.c
++++ b/drivers/net/wireless/ath/ath9k/mac.c
+@@ -528,9 +528,11 @@ int ath9k_hw_rxprocdesc(struct ath_hw *ah, struct ath_desc *ds,
+ 	struct ar5416_desc *adsp = AR5416DESC(ds);
+ 	u32 phyerr;
+ 
+-	if ((adsp->ds_rxstatus8 & AR_RxDone) == 0)
++	if ((READ_ONCE(adsp->ds_rxstatus8) & AR_RxDone) == 0)
+ 		return -EINPROGRESS;
+ 
++	/* read the status only after the done bit */
++	dma_rmb();
+ 	ads.u.rx = adsp->u.rx;
+ 
+ 	rs->rs_status = 0;
+-- 
+2.98.0
 
