@@ -1,96 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798839349;
-	b=fXMOFC1RrZVGastO5UUfCD2o6t3NtHreRwJq0c0pSML7msTKaFgmeFzar7WtEFUW1nQ2
-	 ldNmPJ1FRGO+KTc43TWrga9CeYrO4DCK4ukaRY6haD3VzL9lrmMVKHgWtW3z1b8fsefFF
-	 zm54rGFYRaD+FkwyRzqxGRkMLShS38XhA7YPiZUj4Qcu/bTsxfDBrH8P054hxahvN/2yj
-	 ob1/eefVQxvjkUtVxHkDA4jIOMyUZJCK31NtmUopKK4zYgzjofdFNZ4kkGJgSkt/lA4lE
-	 PP2IFZ8puhTFh7kiFis/6RYjoO/vwZka8r9mFdZYC2on/g0bda/NNRKWamjNZrt7HHw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798839349;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=MtQNxpJA9yZxePT5agcdxKpUs9mxwiElg3ihrOHdJxQ=;
-	b=rKmi2hQmwgaZOOR6WH3xJ8K3TD5q2qaPpcA//PR9jNHeEFZllinFIUc7kbx5S6d28Df5
-	 t2qCnqw6SelIIfhY2zfqoj4nE2Qm+lqwKTF4zYLoM2Mrn7ApTyzeTNxydqWyuqhbggjrx
-	 +/veiECuf+X2fcrPL5slDU3sAalQIrJwVXJWuT3VBkqmC3t4++E/tlhD2reKX6UNaprYo
-	 vS14KKFe1Sm4zPvmbsS4+W/VsqvWI6F9opqDgHoo/NEVAGX9ZgffMs9gNxzWgl24k1qpk
-	 kdedOmbIra02PgIQ968I1BJpUE3pB5Ap0fE+bRm1goAWtAA+GdyXI9T6TqfRUrVePKg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RK4BiGbE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798847011;
+	b=YY9KL5ptuAdtHQgqaRFIOygQKtV7CF9KKkAh+1Ve7okpc11TNBHXu3Eq0QnS6L6lOXdp
+	 Cma+JORxbrFF9uh8Le7EyuGMXqTq7DHhnWZfP40F/uB4xgBf1H3zGULRnKN/eOBn6ceC6
+	 Z/13Uf49AYdSP1T+KPuEmehY37j7MHKtLQSeOD4iweNpYwUX3mTM5tOp96oOlkyMTSwhu
+	 0aMrYh2VK0KYYlz8X60iTkFK+Aj+9vzy0SanjLQ81MPvLwKBErEDc8rNv9mJRCovDbQNW
+	 dHU48CyVIPt0XR6HP86srIZqkcwbADwU77E4lLhs8wH9Dj+c61A682kDKDOZSciLjQA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798847011;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=/II/tSL25Vd3UeUq+/5WaOwQU2dcE6OuD61TWaNWtwE=;
+	b=4/5CCjnM9X7QlaNqFEwvZMSESKfy6z9gIQoTqik4LY6b81EzF/d7ToNt0UlOpm+YGRyJ
+	 bnFwf6NNGYTxzEzCE+Sj7rARPSvy/9jyqmz5WIdC8ogijPjVbBl2H8oqydsYqclPsrCWj
+	 yyCDmoIHWx2r/xagA6+1VyabjhKGFOEUxwKiTEU66cbBuS7GFmtQe7uIs8Mucz32k0GSh
+	 AHXt9dy+/N6pEYzK8RRRcomy3B5h1uJu72wg7ku5G+0V0jt4tWIozYQngpic/Mcb0fkRS
+	 k0Gur6mdyrfZgGQ7/c7eFpGEJrBIdVdOztNsiPPHYZYrMN9IfBRkhHTYSx+kg+1FpxA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=dDXgEkjl;
+	arc=none smtp.remote-ip=185.67.36.65
+Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B55606A31F
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 21:35:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0B55606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91502606A31F
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 23:43:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91502606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RK4BiGbE
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so12629895a12.2
-        for <linux-wireless@vger.kernel.org>; Fri, 01 Jan 2027 13:35:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798839347; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DJbczd5uPZIckFpO1MlyQXuegSUcWCNDkwaQo1SiRAvjIEd5nGnVBrcHkm1VPoqvFa
-         c6ghdHtWxagn6MBbWmEDYu7TXmqpx28oVLA3ttEEvHlgewTMgoigRz6CoW7khiHdKWOs
-         M52JTE4NBHqHNww7vkdZxqz78pLzkMF16GfagVRlX3bJVfQI8Y1QVBfCA64YyK71VPlu
-         IBIHiQZN9BFx0ByA/GChV+3dA2ICZI3jdprgXTGdq1IAx/xn/F6szJRYgd3y0p+9X/kF
-         hxPc9UgrNX1QH5tgej0VdY3Wn9QTBjhFBU4m6+s/VSaM3xr4hLWR7P+1HOQVLZSoZg6j
-         pD2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=MtQNxpJA9yZxePT5agcdxKpUs9mxwiElg3ihrOHdJxQ=;
-        fh=EkX5Qls1Ep3uXbT8niSu0HWAgUPgUNx0AU+b+Qih/lE=;
-        b=frDAiqhw5uIprGeDQmWl5JcGEfoawZzWJwo4lOh816XMBvJ7/C17r0X1HLWmlXmh1v
-         oep0lGAoPmO4Ib7TheP8mzlzBAEc6H4LHqRahcwheOjhrB428zFvti2kpAM9qYEQRAnG
-         LWu5HVu+qkRWZwIp11Z0s8KC7hPDT0m7Yv+GTwgRYr+517rmo2Ch6EQxzewymYlmZwh/
-         hv94HTuqBg73p1csPpos6xyiMtnwgJEV9er0O3MWVmVJdGzlUVrZjGeT7m2tp6x/A9pm
-         jjpqy0D4SFtKf1x4MW54GGjwskNoHTuYkOkZ9f4t862y1dJ4v9BRlsIrHSZrqjq5aiN0
-         rleQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798839347; x=1799444147; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MtQNxpJA9yZxePT5agcdxKpUs9mxwiElg3ihrOHdJxQ=;
-        b=RK4BiGbEFibHNkHHIRa6neoTvqutuvTWUpUWiSeO17jE/uhlyje7BYS6XqZ/wbj/i/
-         gPvjEt/3i6kKp23r1OK5ylRa/9y++l6ozk158q6HnGbd/A2QdWU2sJHo8p0uBaROz0j2
-         vHqXaGvsXLkgKifG1qA0dqS5UYGXiaqPJNyCy4khbsLPnyx6zyXkHP5lAwghvw9KoPfJ
-         al40lfEKF3n5Gh11i6jRYj2YItke55POJ0UhbCDtc6iymXP/tBo6kTNokkfkCVgLRUIj
-         +SOcWyB7ADDCpqedEPeToDF8uQ+FpR6nsaKtiLtF57YbP4Ycnhbd2rSIw9G/T/NobQWE
-         bROw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798839347; x=1799444147;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=MtQNxpJA9yZxePT5agcdxKpUs9mxwiElg3ihrOHdJxQ=;
-        b=CrWL4uPpTdfqTJ49UsXUtjutjitwFvArv++WyppA37GGtCg4fWTXiRtEzu+NjtEYh6
-         GG4YlmxbqQelSnO2vdemlbmLibXC53VXxyLJA43pJn2x6UmroIUKPVnaozbfTBd3EFsl
-         HdDbM+O/zGWhmVskFjTc2LfnFCHd4fdT3r9RXzbws1zvOiwkA1cQuK85EBG8PoWlBMtZ
-         0xHywpGDzCHD1uBWoHhF7/efF4MZh9y75u4XQ5kmY+HSvW6uPSWrZu0iFzDe8GHPAPO8
-         GXYRWLhLSMC0/y8OMb6jQ8hAyRvvHRq/ROu82HSQds1sbCOiyc0tzuZy3JeL5LvjRkTP
-         4HFQ==
-X-Gm-Message-State: AB4q+uEFCjP2h8R/CflWh1b/cp5U+cmi+AWO77OjHVkunXddcsQR/hEo
-	g4PmAJ8dk5wTFAMZ2Rj5h2Q2saYK380l5IK9CXTNBzyPikt07fMvMaVDzGPz4zY4meODyTznbE+
-	rOao4ynnf0YRUUny4E9n5wL20DmWJDN8X/C43
-X-Gm-Gg: AZFdTZeaBiZn+eXLH3Y0KCtkVHjAO6vIiHjigqyHaq3GNSvnjmTeJYLOfBa9guBUFw3
-	4wL3tpjlIcOZ52EPE7tBFuKV4RmVyPhWkfSP88TqNo9jZrCJ0Oo0F515jJr2NXT7NmvKIe2JNce
-	8JtLLv7rCIA0spCJumkhNUliIK7SIqleQWE/RB/W8D0I+lEZnvI+tYk70Z9rjGOIfpBVjQjMuft
-	dju/oYCAhG+LO+HCgbVV5StZ+8UVSMKZU+C/CCXpuukmBrkwOTrRMcqmaAnwKyYlEbWZkVu1YzN
-	Tinit/MUSjZiyrYSVM6CrjJCelBjgAKWjHEc62EW5le5f4lSgICaBrdH6GP655sG/g3NSt+RsDL
-	ScMx4HJQd3x1bGrYiIeXOu9hufchAx760SZBnwTBfTmcy3r55ktriYLsyMgZ+7Krl9auJv/OfNN
-	SeEg==
-X-Received: by 2002:a05:6402:1d50:b0:6d0:d358:3d57 with SMTP id
- 4fb4d7f45d1cf-6d2fcc61adamr17111905a12.4.1798839347010; Fri, 01 Jan 2027
- 13:35:47 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=dDXgEkjl
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout01.posteo.de (Postfix) with ESMTPS id C2325240027
+	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 00:43:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1798847007;
+	bh=/II/tSL25Vd3UeUq+/5WaOwQU2dcE6OuD61TWaNWtwE=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:From;
+	b=dDXgEkjlOa7ita+w6ni/Vr3mtISo8elEDVSs5Is9s64y6mVgvB/q+HQKz/B8r3fwV
+	 b2nP6arcVxQeh24M3BLSMoV93ao4vQhS/sWWItBnqnFaP5FkYPqcK703hm3ly/i9bs
+	 etsm85okRm8Y6oBhJCoBYriRCKxBGxOa1rxzrEr2oPFRReRMnEN/CtQEubjNW2YVZR
+	 RO0Jwg7OXmnnIfvDu9VKRdVYS16M28YIYmgwgykb1Aq9tiRQryXifKq7PWcMYdeXh/
+	 KFW/vQtZRc9Cv3VvsHkkp1jH76d5FqePTrqrkZz/VWv1ThEqrv2VsMDkuL9x8Yg1th
+	 ATBUMoyvRROog==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4k1L3c4mpVz6trs;
+	Sat,  2 Jan 2027 00:43:24 +0100 (CET)
+From: Nick Hainke <nick.hainke@posteo.de>
+To: linux-wireless@vger.kernel.org
+Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Felix Fietkau <nbd@nbd.name>
+Subject: [PATCH ath-next] wifi: ath9k: fix the aggregate limit for a TXOP limit of 32 us
+Date: Fri, 01 Jan 2027 23:43:24 +0000
+Message-ID: <20270101234319.1553701-1-nick.hainke@posteo.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,147 +65,48 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Tom Janssens <herrwaldo@gmail.com>
-Date: Fri, 1 Jan 2027 22:35:35 +0100
-X-Gm-Features: Aa3M54q21wW-yoqpCluYRBDVBFU7stXhRFcYDVVXTiMo5RSUTaYzgNf8ITEQB4s
-Message-ID: <CAAsBusO0SczZNAHug3nTRUb2zM7f+v5gyFb9aqWNYRc6TdtxUA@mail.gmail.com>
-Subject: ath10k: QCA6174 hw3.2 firmware hangs, gone with power save off (WLAN.RM.4.4.1-00309)
-To: ath10k@lists.infradead.org
-Cc: linux-wireless@vger.kernel.org, Kang Yang <kang.yang@oss.qualcomm.com>, 
-	Jeff Johnson <jjohnson@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi all, Happy New Year
+ath_max_framelen() subtracts the preamble, 36 us or more, from the
+TXOP limit. With a limit of 32 us the result is negative, -6 bytes for
+MCS 0, and ath_update_max_aggr_framelen() stores it in its u16 table
+as 65530. Every rate then gets a limit of 64454 bytes or more, where
+the default of 4 ms allows 3296 bytes at MCS 0.
 
-The firmware on my QCA6174 hangs about five times a day. With WiFi
-power save off, it stopped doing that. This is the separate crash
-problem I mentioned at the end of my mail of 27 December:
-https://lists.infradead.org/pipermail/ath10k/2026-December/017707.html
+Return 0 instead: ath_tx_form_aggr() then adds no second subframe.
 
-Setup: Dell XPS 13 9380, Killer 1435 = QCA6174 hw3.2 (168c:003e,
-subsystem 1a56:143a), Ubuntu 26.04, kernel 7.0.0-48-generic with the
-stock ath10k, firmware WLAN.RM.4.4.1-00309. The APs run OpenWrt 25.12
-(mt76), 5 GHz, WPA2/WPA3 with PMF. I haven't tried a mainline kernel.
+A station takes the TXOP limit from the WMM parameters of its AP.
 
+An AI coding assistant (Claude) helped to find the cause and to write
+the patch.
 
-Power save on and off
+Fixes: aa5955c36fc3 ("ath9k: fix aggregate size limit based on queue TXOP limit")
+Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
+---
+Not run on hardware. The table was computed in user space from the two
+functions as they are in xmit.c, for TXOP limits of 0 to 255 (units of
+32 us): the patch changes the 128 entries for a limit of 1 from
+64454..65530 to 0 and no other entry.
 
-Same laptop, kernel and firmware, one run after the other. "Restarts"
-counts both kinds of failure shown further down.
+ drivers/net/wireless/ath/ath9k/xmit.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-  power save   PCIe L1.1/L1.2   hours   restarts   restarts per hour
-  off          on               56.3          0                   0
-  on           on                6.7          2                0.30
-  on           off              36.7          8                0.22
-  off          off              24.9          0                   0
+diff --git a/drivers/net/wireless/ath/ath9k/xmit.c b/drivers/net/wireless/ath/ath9k/xmit.c
+index c8b9ef6dd6f7..4f26cac5e1a6 100644
+--- a/drivers/net/wireless/ath/ath9k/xmit.c
++++ b/drivers/net/wireless/ath/ath9k/xmit.c
+@@ -1148,7 +1148,8 @@ static int ath_max_framelen(int usec, int mcs, bool ht40, bool sgi)
+ 	if (bytes > 65532)
+ 		bytes = 65532;
+ 
+-	return bytes;
++	/* negative for a TXOP limit shorter than the preamble */
++	return max(bytes, 0);
+ }
+ 
+ void ath_update_max_aggr_framelen(struct ath_softc *sc, int queue, int txop)
 
-The last run is still going. So 10 restarts in 43 hours with power
-save on, and none in 81 hours with it off. Turning off L1.1/L1.2
-didn't help. The normal PCIe L1 state stayed on in all four runs.
-After each restart the laptop reconnected automatically, so these
-aren't repeats on a broken connection (see below).
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+-- 
+2.98.0
 
-The table is in the order I ran them: the crashes came back when I
-turned power save on, and stopped when I turned it off again. I'm
-leaving it off now and will report it if a crash still happens.
-
-
-What it looks like
-
-Either the chip reports a crash:
-
-  ath10k_pci 0000:02:00.0: firmware crashed! (guid ...)
-  ath10k_pci 0000:02:00.0: failed to get memcpy hi address for
-firmware address 4: -16
-  ath10k_pci 0000:02:00.0: failed to read firmware dump area: -16
-
-or the driver notices that it no longer answers:
-
-  ath10k_pci 0000:02:00.0: timed out waiting peer stats info
-  ath10k_pci 0000:02:00.0: wmi command 90113 timeout, restarting hardware
-
-I have ath10k traces (trace-cmd) of eight of these, five on 00309 and
-three on the older 00157. They all look the same: the chip suddenly
-stops sending anything (WMI events, received frames, TX completions),
-and the driver finds out up to about 12 seconds later. I see no
-unusual command or frame from the host before that. In the clearest
-trace the chip had already been silent for 2.4 seconds before the host
-sent anything.
-
-In one trace the chip went silent for 3.5 seconds and recovered by
-itself. It then delivered 11 beacons in one burst, so the radio seemed
-to be still receiving. It crashed 22 minutes later.
-
-Kang's recovery series adds a restart when the chip can't be woken
-over PCIe ("failed to wake target for read32 ..."):
-https://lore.kernel.org/linux-wireless/20261201-recovery-v4-v5-8-f980968eec16@oss.qualcomm.com/
-That message is not in my logs at all, with 300 crashes since
-September. The driver can also still read the Copy Engine registers
-after each of them. So the chip still responds over PCIe, while the
-firmware on it seems to have stopped.
-
-
-What happens after a crash
-
-The driver restarts the firmware, usually within two seconds, and logs
-"device successfully recovered". The laptop stays connected, but the
-connection is no longer good:
-
- - Upload drops to about 20 Mbit/s. In one test it went from 22 to 481
-   Mbit/s, and download from 170 to 621, just by reconnecting to the
-   same AP.
- - Packets marked EF (ssh uses that by default) can get lost.
- - It tends to crash again. Without a reconnect the next restart came
-   after 20 minutes (median). On a new connection, if it crashed at
-   all, the first one came after about 6 hours (median).
-
-It stays like that until I reconnect. The reason, as far as I can see:
-the restarted firmware numbers its protected management frames from 1
-again, while the AP still remembers the higher numbers from before the
-crash. The AP takes the new frames for replays and drops them. I think
-that also stops the two sides from setting up frame aggregation again,
-which would explain the low speed. A reconnect gives both sides new
-keys and counters.
-
-Linus' hw_restart_disconnect patch (13781efe819f) does that
-reconnect automatically, but my kernel doesn't have it yet. In the
-tests above, a small script did the same. It repairs the connection
-after a crash, but it doesn't prevent the crash.
-
-
-What else I checked
-
- - Traffic: it happens on a quiet link. Over nine days in December, 70
-   of 71 restarts came after 10 minutes with less than 20 MB of
-   traffic. The link was that quiet about 78% of the time.
- - Firmware version: the older WLAN.RM.4.4.1-00157 crashed about as
-   often, over 35 hours.
- - AP: it happens on both of my APs.
- - The DMAR faults from my earlier mail (link above): 60 per hour with
-   power save on and off, so they don't seem to be the trigger.
-
-
-Questions
-
- 1. Is this a known problem with power save on this firmware?
- 2. Is there a debug setting or a test that would show what the
-    firmware is doing when it stops?
-
-I can share the traces and logs (anonymised) if they are useful.
-In 296 of the 300 "firmware crashed!" cases since September, the chip
-no longer answered when the driver tried to read its memory, so there
-are no firmware registers:
-
-  ath10k_pci 0000:02:00.0: failed to read firmware dump area: -16
-
-The other four, between 25 November and 7 December on the same
-firmware, did log a firmware register dump. All four came after an
-earlier restart without a reconnect in between, so they may be
-follow-up crashes. I can send those register dumps to Qualcomm
-privately.
-
-Until there is a fix, turning off power save may help others with the
-same problem
-
-Regards,
-Tom
