@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798806849;
-	b=UYYGVYfqbKQwYJlZSpYnOxAbS9d/2rriHnEagWA+SLD7AxxJhJpGpevxkRvJotUQzFpj
-	 na+dquFPdN4RP4VwZvn1TIFoCEpaEvU2rkh3uVv/XmZ+3toOtUmtkEy6j8SxVy/OBj6RK
-	 nH/V1U+12Njp2ZYNIhUs2vEmumMDKJd8hdSx1d95aFHcwi7uGYv+nIyUtttxiJFhcCYuN
-	 AGIbpgOksTwgHuSSiC/wQdx8hYCvq98B3Tw78FYAz/Px+ukzp9G+NhspFlOAYsjF8Yamr
-	 3xPNf0wQ3au4b9DsdWJLzZotcQC3FPiv3yXs6CGd0VlYRQ2ZkXPjq4BBVGuvtGLa2iQ==
+	t=1798806851;
+	b=IbtyVXWrPkBpTKUYJQT1mbdMaje1jdhG3yfbjhrxj122Cax88ZVEB89WYDLZkfUk0uyd
+	 0KJ7cQK04TrejZMNBTQipNQf/X1htjKmdRT5BGc9DFF0jiYV89qRMcRfPgjtAELawwDoM
+	 NZ/dmvzE4E7kGA+iamsDLEuZyn77VnKNrkCA50JS80dVhEBGtHyzbTcUUfgb4/MBIBcF2
+	 DAD21DCUAbyOrRc+TSX6vjZjvnjGqBGoa7QWn0/khGgP4FM3VadvaUU4MkGIrcQy5HroH
+	 9FljiK/h+ljg2I0ELHIkeOmXQLcL+2XTCV+FLMaP43onJ/9g1k1NLpJuAsTAA/6GIkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798806849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798806851;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=sdHLDO1yEpi5EyaicDfGm9fH8x95cYR3Hz7STlRDcS0=;
-	b=CW7C+sf2qvvasTOtG4Ru2rJM+CCrwq0rvrCplvBZ5qSsPRK0gEqhe9YbauQeuTPyaamI
-	 uZhYayJgXuJtRvfCB78qmX7nazbNdypPBADUkOfAM+ikvEgv8ItfJInIqPoxoVVxcrZq3
-	 PezKQDp3L0feil9wHRpDe/AZE15jvRlhrwe8GM7B6rbYJTVNEVJSQf0iNkQifpviioRpb
-	 FQWQStr6QBVoXJEsiRi7IMHeZqszG0z620fDW3wo4B8hlJqC5/wUex+cVrYq9OICmu+ka
-	 jRB/c5/sRBAVab4ZwYRnnKzMVQRA/wF/9UOxnfStwPa4zkLByRNS1EJfeDORTMx0/4A==
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=swE4vnr14Y4VKLGN5jmuDYcnFLPELN8GhXVTl8QXb3o=;
+	b=M9Z4rmEHj8hFOjnIYvbdoQ/wWwytJHysdS3ELBTh6pS7pRr0kVial8GMagRUQiRdceF1
+	 PoJBTcnd9LqcKJ//M67HYceyraEG45EVfi7uqrEI6igfAE3MGA7h5PyttST4yg4bIZBX0
+	 Bs/BMgpnxhX0g03aRVHxR+J7v1x331KtOcHnRPryJtYgWQXO0OA6djQ95aARwQ0vdZ8nk
+	 DETiXHlRrXolU7UT3pE6pInIoiz3iDMLWByqfkE3w0b45a4sxMeyOrcvztnKzWmr7nd/o
+	 HsO9nIP/vxkV2r4Mdn701jx/UsGri9AAbPNr9ixLWTsfbnuDcI+uVv8dRNrCOv/M8OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=L+wTMvyS;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=ik7UOjKN;
 	arc=none smtp.remote-ip=185.67.36.66
 Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFF4606A31F
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 12:34:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACFF4606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4779A606A687
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 12:34:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4779A606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=L+wTMvyS
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=ik7UOjKN
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 0D45B240101
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 13:34:07 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id B44B6240101
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 13:34:08 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798806847;
-	bh=sdHLDO1yEpi5EyaicDfGm9fH8x95cYR3Hz7STlRDcS0=;
+	s=1984.8680eb; t=1798806848;
+	bh=swE4vnr14Y4VKLGN5jmuDYcnFLPELN8GhXVTl8QXb3o=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding:From;
-	b=L+wTMvyS324ezvpq4xIerTsgmNi5Yx3OLdARMSbqTrL4Srk6U7XqoChp03XZAUWRu
-	 jLbhpziPOxum9q+QnipzxKXBE/Bg2G7ZRdQX6shSW1ct1H041dvuWhXVEACJ/gQaDt
-	 zd/9VJ4MSrJUNZqTksV03vkapWe2VDpT2QgThkDUosU+vr8Qx0ozs3NgxJf7J5L9wi
-	 JyFlV7LqvomaZtsTQq/hOEXX/CfxUb08lmqJ1Xm5nbDakNFqgfhGrHEUJvWkQVXK+W
-	 5XDM9FrYjINKJ4o1RBtUpBQHGeGiaZ1EYrzh/xX2FrSS3U6+MWe81T9ictPjtV0ZuT
-	 jPqt9cqb6iHkA==
+	b=ik7UOjKN0P1pJwaFxz0E5EbzwS8o2ehj41MgX0NMLmX6OD/QSnpuU2Gs+HzwBwLWA
+	 IA0kTQ96cXTAQW9QP0nm1Wn4Ja1fdXs4OdorzgKmUaFwp4CSZVjSb45zV1o/WlwxnQ
+	 NsBZ2/thTXnvoNMLYaGIhJ8gVcezQYN1Jpe9v86AnckvGZv1YPDzsR7ClKADpDe3a9
+	 xKZPOXx7xaBII8se823CJyArs+ZEiZhzK+AUPL3rvJU+Svyj+3fasatt9R+67/aXQg
+	 3yrP+a1SzLnrfHRmST7u+f7Lq2tA9tmWy5OGx/06yNk2rGQAlV0gcMEj08KglJHbF1
+	 JpJ7ABCtQBPrA==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4k13CH41Zjz9rxB;
-	Fri,  1 Jan 2027 13:34:03 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4k13CK72s3z9rxB;
+	Fri,  1 Jan 2027 13:34:05 +0100 (CET)
 From: Nick Hainke <nick.hainke@posteo.de>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
@@ -57,9 +58,11 @@ Cc: linux-wireless@vger.kernel.org,
 	Felix Fietkau <nbd@nbd.name>,
 	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
 	Jason Self <j@jxself.org>
-Subject: [PATCH wireless-next 0/2] wifi: mac80211: two lost TXQ wake-ups after a queue stop
-Date: Fri, 01 Jan 2027 12:34:04 +0000
-Message-ID: <20270101123354.162922-1-nick.hainke@posteo.de>
+Subject: [PATCH wireless-next 1/2] wifi: mac80211: fix lost wake-up of the vif TXQ
+Date: Fri, 01 Jan 2027 12:34:06 +0000
+Message-ID: <20270101123354.162922-2-nick.hainke@posteo.de>
+In-Reply-To: <20270101123354.162922-1-nick.hainke@posteo.de>
+References: <20270101123354.162922-1-nick.hainke@posteo.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -71,32 +74,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Both patches are about IEEE80211_TXQ_DIRTY, the mark that tells
-__ieee80211_wake_txqs() which TXQs to wake after a queue stop. In
-patch 1 the mark of the vif TXQ is cleared by the call for another AC.
-In patch 2 the mark is set after the queue lock has been dropped, and a
-wake in between misses it. The patches do not depend on each other.
+__ieee80211_wake_txqs() wakes the TXQs of one AC. For the vif TXQ and
+the NAN TXQ it clears IEEE80211_TXQ_DIRTY before it compares the AC, so
+a call for another AC clears the mark and the call for the TXQ's own AC
+wakes nothing. Group-addressed frames queued during a queue stop then
+wait until the next one is queued or the driver gets to the TXQ for
+another reason.
 
-Tested with ath9k on two AR9280 (PCIe) boards on wireless-next with
-KASAN and lockdep.
+Compare the AC first, as the loop over the station TXQs does.
 
-"wifi: mac80211: wake TXQs of all ACs with fewer HW queues than ACs"
-(Jason Self, v2 of 12 Dec) changes _ieee80211_wake_txqs() for a
-different case; the two do not touch the same lines.
+Seen with ath9k as AP on wireless-next: a broadcast frame queued while
+the queues were stopped reached the station only together with the
+next frame, sent 3 s later, in 5 of 6 rounds. With the patch it arrived
+right after ieee80211_wake_queues() in 6 of 6. The NAN TXQ was not
+tested.
 
-An AI coding assistant (Claude) helped to find the causes and to write
-the patches.
+An AI coding assistant (Claude) helped to find the cause and to write
+the patch.
 
-Nick Hainke (2):
-  wifi: mac80211: fix lost wake-up of the vif TXQ
-  wifi: mac80211: mark a stopped TXQ for waking under the queue lock
+Fixes: 21a5d4c3a45c ("mac80211: add stop/start logic for software TXQs")
+Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
+---
+Test: the AP stops its queues for 500 ms through a test-only debugfs
+file (ieee80211_stop_queues(), msleep(), ieee80211_wake_queues()),
+sends one broadcast datagram 100 ms into the stop and a unicast
+datagram 3 s after the wake; the station logs both arrivals. Without
+the patch the aqm files still showed one packet a second after the
+wake in 5 of 6 rounds, and the broadcast arrived together with the
+unicast frame. In the remaining round, the first, it went out at the
+wake; I do not know what scheduled the TXQ there.
 
- net/mac80211/tx.c   | 8 ++++----
  net/mac80211/util.c | 8 ++++----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-
-base-commit: ce5f3ec3f7a011efd8c840e40d880b1cb47cda6a
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index a390d8ca44f1..77f51ad3f896 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -371,14 +371,14 @@ static void __ieee80211_wake_txqs(struct ieee80211_sub_if_data *sdata, int ac)
+ 		/* txq and txq_nan_dw are mutually exclusive */
+ 		WARN_ON_ONCE(vif->txq_nan_dw);
+ 
+-		if (!test_and_clear_bit(IEEE80211_TXQ_DIRTY, &txqi->flags) ||
+-		    ac != vif->txq->ac)
++		if (ac != vif->txq->ac ||
++		    !test_and_clear_bit(IEEE80211_TXQ_DIRTY, &txqi->flags))
+ 			txqi = NULL;
+ 	} else if (vif->txq_nan_dw) {
+ 		txqi = to_txq_info(vif->txq_nan_dw);
+ 
+-		if (!test_and_clear_bit(IEEE80211_TXQ_DIRTY, &txqi->flags) ||
+-		    ac != vif->txq_nan_dw->ac)
++		if (ac != vif->txq_nan_dw->ac ||
++		    !test_and_clear_bit(IEEE80211_TXQ_DIRTY, &txqi->flags))
+ 			txqi = NULL;
+ 	}
+ 
 -- 
 2.98.0
 
