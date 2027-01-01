@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790418;
-	b=yeFFT6g2wnLfFjk6rtrlOBobIuneNxO5SwJxAQtfQrYmnBVM0VzmgQPJjwVqQDQu6Lxm
-	 2gvmcMdilQkVFPIs5Bn5jP4oe50OHp1bMGSBVx1yGMtlxrNQPaerZp0iZft3LK+ugAxk7
-	 rYcTByJxj5y3EI1Ob2j2QtG+pePXIyRkRDumn6t3czNm1kBOTBQ075wS/fymxjRvOKz24
-	 movCyZkOdQzLFg5yWd3quph74iEu12ZYCC95tu70qHANyWNmLDcWyW4Oq7M2PeOhuSZTH
-	 uwByuP+Fl558uVTBS3E3mSSrP8Q7ycbhpMEjSoTJuefIaDeBCz1QD7EaUVQoZW3sQEQ==
+	t=1798801483;
+	b=gzA7bQB9UP60TITLSkF93WX2yCDSlIq7QYpjgkeFfnT6+ark63XqRhSO5YxV5r2Mf8Vh
+	 IbVKWVdIkA1XizPLX9dWsyX3JE0rBXptAappkL1R+zVmPDTg5MLKhkOIoCE0d+lA7AqNm
+	 sl6VPKqk1NBD2UAY2jWBnJwY1AEmWpwrlYFie8bhVCJbWGxpTTMPtcKJnkdPn9DMsvKDo
+	 EE0HopNKc+kogGQfOjfaW9p5mMxmpP3Nfu2GGNtftFR0VsIDtkGmgLtKZ88QZXuohEMRy
+	 SPziIdEEXK5xOpSvs8yjHjVzTQcBW7cugbqGuplkiRK4wNO77lEcpnK862oJjwvO5Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790418;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=5e+DY6+RId3VGSd7BjJoFv9Uryz0heuDGm7LIrGNMw0=;
-	b=HXTO/WEWL0i6AUd8NRj4ACBSv6DumdhCysIvUEIV3PRUL5MgApkwnGXznLKnd0Z2JFzH
-	 X/W1IAuMICczirLlBQTRi0z4zvQSQaYIAquWLEO9YgHx/0yk64gtu7eRzA0GxroBlh8G2
-	 XJdPd+sA4AmFRaN7t7Vk1WkliLRe5h0W7eYsvDw+XhtP5qpvwTxLmTX2YX474cJkM2ixk
-	 mbuz9v3yEYeU1tLGqQlefc4AqaVV5bAp/YTRR6Wqw1vxGEvGkYAnelyQLBr+jRWR4e1v+
-	 PZxdK6C9GoCVcV3XtZInfVs6t16SHxGYemdjqPWsNiOSRchgNhUNLvx3yWmxXZ+M9vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798801483;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=DGjvemDlq/v2zKJ2//y8AqBN8AS9PfFzouY1QTJNF8Y=;
+	b=LlJAFN5SyI+Or9fN3R4IX2sXXSjmFJIsqL7SYttIWUc2doyf+BNpAT9YjdaFA0OKATvM
+	 W6gwnuWq4rXL5urMI0/K8OkBj5JGZHYq44ZHHKt9pDctQls62pJ+p+MGqZ2DdBH4p5Oar
+	 rDQoGLlGcLUwkjRAgPkZVWH85nAEsuXwyT3RM7BoqLI/j4H6DBG67t2xZuJ3HX6nPZjVq
+	 ec/vo+AHlFywkWd/7OkriUtLihiwBjZZSwMDCqQnMv7+0EZAlvLiwVuRujlzdOgx2WF6a
+	 UOQB4pob9TxecFQLtl9HN8yuoMzGVI2/C4qGx0fvlvkjHsE7vutHAqMSL+Oy94/SQew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=embeddedor.com;
-	spf=pass smtp.mailfrom=embeddedor.com;
-	dkim=pass header.d=embeddedor.com header.i=@embeddedor.com header.a=rsa-sha256 header.s=default header.b=tWdgczzn;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b="dDeh/pMC";
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAED1606A31F
-	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 08:00:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAED1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=embeddedor.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedor.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D672606A31F
+	for <linux-wireless@vger.kernel.org>; Fri,  1 Jan 2027 11:04:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=embeddedor.com header.i=@embeddedor.com header.a=rsa-sha256 header.s=default header.b=tWdgczzn
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
-	by cmsmtp with ESMTPS
-	id jMJexc0UXqerxjXYYxIXsW; Fri, 01 Jan 2027 08:00:10 +0000
-Received: from gator4166.hostgator.com ([108.167.190.91])
-	by cmsmtp with ESMTPS
-	id jXXYxzrZC4VvTjXXYxcdhg; Fri, 01 Jan 2027 07:59:08 +0000
-X-Authority-Analysis: v=2.4 cv=XoT6OUF9 c=1 sm=1 tr=0 ts=6b375ccc
- a=vY9Mjuda9oMEc2E4Cx1x2A==:117 a=vY9Mjuda9oMEc2E4Cx1x2A==:17
- a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=7T7KSl7uo7wA:10 a=6gVrcd9FczAA:10
- a=pGLkceISAAAA:8 a=VwQbUJbxAAAA:8 a=wEwx9QN23dk9q5LcE9gA:9 a=QEXdDO2ut3YA:10
- a=2aFnImwKRvkU0tJ3nQRT:22 a=NWVoK91CQySWRX1oVYDe:22
+	dkim=pass (2048-bit key, unprotected) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=dDeh/pMC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=embeddedor.com; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=5e+DY6+RId3VGSd7BjJoFv9Uryz0heuDGm7LIrGNMw0=; b=tWdgczznUsis
-	BSB4tBcfmZ1QGLHVglklFI7xBwCxmsCo6LwzJ5Nc+63bKFhpCKpmK8hbL5d5DunUTcKzp8EKGZ0jz
-	jLzne+Jg8UiN8g5FdO1A1FW2lOmK92pAKuIziYhBe+Cw0x5YR+ekSC1lYefF/8TA0EgocGyYoTSMG
-	CTo7ATYmEASJf1YPJTQYdVh5Omt1cbXe9hdrhkHHcmyBH958hyg5Kfh1/OqKQNIOQab/vm5uPM4pz
-	k10ccfZNXbWrjG/GQJOjeRwi0RZbk+MoX7oOCbq65ummO7HZI7KqvhzGjSSgA+2qvX0lvc+g9SlVX
-	grZ5f6j11LnfFY+9Nm7yig==;
-Received: from [116.44.51.189] (port=49172 helo=[192.168.219.100])
-	by gator4166.hostgator.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.100.3)
-	(envelope-from <gustavo@embeddedor.com>)
-	id 1xjXXX-00000001iDk-42JP;
-	Fri, 01 Jan 2027 01:59:07 -0600
-Message-ID: <df82f3a5-f086-4ac2-a154-61c6a6fa9081@embeddedor.com>
-Date: Fri, 1 Jan 2027 16:58:49 +0900
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=DGjvemDlq/v2zKJ2//y8AqBN8AS9PfFzouY1QTJNF8Y=;
+	t=1798801481; x=1800011081; b=dDeh/pMCe2beXmfdM+R/aFGkhDZ92AyCJc4idkd7fmrNCal
+	59jVZWp3QrjIyX7aYKoIS0eUL5JN9Ca4cFhOmbtvmOenHt1orJoNZG9v3gUZG+X07nrzHhckKYHoD
+	aw2z9dXDos2eF1BU1kWlm249lDXgoGAX7/gqzbFw/tfsUJazyP2TPxkB8ApPRidbYUp+9VoBnEU2q
+	eubug7G3PLw59fK3HGBEG1GlqbYUDjhykNIaYprVm4Wu8X71Sf7REuHEESptOP4niR7tdcpRorW3E
+	Nghw6UaeVtDwyVNrDEUEymPuu4o3jvXRKQzIFglAoVKPYYuuI6smGht3u3NK22SA==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xjaR2-00000002qzL-3Dgr;
+	Fri, 01 Jan 2027 12:04:36 +0100
+Message-ID: <a807adc88adbfa6d6833b281a1ba429fa3558aff.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next] wifi: mac80211: restart the RX BA session
+ on a repeated ADDBA request
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Pablo MARTIN-GOMEZ <pmartin-gomez@freebox.fr>, Florian Maurer
+	 <fmaurer@disroot.org>
+Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org, 
+	ath11k@lists.infradead.org, ath12k@lists.infradead.org, Felix Fietkau	
+ <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Remi Pommarel	
+ <repk@triplefau.lt>, Manish Dharanenthiran	
+ <manish.dharanenthiran@oss.qualcomm.com>, Hari Naraayana Desikan Kannan	
+ <hnaraaya@qti.qualcomm.com>, Andreas Ufert <ath11k@domov.de>, Miri
+ Korenblit	 <miriam.rachel.korenblit@intel.com>, Ilan Peer
+ <ilan.peer@intel.com>
+Date: Fri, 01 Jan 2027 12:04:35 +0100
+In-Reply-To: <32d4e4ab-5d66-43a3-bae8-95d7e0f09538@freebox.fr> (sfid-20261231_181232_174392_085A4CD6)
+References: <20261231115241.1862098-1-fmaurer@disroot.org>
+	 <66e28f45523309dbfda4d9e127e250793a7b15b7.camel@sipsolutions.net>
+	 <32d4e4ab-5d66-43a3-bae8-95d7e0f09538@freebox.fr>
+	 (sfid-20261231_181232_174392_085A4CD6)
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -76,160 +79,41 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-next] wifi: ath: dfs_pattern_detector: count the
- detectors of a channel
-To: Rosen Penev <rosenp@gmail.com>, linux-wireless@vger.kernel.org
-Cc: Jeff Johnson <jjohnson@kernel.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- linux-hardening@vger.kernel.org
-References: <20261227012046.1241497-1-rosenp@gmail.com>
-Content-Language: en-US
-From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
-In-Reply-To: <20261227012046.1241497-1-rosenp@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator4166.hostgator.com
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - embeddedor.com
-X-BWhitelist: no
-X-Source-IP: 116.44.51.189
-X-Source-L: No
-X-Exim-ID: 1xjXXX-00000001iDk-42JP
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: ([192.168.219.100]) [116.44.51.189]:49172
-X-Source-Auth: gustavo@embeddedor.com
-X-Email-Count: 5
-X-Org: HG=hgshared;ORG=hostgator;
-X-Source-Cap: Z3V6aWRpbmU7Z3V6aWRpbmU7Z2F0b3I0MTY2Lmhvc3RnYXRvci5jb20=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfEaJjVyelQYZ0wd0z/kRE56kex1c4SvqoMpXXn23hKOZWvGcHxpgtS99OXTQqgjBtXGLP3YoHABemgbBClTgZ3m8dbTgnf8wHYVw0Pf/dmxcEVov4WhI
- o+iS3f+dvf4dOldnFbO4JJ1rOgYuYzWBtrRtsjS/i5bLRmoxLAy7bOvCS6DQYGyPRzNjUw5564g8dTaa5hICwolh68ByVceVV4cJPA/tciRDocBctM4cSmi+
+X-malware-bazaar: not-scanned
 
+On Thu, 2026-12-31 at 18:12 +0100, Pablo MARTIN-GOMEZ wrote:
+> On 31/12/2026 13:24, Johannes Berg wrote:
+> > On Thu, 2026-12-31 at 11:52 +0000, Florian Maurer wrote:
+> > > We therefore always stop the
+> > > session and start a new one, as for a different token.
+> >=20
+> > I don't see how this is acceptable to the spec.
+> >=20
+> > pw-bot: rejected
+> I agree that this statement per se is not compliant regarding the spec.
+> But I'm not sure we agree on the why.
+>=20
+> The issue I have with the statement is that it's only compliant in case
+> of success. In case of failure, an ADDBA request must be a no-op so the
+> previous session must be kept in place; so if you fail to start a new
+> session but you already stopped the old one and end up with no session
+> at all, you are not compliant. So the way to do it would be create
+> successfully the new session, have a infallible switch operation from
+> the old session to the new one, and then stop the old one.
+> Unfortunately, you will not achieve that by simply removing some lines
+> of code.
 
+I'm not sure what you're trying to say, I was referring to the change
+here? And no, I don't think the spec says that in case of success you
+have a _new_ session, quite the opposite, it's an _updated_ one.
 
-On 12/27/26 10:20, Rosen Penev wrote:
-> The number of entries in channel_detector.detectors[] is only kept in the
-> dfs_pattern_detector, so the array cannot be annotated with
-> __counted_by().
-> 
-> Store the count in struct channel_detector, where it fits in existing
-> padding, and annotate the array with it. This allows bounds checking with
-> CONFIG_UBSAN_BOUNDS and CONFIG_FORTIFY_SOURCE.
-> 
-> Use the new count wherever the array is walked. channel_detector_exit()
-> no longer needs the dfs_pattern_detector then, so drop the argument.
-> 
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Either way, I think it's entirely wrong to try to work around every peer
+misbehaviour. Clearly the peer should disconnect and reconnect if it
+can't actually restart cleanly with state intact. That's not even just
+this patch.
 
-LGTM:
+This all seems similar to 13781efe819f ("ath10: set
+'hw_restart_disconnect' for qca6174 hw3.2"). Clearly the right thing to
+do is to fix the other side.
 
-Reviewed-by: Gustavo A. R. Silva <gustavoars@kernel.org>
-
-Thanks
--Gustavo
-
-> ---
->   .../net/wireless/ath/dfs_pattern_detector.c   | 22 ++++++++++---------
->   1 file changed, 12 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/net/wireless/ath/dfs_pattern_detector.c b/drivers/net/wireless/ath/dfs_pattern_detector.c
-> index ce5a6a39c0ad..cc8fe435c03b 100644
-> --- a/drivers/net/wireless/ath/dfs_pattern_detector.c
-> +++ b/drivers/net/wireless/ath/dfs_pattern_detector.c
-> @@ -152,6 +152,7 @@ get_dfs_domain_radar_types(enum nl80211_dfs_regions region)
->    * struct channel_detector - detector elements for a DFS channel
->    * @head: list_head
->    * @freq: frequency for this channel detector in MHz
-> + * @num_detectors: number of elements in @detectors
->    * @detectors: array of dynamically created detector elements for this freq
->    *
->    * Channel detectors are required to provide multi-channel DFS detection, e.g.
-> @@ -161,7 +162,8 @@ get_dfs_domain_radar_types(enum nl80211_dfs_regions region)
->   struct channel_detector {
->   	struct list_head head;
->   	u16 freq;
-> -	struct pri_detector *detectors[];
-> +	u8 num_detectors;
-> +	struct pri_detector *detectors[] __counted_by(num_detectors);
->   };
->   
->   /* channel_detector_reset() - reset detector lines for a given channel */
-> @@ -171,20 +173,19 @@ static void channel_detector_reset(struct dfs_pattern_detector *dpd,
->   	u32 i;
->   	if (cd == NULL)
->   		return;
-> -	for (i = 0; i < dpd->num_radar_types; i++)
-> +	for (i = 0; i < cd->num_detectors; i++)
->   		cd->detectors[i]->reset(cd->detectors[i], dpd->last_pulse_ts);
->   }
->   
->   /* channel_detector_exit() - destructor */
-> -static void channel_detector_exit(struct dfs_pattern_detector *dpd,
-> -				  struct channel_detector *cd)
-> +static void channel_detector_exit(struct channel_detector *cd)
->   {
->   	u32 i;
->   	if (cd == NULL)
->   		return;
->   	list_del(&cd->head);
->   
-> -	for (i = 0; i < dpd->num_radar_types; i++) {
-> +	for (i = 0; i < cd->num_detectors; i++) {
->   		struct pri_detector *de = cd->detectors[i];
->   		if (de != NULL)
->   			de->exit(de);
-> @@ -203,10 +204,11 @@ channel_detector_create(struct dfs_pattern_detector *dpd, u16 freq)
->   	if (cd == NULL)
->   		goto fail;
->   
-> +	cd->num_detectors = dpd->num_radar_types;
->   	INIT_LIST_HEAD(&cd->head);
->   	cd->freq = freq;
->   
-> -	for (i = 0; i < dpd->num_radar_types; i++) {
-> +	for (i = 0; i < cd->num_detectors; i++) {
->   		const struct radar_detector_specs *rs = &dpd->radar_spec[i];
->   		struct pri_detector *de = pri_detector_init(rs);
->   		if (de == NULL)
-> @@ -219,7 +221,7 @@ channel_detector_create(struct dfs_pattern_detector *dpd, u16 freq)
->   fail:
->   	ath_dbg(dpd->common, DFS,
->   		"failed to allocate channel_detector for freq=%d\n", freq);
-> -	channel_detector_exit(dpd, cd);
-> +	channel_detector_exit(cd);
->   	return NULL;
->   }
->   
-> @@ -260,7 +262,7 @@ static void dpd_exit(struct dfs_pattern_detector *dpd)
->   {
->   	struct channel_detector *cd, *cd0;
->   	list_for_each_entry_safe(cd, cd0, &dpd->channel_detectors, head)
-> -		channel_detector_exit(dpd, cd);
-> +		channel_detector_exit(cd);
->   	kfree(dpd);
->   }
->   
-> @@ -288,7 +290,7 @@ dpd_add_pulse(struct dfs_pattern_detector *dpd, struct pulse_event *event,
->   	dpd->last_pulse_ts = event->ts;
->   
->   	/* do type individual pattern matching */
-> -	for (i = 0; i < dpd->num_radar_types; i++) {
-> +	for (i = 0; i < cd->num_detectors; i++) {
->   		struct pri_detector *pd = cd->detectors[i];
->   		struct pri_sequence *ps = pd->add_pulse(pd, event);
->   		if (ps != NULL) {
-> @@ -329,7 +331,7 @@ static bool dpd_set_domain(struct dfs_pattern_detector *dpd,
->   
->   	/* delete all channel detectors for previous DFS domain */
->   	list_for_each_entry_safe(cd, cd0, &dpd->channel_detectors, head)
-> -		channel_detector_exit(dpd, cd);
-> +		channel_detector_exit(cd);
->   	dpd->radar_spec = rt->radar_types;
->   	dpd->num_radar_types = rt->num_radar_types;
->   
-
+johannes
