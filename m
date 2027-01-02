@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798917182;
-	b=MTVTxGN58f+/DiUWJE+WrSXoWqwRqeQmJneU5X1Wt3cPRlLxHmYZmNzt/xxdEXZ14KQD
-	 JFj/c5Yp+gJ42N9DTpXblqx06ac3P5OM0z4TxPTZbxN1nUiM/UjXdFVlh3ryBg4RF+e3A
-	 3DLw9BcXDdTAWptecdWccjVyG6ysK7EMI94afF+xQRpgA7Kqp4p61wwrZups3Yp7XLao/
-	 0mHOjZu+gzB/LRUH313js1HLiGhaYLSXYn+JBwcpWPu494eYfmRueaRUYWsN++m7Vyhl5
-	 lhZLzOtQvXu+d9jlnzj/0LwYvAVvkbVsZ+bqlQdcIuM9i+LzqBQEwCY23yG+1EnMepw==
+	b=u7hp49qswTH1bSlSPc7XTEZzt0GZR1ImZZDx90Jkx9UwmQBCi2eyv6U7koLr53ZRnhK9
+	 3Phy7HUUirtANWJYtICFhYv0z/Tk10d/PAz11ikpPfSBtO7JkjYGFHIPX4DQAwiPAlPKg
+	 nDzG+DIKVH7qcIhgcxeguCzbnqO2IgSinw7JY5JV9YZnVWoxGRfkSCxIi3dS01cMipjfm
+	 zZzUXKX4hQUJiYVDZL16TDAFZ+ONMCc6A6OonppTQgKsxGHgd8lZcheCa8j11ihaK2aFi
+	 rWVltdroqK8/ernbiXgyZxQqI7C4hCGuXhzxorn7lVNAbByg/kkerbEHMjtG6OxTq7g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798917182;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2rhVJAydny2gqvHDEsgU4ikLm6bVSD619hZ5c27Kgz0=;
-	b=5FZFz5Cm5tMdaqHtrMg5ct0j9ixvW8ZAycrqr77uoVq1q3b5tJQzGMb4JNPuK/naTXbk
-	 No/0ChYXPHwu1fkZIK8mIA15xvIn7i65hBM3ULJu6TkDX/rrojHIkMay9vyrKPYEp04xN
-	 HPIKjuitKcaBOTNtQiVz0XmvX7yvVYDYxITni3XhiWEaCPntAU8uYYE/7ujDL5SlP/BtF
-	 OPteVLUkBfYqmfdMBt3RxM53U16q0dCz6JFgz6tEccmRtMNuMsYi8EeMxwM3k+i+kNey2
-	 c9lj2/bc+5NrQwiXeF0038vtxINfZXeMjS8eAGlD3l8vCPXAY8gkme01MPSNB+xh2yw==
+	bh=zmPKlgO4yAMGJHbK0URRwz0TODrZxIQMPSxbbRRvEGs=;
+	b=4ECzCmjpMHWG7HNkErB6emf2Ou8+DMTxfSA26tCroP+gqmakOBGrNfeDUd44Bs6MIj/r
+	 nY1yIAYRh4nhjEylWf8Bqbx5m7TDJc5vAgXOxmGYfA6YdHuCDqk3qT/w3LDqb63712pRK
+	 Cpp6yEhpxLT/4uYy5ObWVO5glZuO0fnjkfUajEXz09Kz+/zalwezRZ+uJqULDnTszp9Z5
+	 X6INvuZxZzfZhi0EyEPfzpKp6NPR7nSLWf7E89u4gaFP6Gku8yXT8437OYAZdpa7Yecuc
+	 xxFk0JC2VlfzyPtQbsOeTZKd7UkZYPjrNf/RfvN35MC5O3ucfFHYQzoYcZkPzPf/YJQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0pjJFGA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDXJOd+f;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94B6606A688;
-	Sat,  2 Jan 2027 19:13:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F32606A690;
+	Sat,  2 Jan 2027 19:13:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0pjJFGA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDXJOd+f
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798917181;
-	b=NrkGNKGQQn0siajWYsTbVGMN/zG3daI3lIlY/6aolg3o3nonxbCSgQGoA0r0YdguRjhf
-	 2+5ePR61FU0nuDcZF8wa/bfodLeBSxB/IFyD7mbEqxJUOG3f03SogyRlCABWhnGn8toBl
-	 pXE+Nw42BLqAEnZLa8OlGY3sczWaia6Rzl3Nq8Ki3QveGJd+hqc6JKGE4qJaQR6z5evk/
-	 qKNvub0g7THL3JLVjC4HCcVwd9UlnaV2O+XMf31rKzEGdpRIdvgYb1YU5yrCldRh0A6h1
-	 PCuqMiaBZPsIWB/YSR/XaUM17ZjL1gwHzAEu4kbcYjKwyf2rvZmbR2XZEVxbIEyOH+w==
+	t=1798917182;
+	b=YF9SNQPb9XU6vUs0Fjj7UuMAmplc9Kgms5E7DFsFWmZ8h6RzhIhSmw7ZD713gxQk4HuG
+	 9NBgBtIY5Zt18mQEzeSihKKmp1HUV/Xfu2Pd30ZvSlQ3vsRkcKvYxExnYEnxiJiIs3FNb
+	 2Vw9t/u1iGSp/oG64RCgxcRVSVDvn2xPUVAL97CQ8VoT3+XhdV+XNTQU/JaeUfypY9pk6
+	 vayMHpa/ogOz6nCmFgHG5oS/PGXziBv67Ri+1Bm00VM5kLQ4cYLbkxihGcgfNoVR8anq8
+	 u9L7ta7iDP+kGRJ6KBL5/AwKB1swwuIKo2yO+zBSOiPHOhEtp38CiiWQJU7hN3eoofg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798917181;
+	c=relaxed/relaxed; t=1798917182;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2rhVJAydny2gqvHDEsgU4ikLm6bVSD619hZ5c27Kgz0=;
-	b=OtQ49dJJ+iLXJQgOGJyGzG8B1LG1zcRpwmu15LqKEQVb8IlD/fUDHmmApp9hTEkIWJJW
-	 yVTAWN2s46FRokZ4BK85GBtJtt8Y+z6qPOvgVeBXxF3kUjVnsoOm1ZStYVnOEo3GedL+6
-	 hlQbcrMTvXgwEmq+OsNIxFFZjNVQPH/IuLQINUvOG0hkHycSKX5KI/TJN0ICh++ATPQgB
-	 QQw7mCVL5n1c3vGn+nvHYv3HW70EebQbCzUf4qO4XiQmrJI2s+QvIqFqHAO+IPbdpOtCe
-	 357Jh+JiiH7WT4Ds2GfRWdtZlQ9qfSwfcZ6aWFHZDHIogxaoJTEf6aNmAE6bpC6b96g==
+	bh=zmPKlgO4yAMGJHbK0URRwz0TODrZxIQMPSxbbRRvEGs=;
+	b=VjvaZSzC48NUQQruf1psU+No6z3B/a8iEO7O9yQCZLYV9MIpHzvZFWpuPPGohAOdcatq
+	 EzUTItzpcADGkTiCowVGq3Idu7hB400pZ0HSclYzFxEpd04eIorqQFo/PHmuhq3lk66rb
+	 +AqnLpVgXgSeS4InAt6o99jJwYRwhjCIbE3KH/JCFleRHXkez4u7IDGS7h7HWvkQ+fyUo
+	 sn8gZMZiZuKcMI2KhbxH0ffxvDwqSB3JPhMWiaI/giXhGPGRCEc6B5yp7anrPavrIG/lx
+	 1+bK6ttrOu3bpSpAoyc3cSyYy2uGWWhO7c7RARsqGhDMlrubQH760wH4NWzY1+JQwqQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 59AC91F000D0;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9A75C1F000C4;
 	Sat,  2 Jan 2027 19:13:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798917181;
-	bh=2rhVJAydny2gqvHDEsgU4ikLm6bVSD619hZ5c27Kgz0=;
+	s=k20260515; t=1798917182;
+	bh=zmPKlgO4yAMGJHbK0URRwz0TODrZxIQMPSxbbRRvEGs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=W0pjJFGA0afh4R16RYsOJO3Dy6bVyLGV+CA3i0CO0LrvMa+3gI+ux/Nt+37nVfSCu
-	 TQw7f1/YI2w5jHLo0GnV9njW8FTCzPS5OUiF7GEzbLmLlrvnpa4Dx8gYfs5z2do0zW
-	 jfuPXuvBFqtBQtyeGzZRNy+zWI7vPHV+WL8F9sJgRLa+EI0Ao62NqqqOgpz7iBNt9r
-	 f64cUOxnaOKjGzEYaliTnB+nV+dtb1dRQsjwHVnY1oF4PTkGeSZrUCwcO1Vl2t+2TR
-	 q8YO6RAPBJGuXAk+Vcm9D36XX5e5jxeZ5OUNrxO53rCVSI/sAxdUZb48s6sP4t4loq
-	 1U3Df512UXsqA==
+	b=RDXJOd+fZt7FXphtxQikTkgNIwUAvwf+86mDy1k8qbdgvVAJKAQVNZdzyi7koddWf
+	 lyeVd1Sx9pDPVC8owXjommDVpO9nEybDTc1FxS/XGF0C42rdPrSc+yyxjvxXl7nfDW
+	 tFe6lBUuIMdelpuaORtKfDIdIIkeAKSrt941FaxHjNv/9V0HdEPUbi5opqwwf1cki9
+	 a416IV3oWVcAeIaNdcf86tBAEP63+Mqtfsxsdek+3s6c2R5bwXWclR9C85XqUUSmdV
+	 XtqA8DTCnkmOSNvELse/3nrFOVeRVM+emFBh6gFMGEIn++EQBnOgzOQTLHv/M6E6jS
+	 whVAC1bqmqyww==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D95B4596CA;
-	Sat,  2 Jan 2027 19:13:00 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 29122596D1;
+	Sat,  2 Jan 2027 19:13:01 +0000 (UTC)
 From: Matt Cabrices via B4 Relay <devnull+mattcabrices.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 14:12:58 -0500
-Subject: [PATCH wireless-next 1/4] wifi: brcmfmac: Fix allmulti fallback
- when mcast_list fails
+Date: Sat, 02 Jan 2027 14:12:59 -0500
+Subject: [PATCH wireless-next 2/4] wifi: brcmfmac: Return
+ BRCMF_FLOWRING_INVALID_ID on flowring create failure
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,18 +84,19 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-brcmfmac-error-paths-v1-1-6456e86017d3@gmail.com>
+Message-Id: <20270102-brcmfmac-error-paths-v1-2-6456e86017d3@gmail.com>
 References: <20270102-brcmfmac-error-paths-v1-0-6456e86017d3@gmail.com>
 In-Reply-To: <20270102-brcmfmac-error-paths-v1-0-6456e86017d3@gmail.com>
 To: Arend van Spriel <arend.vanspriel@broadcom.com>
 Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
- brcm80211-dev-list.pdl@broadcom.com, Matt Cabrices <mattcabrices@gmail.com>
+ brcm80211-dev-list.pdl@broadcom.com, Matt Cabrices <mattcabrices@gmail.com>, 
+ stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798917179; l=1959;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798917179; l=1772;
  i=mattcabrices@gmail.com; s=20261227; h=from:subject:message-id;
- bh=Uv+WZihNDY8KhZRPN7XvU6qcMEkGjbiQVkOpiASLM7g=;
- b=lKo87sbxArY0J3887B51+W3Xl4qSj4pJWBOtWS0dy1sSNNnvihrX3dkNSe8z+YfZRLXwLsqpV
- cgvw+Zl+vs+CcpCNWTa8MZDKr6+EKbwWk58HIOUAFTL5UcOvDj93OU4
+ bh=Q5qvaQsd4VeT/j/jaTSGGDhYr/jp9DM4HvrL1lcAbqU=;
+ b=+OPG4obhYpsWHjvXZoMTC3y9SnXbZzTH/6OHBFFtBiVSo9Qn6V7gVYKS3p4sBGbcvYHxxr3L7
+ vqEgxcJTUCWA/ZY5vpNHssxjxpMOkKjJEovvoDka7YG096QaakNde7r
 X-Developer-Key: i=mattcabrices@gmail.com; a=ed25519;
  pk=O3EYwFJ6RGuQV3rCuhEBLpdFyMKFDsZy/HLXUaj1LU8=
 X-Endpoint-Received: by B4 Relay for mattcabrices@gmail.com/20261227 with
@@ -106,55 +107,48 @@ Content-Transfer-Encoding: 7bit
 
 From: Matt Cabrices <mattcabrices@gmail.com>
 
-_brcmf_set_multicast_list() turns on allmulti if the firmware rejects
-the multicast list and there were addresses to set. But the loop that
-copies the addresses counts cnt down to zero first, so the check after
-it never sees any addresses and allmulti stays off. Multicast frames
-for the rejected addresses can then be lost.
+brcmf_flowring_create() returns a u32 flow ID and uses
+BRCMF_FLOWRING_INVALID_ID to report failure. That is the only error
+value its caller checks for.
 
-Use a separate loop counter so that cnt keeps the number of addresses.
+When all flowrings are in use or the allocation fails, it returns
+-ENOMEM instead. The caller takes this for a valid flow ID, and
+brcmf_flowring_enqueue() uses its lower 16 bits as an index far outside
+flow->rings[].
 
-Found by code review with AI tools. Tested on a BCM4390, with the
-out-of-tree support for that chip: the firmware rejects a list of 30
-addresses with BCME error -52. Before this change the driver then sets
-allmulti to 0, after it to 1. With 5 addresses the list is accepted and
-allmulti stays 0 in both cases.
+Return BRCMF_FLOWRING_INVALID_ID in both cases.
 
-Fixes: 5b435de0d786 ("net: wireless: add brcm80211 drivers")
+Found by code review with AI tools. Tested with KUnit under QEMU: with
+all flowrings in use, sending a packet crashes the kernel without this
+change and returns -ENOMEM with it. Also tested on a BCM4390, with the
+out-of-tree support for that chip: with both failures injected once, the
+driver carries on and the next packets go through.
+
+Fixes: 9a1bb60250d2 ("brcmfmac: Adding msgbuf protocol.")
+Cc: stable@vger.kernel.org
 Signed-off-by: Matt Cabrices <mattcabrices@gmail.com>
 ---
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-index a3d662348..585ea85d3 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-@@ -142,7 +142,7 @@ static void _brcmf_set_multicast_list(struct work_struct *work)
- 	struct brcmf_pub *drvr = ifp->drvr;
- 	struct net_device *ndev;
- 	struct netdev_hw_addr *ha;
--	u32 cmd_value, cnt;
-+	u32 cmd_value, cnt, i;
- 	__le32 cnt_le;
- 	char *buf, *bufp;
- 	u32 buflen;
-@@ -167,12 +167,13 @@ static void _brcmf_set_multicast_list(struct work_struct *work)
- 	memcpy(bufp, &cnt_le, sizeof(cnt_le));
- 	bufp += sizeof(cnt_le);
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c
+index 35cbcea0a..b75b18f29 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c
+@@ -143,11 +143,11 @@ u32 brcmf_flowring_create(struct brcmf_flowring *flow, u8 da[ETH_ALEN],
+ 				break;
+ 		}
+ 		if (i == flow->nrofrings)
+-			return -ENOMEM;
++			return BRCMF_FLOWRING_INVALID_ID;
  
-+	i = cnt;
- 	netdev_for_each_mc_addr(ha, ndev) {
--		if (!cnt)
-+		if (!i)
- 			break;
- 		memcpy(bufp, ha->addr, ETH_ALEN);
- 		bufp += ETH_ALEN;
--		cnt--;
-+		i--;
- 	}
+ 		ring = kzalloc_obj(*ring, GFP_ATOMIC);
+ 		if (!ring)
+-			return -ENOMEM;
++			return BRCMF_FLOWRING_INVALID_ID;
  
- 	err = brcmf_fil_iovar_data_set(ifp, "mcast_list", buf, buflen);
+ 		memcpy(hash[hash_idx].mac, mac, ETH_ALEN);
+ 		hash[hash_idx].fifo = fifo;
 
 -- 
 2.98.0
