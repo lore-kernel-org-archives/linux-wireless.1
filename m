@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798851905;
-	b=RK0D1Za9azG51qaksShg4dD+oI35H2HnF9rNGoq1NNqPhoweMtbSDbYx3CgVLEz26YRv
-	 qAmjCFTZY0ZieMiSVW7TZKtQHhabyBiVUACch1mjkt8zC7GKdiF+cKxObyJRfkn4DE5Mc
-	 OHJjIoCxnYl4YgpNx/UwofJvsDaumJTzraBfr4ma8vXaXRdI4B/QDwxwNUYjJTy9dxIKd
-	 0B3l3bMD9eK4BRblNfYBaSYtIj4mkSFuOWh7kZSRr6ITbg2jZR55RmWpr0JrxrB54VKR0
-	 Q5ZwKE5VOJXuXFWCIrT5X5uoQYqMN/RYebAkYOmM7Lj3W4SASE7LyY8siTOGSYYyU8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798851905;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=Jb4zFR5dnD5/RhZzvlgALe6IlcyT5rTgXiumR9dcVzM=;
-	b=ziHTd0hJqtyOmUw91eddemHX890HmqAsvK5/35MD8YNHGk9iIHteCg3RxC0XJ6f9fBtw
-	 GX2fRDnH1HUg8sRIw47j0u3X+wmS+Bh6BtxE/cagL/NSnMJKDYkROXsiJRvcR2zc0l0wI
-	 gY1BPsTh29KlgF2JOK2hrkRT1qxnFq5hg6JVM2V+Uy/Av7RxG0K6kb7OseCtJTIXsiYyl
-	 WXe+L7Jaiq+qb09iJa1Zf1k/j/HuD5hKcMwN9Po9lbUgewE3UnO18QQZ7JpUWKpxSa9aH
-	 R9nHGLm/8BY5QFZV1+2JAeqSZiHEbAGLEctAM2Ik+JhCPSjQ/4suMqrRClbbuSxRnYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=Gz9kIb93;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798852337;
+	b=h51TgY12PEl4EWcVz2xO5/3CuYOdcwRS1tCZALcSWiPzUUI0RWhXnAQSU4427Rzo+p/y
+	 NvdwhL8Yc1+ymh1VErbJdbyUpMhhCNY65c1p/l6TSVjXst8RwC+MLgKR22sYwBR2DU8or
+	 1GGGFIZWfCTVaoi7pKcQTT4aOCXVXS63R0DJy9RVw6H/MnXFxAOorxB5k5OKBMz5ujz9H
+	 unPCTAEYSSTJHj1d50LstGEZ01WmgBULgCDTmQyz3rzbDlYAsGQWvBHNMIiCTCosbOd77
+	 XF/lTrfpNhqgGyuSv7DnunywynVOZkkNpH7XeXyRer0VQBaTIH7MAp8mYvDeQzr9T3A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798852337;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=Vly5ExWaVaCrNOObpAqw7NHeSig9mtUvj3SItvfl3kI=;
+	b=gDs7HcKgb4DGQ0iPAvNW6lzh7/nEmxGQ8bC9LGPd9cZMBD3FkNQ7PcSwjciI149YscyO
+	 BMX2BhZSbDySBx3MydybNCug9E6PSBrDQ4rvLiB9lywgZXZeqAT4NvzjXheFLiOFI/+iq
+	 MUsfe0NBWGwNqon/f7dNczb2qlr/1X0/XvvUYhKOSJFFf8dqUQfNYXiT+oFGC0oPhw8f2
+	 n1YBfVtYotnUNJ4JhHGXktMjsXBcInt+Iya9W8eS4QvuH1eCSVUMgOoNd4tNi2aA5bjGd
+	 Eey/wYvzexPBqmrNqjz7aEt0XucPbpK4bJRrQ4hUfw7w0094QTTZndNtMR1t8bBFDOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWd23x3G;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EE0606A31F
-	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 01:05:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2EE0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B31606A31F
+	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 01:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7B31606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=Gz9kIb93
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 65BBF240101
-	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 02:05:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798851902;
-	bh=Jb4zFR5dnD5/RhZzvlgALe6IlcyT5rTgXiumR9dcVzM=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:From;
-	b=Gz9kIb934feYt4Kagvjgsod78HHZzA1g8L7w7vnrKT2NKuQX4Mq74FmR7MrYe3Wwb
-	 qoQ8+oShEUZTJW3xsP0LJvGHY6uYchprbYpjEtG2PRfwjcfSvLkl66SRONOnsCBlkY
-	 gf/fu2Dny+dSy74m5C05VHKr9ItN9tWhEbfhdSwzPvN9D7bBSIEQYOTWIq81Sc0PAy
-	 lccJfG6GNIBDECVnpLf84F+QN5V2yEuq4R69M4AphYJVymAS1eqSXQLG0eqwqzuih9
-	 ogVfdyDKpuNyLCFspTzaTA1eybOiNOyrdxLQ5g5UWeJojS2Hy1gZLncwaylTDcJXXA
-	 qXeKYwRLqRiTg==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4k1Msl5gZJz9rxB;
-	Sat,  2 Jan 2027 02:04:59 +0100 (CET)
-From: Nick Hainke <nick.hainke@posteo.de>
-To: linux-wireless@vger.kernel.org
-Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Rosen Penev <rosenp@gmail.com>
-Subject: [PATCH ath-current] wifi: ath9k: set the channel context timers up again after a stop
-Date: Sat, 02 Jan 2027 01:05:00 +0000
-Message-ID: <20270102010455.1715824-1-nick.hainke@posteo.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWd23x3G
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f221208eb4so175466f8f.1
+        for <linux-wireless@vger.kernel.org>; Fri, 01 Jan 2027 17:12:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798852335; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Vi0HJ9QPRI2VecFo9PMjgAsOp8QAp/hMUxOLKmzYCsExN/0TQnOx0uOdJ8Dbummj0b
+         msVmB/KoBG6JZKOXAJY/CuE4UpvPiCKcJNpisoUFI19bQBg/QSvF1ntvNux/0w7NxWfZ
+         iskXqf6YKawyfEunlurvOEM/gqz7us/1SjCFoayxmtUO0tidW8SN6VcnqQs7Y60fQlOh
+         jEg+ZtUhoHejaAT+MK/7fFYWa68k6Wfb+s6kwdyhLw6p6bgsuPtWSA9WT0c8m2l/SN37
+         6oHJ8Hd6I8QF2a9/Q7+ZE2C0VaBjVFLtXNKUx6QKr+I+E774LZP2U/OD8FQQUbtnhrQ9
+         ROfA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=Vly5ExWaVaCrNOObpAqw7NHeSig9mtUvj3SItvfl3kI=;
+        fh=dI7ONRGGBMjEsvn8h8/ywpdmLpNtW7rx1t2N+biqCY8=;
+        b=m+JAzl7lSrP+Xu4vW5j4blHrbYDxt0IpgbmThDFWiwz6eGGxWwtwzfwFDD0tc55+TZ
+         xTlo417dFIG5LBRt5kDGuSoCnHf10BQIMKK81F7wIphmlqveELL1h/T2piUd7NBVnLbU
+         9wlHjGssuDtcevFH+oLgWjhBhZVDH27C/4EcZPO63WpcOfh2uzRDJERKccxIlAhQEZZ9
+         M5ahb1yxEPXR+4faX4I89oUBpSgMXYVg9dyB/xVe0YrNOcwaU0WRTHW/P5KQOBiILXl6
+         kaj6TZPREBkijsK6jsvoggId7dDw9Ns6nu5deCqCEfWRkFvz/6+2WX6abXHJxGISxI+0
+         jJpA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798852335; x=1799457135; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Vly5ExWaVaCrNOObpAqw7NHeSig9mtUvj3SItvfl3kI=;
+        b=pWd23x3GZRoVBRamZ1K3rrM6z5hsrE8gCf/xha9drq0EalZLwDrerG+GJ6tg6VvBxW
+         J06QugUc133hQyv+/ZPE6N5Z43/BS+BNoaEgrabHTBfGvf/fLIXWDQHuShO6vtA4nL2T
+         m6EcXhPmg4AzJ9N87VxnQRYss1dr3lOIyiav/eCyhu5IdkzMgFQEeygzMb2yU2L+PqYC
+         icbt3gvkTMjSkpOTFpQ2aDC5M3jOd0ssBZTeLBkSDtvKiOwBOUCQBa9SPzHUxjciejyu
+         mxOWSKzms7F6kxmzt4ozef3pn46OyC3apNwNRCGVyqFStKUcyDTmmPT4DGY8IhjudV3a
+         g7oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798852335; x=1799457135;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Vly5ExWaVaCrNOObpAqw7NHeSig9mtUvj3SItvfl3kI=;
+        b=D+sFcYybHd3jmiOoMISMIUZNLo7nmLiLwjvBRZt+ulOtLEydDJyGYK2C8DJ2VqX/Ma
+         Yo8HvHX3i3Rx6ciaGHvWUWWE71vuiBk2jaju5Jdir2kJ9bB/s/yDYhHRMA7yoUUPY3dS
+         0MpL9zFe+u9WHhfW29ekQ6ukeqtt7MfZvFkBXW+EthVkjIcws0cqesnvL2z+GlKNFvPq
+         H73C/rKNJ2T7Y9L+MPl+Sk7RxBuwjXWyPNeUiqfr3MbimBVlCU3uvUEiekIIPdmNjfza
+         EeNme3Y/gLasSgkxVbbAjA7AaXeIuVjC7dp/G91IiNG9LbzFpw439LQ1mtBAxJbuVj94
+         ZPCQ==
+X-Gm-Message-State: AB4q+uGxZY1Bk8VIwQVUH98GS60qwGvIaRez0IRCkLlE0ooPd0k6QYnG
+	WLfr3A+A5o+ExSgwVabB1K1Ob+3nrPbrM4MLV2pkXC6YbmLLzQ3l8a8SddJiFINPKbkUXUE8OmF
+	artqqKYhjymzwwJ9UY62tbAdPBoEdTtQ=
+X-Gm-Gg: AZFdTZdSptO9iV5EEUb92dpEq7u4AfVkUqIrAfa4+UcSmDBDDzPzRxiiggsaDGk2xas
+	Bm8qLzCcrC19NWnwumDBw7EDhpgUehfrgtC0G+VFfQ7L3Mo3VdMzyryehWv0pLCHncleu1Ioo3m
+	F/PFSdwYhHO789xB3VxwriZekxWwyvhHU82i6TGeB1Xsu5ReTVZ0cV18nzUMk2RGLFTZuPvBPid
+	m8A67ChSpOjN+sBpNYDtErdrgb3lkUAby2jhG8LiBJOi6dcPiQQuVjVaufn97YCNBz0fyV1+wJY
+	GHWUR7OEsuIH1+JWZ3IuFtukOI/Ds2O3ZRGrJbI1r5IaQZvonHYthUeQMjXGN0SWDqSTmmOTXc0
+	rV93dkgCgg8m+//t2h4ecHnuehXxCAUWAgrnjrss/nVoivPGhOv7m7SlRb2++ynhYfWWOc4iB1N
+	k=
+X-Received: by 2002:a05:600c:698d:b0:4bf:48a2:7db9 with SMTP id
+ 5b1f17b1804b1-4bf48a28057mr85188665e9.33.1798852334716; Fri, 01 Jan 2027
+ 17:12:14 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -65,130 +100,39 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Humberto Amador Afonso <humbertoa@gmail.com>
+Date: Sat, 2 Jan 2027 02:12:03 +0100
+X-Gm-Features: Aa3M54qoHtDzo3W5ilr5FS6xKoLkYM0zpkUFZCD6z9j5m0hHImll-UzeQ64sM00
+Message-ID: <CACK_Ou+L8gippkDeEoJ+e8xdnj728pEdp=RdpwMe8aoT0LUY1g@mail.gmail.com>
+Subject: Re: [PATCH wireless] wifi: iwlwifi: mvm: fix self-deadlock in WoWLAN
+ key programming
+To: adisveletanlic@proton.me, miriam.rachel.korenblit@intel.com
+Cc: linux-wireless@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Commit 81394dfb9a79 ("wifi: ath9k: delete channel-context timers on
-deinit") shuts both timers down in ath9k_deinit_channel_context(). That
-function does not run when the device goes away, it runs in every
-ath9k_stop() and every WoW suspend, and the timers are set up only
-once, in ath9k_init_softc(). A timer that was shut down ignores
-mod_timer(), so neither of them fires again after the first stop.
+Hi Adis, Miri,
 
-With use_chanctx=1 a scan then stays on its first channel and a
-remain-on-channel period never ends: both wait for the offchannel
-timer.
+I hit the same deadlock on an Intel Wireless-AC 3165 (8086:3166,
+firmware 29.f2390aa8.0) with Debian 13 and kernel 6.12.124. It blocks
+in the same place: iwl_mvm_wowlan_program_keys() waits forever for
+mvm->mutex.
 
-Keep the shutdown and set the timers up again in ath9k_start(), in
-ath9k_resume() and when ath9k_suspend() fails.
+I tested the same change, adapted to 6.12.124. The laptop now suspends
+with WoWLAN enabled and wakes up from s2idle on a magic packet (4 of
+4) and on an RTC alarm (2 of 2).
 
-An AI coding assistant (Claude) helped to find the cause and to write
-the patch.
+Two notes:
 
-Fixes: 81394dfb9a79 ("wifi: ath9k: delete channel-context timers on deinit")
-Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
----
-Tested on an AR9280 with ath-next (6c17058df513), use_chanctx=1 and a
-lockdep kernel with timer debug objects. Without the patch the first
-scan and remain-on-channel work; after "ip link set down; up" the scan
-gives no result within 45 s and the period does not end. With the
-patch both work through six down/up cycles. The WoW paths were not
-run, the card has no WoW.
+- The patch does not apply cleanly to 6.12.y. The WEP_KEY hunk needs a
+small context change.
+- The test built by claude also handles the ERR_PTR that
+iwl_mvm_send_wowlan_get_status() can return. That is a separate
+change.
 
-ath9k_suspend() returning 1 needs nothing: cfg80211 then stops the
-device, and ath9k_start() follows at resume.
+I debugged and tested this with the help of an AI assistant (Claude).
 
- drivers/net/wireless/ath/ath9k/ath9k.h   |  6 ++++++
- drivers/net/wireless/ath/ath9k/channel.c | 10 +++++++---
- drivers/net/wireless/ath/ath9k/main.c    |  2 ++
- drivers/net/wireless/ath/ath9k/wow.c     |  4 ++++
- 4 files changed, 19 insertions(+), 3 deletions(-)
+Patch:
+https://lore.kernel.org/linux-wireless/20260927-main-v1-1-660ffbc9837c@proton.me/
 
-diff --git a/drivers/net/wireless/ath/ath9k/ath9k.h b/drivers/net/wireless/ath/ath9k/ath9k.h
-index 5c15b2e3cdcf..cc229e336fbe 100644
---- a/drivers/net/wireless/ath/ath9k/ath9k.h
-+++ b/drivers/net/wireless/ath/ath9k/ath9k.h
-@@ -464,6 +464,7 @@ ath_chanctx_get(struct ieee80211_chanctx_conf *ctx)
- bool ath9k_is_chanctx_enabled(void);
- void ath9k_fill_chanctx_ops(void);
- void ath9k_init_channel_context(struct ath_softc *sc);
-+void ath9k_setup_channel_timers(struct ath_softc *sc);
- void ath9k_offchannel_init(struct ath_softc *sc);
- void ath9k_deinit_channel_context(struct ath_softc *sc);
- int ath9k_init_p2p(struct ath_softc *sc);
-@@ -505,6 +506,11 @@ static inline void ath9k_fill_chanctx_ops(void)
- static inline void ath9k_init_channel_context(struct ath_softc *sc)
- {
- }
-+
-+static inline void ath9k_setup_channel_timers(struct ath_softc *sc)
-+{
-+}
-+
- static inline void ath9k_offchannel_init(struct ath_softc *sc)
- {
- }
-diff --git a/drivers/net/wireless/ath/ath9k/channel.c b/drivers/net/wireless/ath/ath9k/channel.c
-index cfb1c90eb4b6..467d2418e369 100644
---- a/drivers/net/wireless/ath/ath9k/channel.c
-+++ b/drivers/net/wireless/ath/ath9k/channel.c
-@@ -1351,13 +1351,17 @@ void ath9k_offchannel_init(struct ath_softc *sc)
- 	sc->offchannel.chan.offchannel = true;
- }
- 
--void ath9k_init_channel_context(struct ath_softc *sc)
-+/* ath9k_deinit_channel_context() shuts the timers down at every stop */
-+void ath9k_setup_channel_timers(struct ath_softc *sc)
- {
--	INIT_WORK(&sc->chanctx_work, ath_chanctx_work);
--
- 	timer_setup(&sc->offchannel.timer, ath_offchannel_timer, 0);
- 	timer_setup(&sc->sched.timer, ath_chanctx_timer, 0);
-+}
- 
-+void ath9k_init_channel_context(struct ath_softc *sc)
-+{
-+	INIT_WORK(&sc->chanctx_work, ath_chanctx_work);
-+	ath9k_setup_channel_timers(sc);
- 	init_completion(&sc->go_beacon);
- }
- 
-diff --git a/drivers/net/wireless/ath/ath9k/main.c b/drivers/net/wireless/ath/ath9k/main.c
-index 740a6fc7b067..833c0288bada 100644
---- a/drivers/net/wireless/ath/ath9k/main.c
-+++ b/drivers/net/wireless/ath/ath9k/main.c
-@@ -667,6 +667,8 @@ static int ath9k_start(struct ieee80211_hw *hw)
- 	ath9k_ps_wakeup(sc);
- 	mutex_lock(&sc->mutex);
- 
-+	ath9k_setup_channel_timers(sc);
-+
- 	init_channel = ath9k_cmn_get_channel(hw, ah, &ctx->chandef);
- 	sc->cur_chandef = hw->conf.chandef;
- 
-diff --git a/drivers/net/wireless/ath/ath9k/wow.c b/drivers/net/wireless/ath/ath9k/wow.c
-index ed4152cd44f0..da207d400fb7 100644
---- a/drivers/net/wireless/ath/ath9k/wow.c
-+++ b/drivers/net/wireless/ath/ath9k/wow.c
-@@ -273,6 +273,9 @@ int ath9k_suspend(struct ieee80211_hw *hw,
- 
- 	set_bit(ATH_OP_WOW_ENABLED, &common->op_flags);
- fail_wow:
-+	/* the suspend is off and no ath9k_start() follows */
-+	if (ret < 0)
-+		ath9k_setup_channel_timers(sc);
- 	mutex_unlock(&sc->mutex);
- 	return ret;
- }
-@@ -286,6 +289,7 @@ int ath9k_resume(struct ieee80211_hw *hw)
- 
- 	mutex_lock(&sc->mutex);
- 
-+	ath9k_setup_channel_timers(sc);
- 	ath9k_ps_wakeup(sc);
- 
- 	spin_lock_bh(&sc->sc_pcu_lock);
-
-base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
--- 
-2.98.0
-
+Thanks,
+Humberto
