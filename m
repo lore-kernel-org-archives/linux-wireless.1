@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798851899;
-	b=OTwoStBNd98QtsUiNh7D5Pit8qfUiU0lBev6OlrJQqJ7/R+iQ25QCLiUcsIU7ke+VvMN
-	 +j6QfkI4wGgAer/rEW+x9RbwxR5m4avsEF8cIAJAexaZNeGRzbAy3slD7vI9ZzRyH8j6W
-	 L2cRRlX7zAK65Z4uX3+Rnp14yeHcXrXMZW0W5NNP7qLbXfQSxBvzjOx/ynggv6yVi7+QA
-	 5xnH+FLUe7cpieEbF91kwRCIQyRhWK5mDkuOFbCJHHUhTJtPcpc0xOWagXS1A7Cp0h7eY
-	 KspsSUxNe/QRHR72Sf9mnCIiMy6Hk+9Br7KVhDWS8AZMH68UJN0A4J6ijdlmYDaL37A==
+	t=1798851905;
+	b=RK0D1Za9azG51qaksShg4dD+oI35H2HnF9rNGoq1NNqPhoweMtbSDbYx3CgVLEz26YRv
+	 qAmjCFTZY0ZieMiSVW7TZKtQHhabyBiVUACch1mjkt8zC7GKdiF+cKxObyJRfkn4DE5Mc
+	 OHJjIoCxnYl4YgpNx/UwofJvsDaumJTzraBfr4ma8vXaXRdI4B/QDwxwNUYjJTy9dxIKd
+	 0B3l3bMD9eK4BRblNfYBaSYtIj4mkSFuOWh7kZSRr6ITbg2jZR55RmWpr0JrxrB54VKR0
+	 Q5ZwKE5VOJXuXFWCIrT5X5uoQYqMN/RYebAkYOmM7Lj3W4SASE7LyY8siTOGSYYyU8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798851899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798851905;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
 	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=Y66KWMX6onCCUHSlOgXrqOA/LXgPIP19jfGDmoPs3PM=;
-	b=aOHJ4ox6856sShpjlDDteBr2MSDXTFP9F/9Z/eGj3SG+tBy3ue0jz+clluHCsGDUnQYQ
-	 pZfcAuyAlXPOSp18ztzF+i4BQinhfQltuQ/zgSX/cBlLTycC/QKmGtEtyWmpjd/mUOXJ6
-	 6yNvaAcTZkLwvaMyx1tBeEp+zlqLMYZVS+L2SbhFvrfqh2zOWT9IWimu5IgXRHqg51vOK
-	 xbFFw8EM5S5Ymjb/mVxJ+cVtEsZMcfWWP1Cfdz5gaVGFK9RNdFdLZPf7s20p8OhuZ+4To
-	 alpCqJXIv3PomCrYAIRoGc7u26ghr6dXGZMXYt3RR6ONUcEcjvYJiNvfb9DYo3P7EdQ==
+	bh=Jb4zFR5dnD5/RhZzvlgALe6IlcyT5rTgXiumR9dcVzM=;
+	b=ziHTd0hJqtyOmUw91eddemHX890HmqAsvK5/35MD8YNHGk9iIHteCg3RxC0XJ6f9fBtw
+	 GX2fRDnH1HUg8sRIw47j0u3X+wmS+Bh6BtxE/cagL/NSnMJKDYkROXsiJRvcR2zc0l0wI
+	 gY1BPsTh29KlgF2JOK2hrkRT1qxnFq5hg6JVM2V+Uy/Av7RxG0K6kb7OseCtJTIXsiYyl
+	 WXe+L7Jaiq+qb09iJa1Zf1k/j/HuD5hKcMwN9Po9lbUgewE3UnO18QQZ7JpUWKpxSa9aH
+	 R9nHGLm/8BY5QFZV1+2JAeqSZiHEbAGLEctAM2Ik+JhCPSjQ/4suMqrRClbbuSxRnYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=igylFtmy;
-	arc=none smtp.remote-ip=185.67.36.65
-Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=Gz9kIb93;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E03606A31F
-	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 01:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5E03606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EE0606A31F
+	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 01:05:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2EE0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=igylFtmy
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=Gz9kIb93
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout01.posteo.de (Postfix) with ESMTPS id 0D801240027
-	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 02:04:57 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id 65BBF240101
+	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 02:05:02 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798851897;
-	bh=Y66KWMX6onCCUHSlOgXrqOA/LXgPIP19jfGDmoPs3PM=;
+	s=1984.8680eb; t=1798851902;
+	bh=Jb4zFR5dnD5/RhZzvlgALe6IlcyT5rTgXiumR9dcVzM=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding:From;
-	b=igylFtmyFHjUdAKuejsKzRsig93ahq4FCJWk3CEcoBsum+d+zQ5+6K9MXg5KezoWF
-	 INSOoiE5wz/aRhGJAJjerREodoU38hD84vWeiAXdPcQALMDecUJJ479su/fa/4ZJUl
-	 JYN7JWBoMQYv78iXjDz5QSh9Npwzd4GjbPCQujtjhedvtGpQhgj9xXzJNJH5dBdkKf
-	 i4X2sKav2KDKsZx0n3UaJYObqjSvhR0F3+5NtfYvKcy2qhrxTQ8f3S0s15SVL0EOTh
-	 1ZR7/+l9jzbHqeHmGnszpVU9a+UqpG1/1NKVMsyX/5wyIxlyhRUOT3y5XGJbRqAPcM
-	 Onz8Ktrs3htmg==
+	b=Gz9kIb934feYt4Kagvjgsod78HHZzA1g8L7w7vnrKT2NKuQX4Mq74FmR7MrYe3Wwb
+	 qoQ8+oShEUZTJW3xsP0LJvGHY6uYchprbYpjEtG2PRfwjcfSvLkl66SRONOnsCBlkY
+	 gf/fu2Dny+dSy74m5C05VHKr9ItN9tWhEbfhdSwzPvN9D7bBSIEQYOTWIq81Sc0PAy
+	 lccJfG6GNIBDECVnpLf84F+QN5V2yEuq4R69M4AphYJVymAS1eqSXQLG0eqwqzuih9
+	 ogVfdyDKpuNyLCFspTzaTA1eybOiNOyrdxLQ5g5UWeJojS2Hy1gZLncwaylTDcJXXA
+	 qXeKYwRLqRiTg==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4k1Msf1dc9z6tsb;
-	Sat,  2 Jan 2027 02:04:54 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4k1Msl5gZJz9rxB;
+	Sat,  2 Jan 2027 02:04:59 +0100 (CET)
 From: Nick Hainke <nick.hainke@posteo.de>
 To: linux-wireless@vger.kernel.org
 Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Felix Fietkau <nbd@nbd.name>
-Subject: [PATCH ath-next] wifi: ath9k: fix NULL dereference for an interface without a TXQ
-Date: Sat, 02 Jan 2027 01:04:54 +0000
-Message-ID: <20270102010444.1715794-1-nick.hainke@posteo.de>
+	Rosen Penev <rosenp@gmail.com>
+Subject: [PATCH ath-current] wifi: ath9k: set the channel context timers up again after a stop
+Date: Sat, 02 Jan 2027 01:05:00 +0000
+Message-ID: <20270102010455.1715824-1-nick.hainke@posteo.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -67,63 +67,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mac80211 allocates no TXQ for a P2P device, and none for an interface
-created as a monitor without the active flag, whatever type it gets
-later. ath9k_add_interface() initialises the TID behind vif->txq all
-the same, with the RTNL held:
+Commit 81394dfb9a79 ("wifi: ath9k: delete channel-context timers on
+deinit") shuts both timers down in ath9k_deinit_channel_context(). That
+function does not run when the device goes away, it runs in every
+ath9k_stop() and every WoW suspend, and the timers are set up only
+once, in ath9k_init_softc(). A timer that was shut down ignores
+mod_timer(), so neither of them fires again after the first stop.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000066
-  RIP: 0010:ath_tx_node_init+0x41/0x100 [ath9k]
-   ath9k_add_interface+0x108/0x1d0 [ath9k]
-   drv_add_interface+0x4c/0x250 [mac80211]
+With use_chanctx=1 a scan then stays on its first channel and a
+remain-on-channel period never ends: both wait for the offchannel
+timer.
 
-Skip that TID when such an interface is added and removed. ath9k
-reaches it only through the TXQ; without one mac80211 passes the
-frames to ath9k_tx(), which takes a TID from the station only.
+Keep the shutdown and set the timers up again in ath9k_start(), in
+ath9k_resume() and when ath9k_suspend() fails.
 
 An AI coding assistant (Claude) helped to find the cause and to write
 the patch.
 
-Fixes: 50f08edf9809 ("ath9k: Switch to using mac80211 intermediate software queues.")
+Fixes: 81394dfb9a79 ("wifi: ath9k: delete channel-context timers on deinit")
 Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
 ---
-Tested on an AR9280 with ath-next (6c17058df513) and a lockdep kernel.
-With the patch an interface that was created as a monitor and changed
-to managed starts, associates and pings, and with use_chanctx=1 the
-P2P device of wpa_supplicant comes up and the station associates,
-three times each. The oops is from the same tree without the patch,
-seen in both cases.
+Tested on an AR9280 with ath-next (6c17058df513), use_chanctx=1 and a
+lockdep kernel with timer debug objects. Without the patch the first
+scan and remain-on-channel work; after "ip link set down; up" the scan
+gives no result within 45 s and the period does not end. With the
+patch both work through six down/up cycles. The WoW paths were not
+run, the card has no WoW.
 
- drivers/net/wireless/ath/ath9k/main.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ath9k_suspend() returning 1 needs nothing: cfg80211 then stops the
+device, and ath9k_start() follows at resume.
 
+ drivers/net/wireless/ath/ath9k/ath9k.h   |  6 ++++++
+ drivers/net/wireless/ath/ath9k/channel.c | 10 +++++++---
+ drivers/net/wireless/ath/ath9k/main.c    |  2 ++
+ drivers/net/wireless/ath/ath9k/wow.c     |  4 ++++
+ 4 files changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath9k/ath9k.h b/drivers/net/wireless/ath/ath9k/ath9k.h
+index 5c15b2e3cdcf..cc229e336fbe 100644
+--- a/drivers/net/wireless/ath/ath9k/ath9k.h
++++ b/drivers/net/wireless/ath/ath9k/ath9k.h
+@@ -464,6 +464,7 @@ ath_chanctx_get(struct ieee80211_chanctx_conf *ctx)
+ bool ath9k_is_chanctx_enabled(void);
+ void ath9k_fill_chanctx_ops(void);
+ void ath9k_init_channel_context(struct ath_softc *sc);
++void ath9k_setup_channel_timers(struct ath_softc *sc);
+ void ath9k_offchannel_init(struct ath_softc *sc);
+ void ath9k_deinit_channel_context(struct ath_softc *sc);
+ int ath9k_init_p2p(struct ath_softc *sc);
+@@ -505,6 +506,11 @@ static inline void ath9k_fill_chanctx_ops(void)
+ static inline void ath9k_init_channel_context(struct ath_softc *sc)
+ {
+ }
++
++static inline void ath9k_setup_channel_timers(struct ath_softc *sc)
++{
++}
++
+ static inline void ath9k_offchannel_init(struct ath_softc *sc)
+ {
+ }
+diff --git a/drivers/net/wireless/ath/ath9k/channel.c b/drivers/net/wireless/ath/ath9k/channel.c
+index cfb1c90eb4b6..467d2418e369 100644
+--- a/drivers/net/wireless/ath/ath9k/channel.c
++++ b/drivers/net/wireless/ath/ath9k/channel.c
+@@ -1351,13 +1351,17 @@ void ath9k_offchannel_init(struct ath_softc *sc)
+ 	sc->offchannel.chan.offchannel = true;
+ }
+ 
+-void ath9k_init_channel_context(struct ath_softc *sc)
++/* ath9k_deinit_channel_context() shuts the timers down at every stop */
++void ath9k_setup_channel_timers(struct ath_softc *sc)
+ {
+-	INIT_WORK(&sc->chanctx_work, ath_chanctx_work);
+-
+ 	timer_setup(&sc->offchannel.timer, ath_offchannel_timer, 0);
+ 	timer_setup(&sc->sched.timer, ath_chanctx_timer, 0);
++}
+ 
++void ath9k_init_channel_context(struct ath_softc *sc)
++{
++	INIT_WORK(&sc->chanctx_work, ath_chanctx_work);
++	ath9k_setup_channel_timers(sc);
+ 	init_completion(&sc->go_beacon);
+ }
+ 
 diff --git a/drivers/net/wireless/ath/ath9k/main.c b/drivers/net/wireless/ath/ath9k/main.c
-index 07797cc89ee0..3c99fdaa67ca 100644
+index 740a6fc7b067..833c0288bada 100644
 --- a/drivers/net/wireless/ath/ath9k/main.c
 +++ b/drivers/net/wireless/ath/ath9k/main.c
-@@ -1367,7 +1367,9 @@ static int ath9k_add_interface(struct ieee80211_hw *hw,
- 	an->sta = NULL;
- 	an->vif = vif;
- 	an->no_ps_filter = true;
--	ath_tx_node_init(sc, an);
-+	/* no TXQ for a P2P device or for an interface created as a monitor */
-+	if (vif->txq)
-+		ath_tx_node_init(sc, an);
+@@ -667,6 +667,8 @@ static int ath9k_start(struct ieee80211_hw *hw)
+ 	ath9k_ps_wakeup(sc);
+ 	mutex_lock(&sc->mutex);
  
++	ath9k_setup_channel_timers(sc);
++
+ 	init_channel = ath9k_cmn_get_channel(hw, ah, &ctx->chandef);
+ 	sc->cur_chandef = hw->conf.chandef;
+ 
+diff --git a/drivers/net/wireless/ath/ath9k/wow.c b/drivers/net/wireless/ath/ath9k/wow.c
+index ed4152cd44f0..da207d400fb7 100644
+--- a/drivers/net/wireless/ath/ath9k/wow.c
++++ b/drivers/net/wireless/ath/ath9k/wow.c
+@@ -273,6 +273,9 @@ int ath9k_suspend(struct ieee80211_hw *hw,
+ 
+ 	set_bit(ATH_OP_WOW_ENABLED, &common->op_flags);
+ fail_wow:
++	/* the suspend is off and no ath9k_start() follows */
++	if (ret < 0)
++		ath9k_setup_channel_timers(sc);
  	mutex_unlock(&sc->mutex);
- 	return 0;
-@@ -1430,7 +1432,8 @@ static void ath9k_remove_interface(struct ieee80211_hw *hw,
- 	if (ath9k_uses_beacons(vif->type))
- 		ath9k_beacon_remove_slot(sc, vif);
+ 	return ret;
+ }
+@@ -286,6 +289,7 @@ int ath9k_resume(struct ieee80211_hw *hw)
  
--	ath_tx_node_cleanup(sc, &avp->mcast_node);
-+	if (vif->txq)
-+		ath_tx_node_cleanup(sc, &avp->mcast_node);
+ 	mutex_lock(&sc->mutex);
  
- 	ath9k_calculate_summary_state(sc, avp->chanctx);
++	ath9k_setup_channel_timers(sc);
+ 	ath9k_ps_wakeup(sc);
  
+ 	spin_lock_bh(&sc->sc_pcu_lock);
 
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
 -- 
 2.98.0
 
