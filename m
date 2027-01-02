@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798850253;
-	b=qhGQ6+E9NjugigKh29fcPbeyK/OVkII7ndw0w0r9Zz0HhQiq8IpiigrvPnMIM9kiEfgx
-	 o5udp+9dEKdRHF0wn9PJu+8XjpFB0SvH91W6gRw+KtGue35kn95yNGJpJbKTfMzuer5uP
-	 xFZV2Ml9bRYyOq617bwZg40+CBK5b5InJzo5/fN7rpl4djsCVxKnXIOTOmmtuh3YS5qFC
-	 7YGRugC/KmMhjq/dMOYTgpbojJSyWCEO7EJKOq2zvRWgsX9TgIzk/PAeVJy2Xarm/kRgp
-	 v0mDe+7AtccdZgQqgdq58WEaMHwCS3yeWnF1yIW1l1b8Y3Grjas3q69YBxWdHdxelAg==
+	b=ytVnH7nrUB0pVnE8+HxM8kGXbc4NEybPXUOC+hoLtdw7nV7ig9T95/tiGogSlBc7uV4Y
+	 Fj5/8U0BfNMO8nHoqHIOIWkUdkZAcchC9pQXjFA9GC0Jb3dIaEmKxYDUUMRoA2BFtmiTE
+	 s/mYG8zz3+NIdLJhmApAk5jz9UAipdS252Pqw819fHF71arYGFgwmPG3ruRfBTtYJi3Tv
+	 IcMHPZ5vmZ6KIeTIcT0aYRDABNwj6gihXIxzzwStRYldJv7bTjoJdquiZ8lzKhagXC19/
+	 8bUZW4JDA4dK+iA/firv5kws5sZRwXEt/4tPt/1mx48/+lJpz9nsis9fwESbYVC9fmw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798850253;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7xDek4BPmvE4mfK5cjNJllui9r4gGHGgGGCn7BKQIQg=;
-	b=ABCC0IIem7yds5fNVx4157JmGOAmfDyx7SWevfmeocqLF8Hw9sQ1GG7t08eZ1AsrkEns
-	 pYuU/R2sGCJy7yADl2LQtgCXwzQ4oEDn8N8idDJlnpsW8F6OVHXGiuvTkW7B/tdLd6lsO
-	 t38vUr74hYTOfx+Zm+0vX5fEQs39QzykJ/EY7Jxe1m7sK9/z4AdeHRQ6y9ztif8CK78Qt
-	 YzGaL6eamJZvU2P8PujP8AuOqfDFyape4uRQtloU31Lja0lgUQrODo6cwqK/ZUtajhjYs
-	 gv453DX2ba+ryE3VKZ9RgXNzHjJzBkMF9CVl7LNFvrY67quhdk0Em3jhoE7iqdBzJxQ==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=IJKi9NoHKcWsHbOeMMJhWwNc5q5+ZS/zfKcPducyqDs=;
+	b=p521xL6L/T2i4l7cYD2Q/0G+GHqX6zgXIWp2Wm3bzD6AaJYBWIOxG6glk5iCSIxRPqdF
+	 BxVCHBg9hoiFmk5MQShkQvvq+6XNlWjzWGuExm68BYtvEwnGg0JJmFTnR9oLbBGU+wK+a
+	 xY156N6D9h17b5ToXl4LyRbbcgpcclGaxzYH2/Ljf2xuIfcxw0I9M12fNj7nIftCVV2+R
+	 FDHqN+7QhXZzVyMtZqxYK2q2C35gVKUDHD/17ihZAS3VNJTy+YlRx7ltb35dWTa0ONplo
+	 o7IvFYfsCGbFiO1x72KO/h7sP0OiTpC4MWgAHGXQjh1XlaAZyqH/wMtHeBTUpprbY8g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rs6k3+Nk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMWLeuut;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6378A606A686;
-	Sat,  2 Jan 2027 00:37:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D126606A31F;
+	Sat,  2 Jan 2027 00:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rs6k3+Nk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMWLeuut
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798850253;
-	b=pqtwr77cIriMTg6Eg5jHDCI8lLNhhOjpDknpI9BRrlNgGGve3z6fqYKZxSkc8Qq9wzau
-	 Wdvo5TrJS0J7kqQDuMX4ROYeupFa+ZmEHoSVyHCbgmhYXDX2YXOYrNJhcLiZN8UvJ9IH9
-	 bIHB19BzMZmen2Bz+jsS9o2F59ZwGg2gw3v3o0/AMAvSUrArV3YilnKdMASYNhLcYUgjk
-	 CXZo0CcPouovmFDDZUkCgvMmjQV5Of8RISE5ibdArfZz+r+/b0ipN23qMrNcDW2ODhwKQ
-	 n6Uvfai5p9gYh+/j+SFAJtrwYAaCWVuky7uDNV/Z4VLU/9VJbcTRmmQ0EqC9/vAo8pg==
+	t=1798850252;
+	b=LUqe4UMcnmylxH3YcauMW/t1ErFfyi2+T3fLFK3cqWV42MQdeRaMyYIHfqjHPsHR7fnv
+	 vPFxsUeBIp6wA6JQGNYbvmuBbZPIVF9gdU0GPPez9cZvHjaRXmpG1E1OcOIMo6BsmcAB/
+	 5RUbsVKri5wMxCHFkRdjk+ZvaS+Js0xACuUOk8jrzYk0taDaNNuU4nbMjbIzaLJLelN1o
+	 sI+KQuGhvX6gVqNmAqc2RhnwUGewvH9g9ev2vyStkmu5Q3SqQl6QFKjg6WFF5G7APwnL/
+	 271/LP2kLCiXR+TR8UJvyMWnaOncoeqTkypdX4LAb15Zjj3BJoRhUPr6IoPez72NSXw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798850253;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7xDek4BPmvE4mfK5cjNJllui9r4gGHGgGGCn7BKQIQg=;
-	b=Ds0Zl0uLFRitAO/jsAa5UuzM6aSULO7rgCvPRu4B+SRY/GmK1keYaC2Hf9lmX9ZPrr8N
-	 UN2Ubag63xat8R/t2QdIB9xV75T7ShWne1LNDVr9HQ849OZfmKUbf4cNGfVD7YdnCjSw0
-	 yEmejxqzknejcu9rWEUCnJ1UGI3lcyxnW1G2zNLy8ypHj3TT4SUmAFzDq1Yi7o+Q7ECQw
-	 NY7YNofecHWb3lmiuHvRhx53MnLxMFEgDYSO4MNTHr0Pp1/ewCT3v8RoRBNmQbT7boxvz
-	 VciOJz09jHuD7m98WywEGPqZgV3TgLpACLZGKlGTgIoCpBpAbpqWkCApCtY+rf5Q+ng==
+	c=relaxed/relaxed; t=1798850252;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=IJKi9NoHKcWsHbOeMMJhWwNc5q5+ZS/zfKcPducyqDs=;
+	b=gZYbyP64Q9fBN4Iht79Q7t1nN0bwLN1vys/gEOOQuEfkHzi+sOT7BYEoAAx9VUkIkdec
+	 35ij7rxaNt6odw6IXZcfJWQ2qyXWp7jZiin0ulzk24K9Y2IxC+3cvwu/DVSlaJC1ElCqe
+	 C6mp9qVj8Cf4JwQ0r5YtIKd0FgRa5EUNXNkwNtoUjK9hi+8RvAR0MZG/zcZ4n2lbyLmq/
+	 Zuu0mjivdRMJOhFe2vEIvhQjcAmu4LVfuSl8UYd50NUb4DDfITnE4DHN/UWTn5epEXxke
+	 Jw9cPttXTXTKXhqmNeZ6qhPHPuHSLZhY/jiZ6P+GDY3oxbhK/ueppXKj4icG1+nNF3Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B4C071F000D0;
+	by smtp.kernel.org (Postfix) with ESMTPS id 318711F000CA;
 	Sat,  2 Jan 2027 00:37:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798850253;
-	bh=7xDek4BPmvE4mfK5cjNJllui9r4gGHGgGGCn7BKQIQg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Rs6k3+NkDQAIxq3d+TopxKwj15Vn1FVhsqPRnaIgxeoHigLKObOjU60WUDayOFRYS
-	 DgEiRDw2/tl233SblOxOeeJ6Ok2PnulY97Uq8OIaNMCPqqCSHucDLdKWl3fIwYUlPS
-	 dPWMBSpBhkJrIoKShFo0GoZjc7WdYCWs4EeNUxhftV6zwiY1SiWKG4SpAGpWyByBo0
-	 GhnoOuxeo/iJvPUxpXM4lmZxAceULRtBrmDEBxJ7k1Fak2DVjVrqyM7aNK3JSlJDo0
-	 Du4ncfIF9naOzptfB7bLKpUIDwOBjj4o2CST6U0WGteqsQLt9t/Gr3JyQyWCzzFrPU
-	 I+P9Q4QiiVtMw==
+	s=k20260515; t=1798850252;
+	bh=IJKi9NoHKcWsHbOeMMJhWwNc5q5+ZS/zfKcPducyqDs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=eMWLeuutJ4BBMtwqsluAzfm73sP0La0Bk3xVk6sU5qLDzQ3NXBN8a+zHSe+SmSfaX
+	 KvBCLTw7nlxIm/6q7C7rqAYHZawttEfe0Rm7onTTMJCOcZwyHZG7GD3lfPaKn+FfSp
+	 eLFD04sWm+/ufGa+bdRYOjoFykVDwUscWI+zfEbLk9MQ/LgKJ5ztgV7t9j4Mk7aN09
+	 IRnOutzS/m+vETOnRzO44Y3rpEqe8WQ6k6EAdM8qb/nWlAXZb5744vP60JASPfih6H
+	 fNDxdIAsHh+YnsKz/vUm2Sjk/X1W0qmhC7GTiY0RLcN3YmDCv9Flvtksb4ZWMBFOIy
+	 AxJJnq0Jbw/jA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3AD24593B6;
-	Sat,  2 Jan 2027 00:37:32 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7ED4F593AB;
+	Sat,  2 Jan 2027 00:37:31 +0000 (UTC)
 From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Sat, 02 Jan 2027 00:37:30 +0000
-Subject: [PATCH wireless 2/2] wifi: mac80211: include EHT in maximum AQL
- aggregation
+Subject: [PATCH wireless 0/2] wifi: mac80211: airtime estimate fixes
+Date: Sat, 02 Jan 2027 00:37:28 +0000
+Message-Id: <20270102-mac80211-airtime-fixes-v1-0-0889005a77f7@wizle.tech>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,9 +84,11 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-mac80211-airtime-fixes-v1-2-0889005a77f7@wizle.tech>
-References: <20270102-mac80211-airtime-fixes-v1-0-0889005a77f7@wizle.tech>
-In-Reply-To: <20270102-mac80211-airtime-fixes-v1-0-0889005a77f7@wizle.tech>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMhGOGsC/zWMwQrCMBBEf6Xs2YUkCq3+inhI4tau2FR2Uy2U/
+ ruJ4vHNzJsVlIRJ4dSsIPRi5SkVsLsG4uDTjZCvhcEZ1xprHI4+dsZZi54l80jY80KKrT/Q0UY
+ XOrOHIj+FvkVxz/BmoQepwuXX6BzuFHP9rdvglTCIT3Go0X+N/SSYaMmwbR+g7U0LqAAAAA==
+X-Change-ID: 20270102-mac80211-airtime-fixes-7a4e91c2b803
 To: Johannes Berg <johannes@sipsolutions.net>, 
  =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>, 
  Deren Wu <deren.wu@mediatek.com>, 
@@ -95,66 +97,56 @@ To: Johannes Berg <johannes@sipsolutions.net>,
 Cc: linux-wireless@vger.kernel.org, Felix Fietkau <nbd@nbd.name>, 
  stable@vger.kernel.org, Anatoliy Oleinikov <admin@wizle.tech>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798850250; l=1891;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798850250; l=1793;
  i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=5FtKs1ElryAjw69KwkQCfu4RQdIT/jECh7pTEXItaP8=;
- b=PK6oQDe8gFHkQnrWXunkOQ4MBjxJFTS+mRO0zzRd+eu2+4/MCV0f+F6LUCW1/JEpHTPXB89nZ
- 736iF8kuSkGC+15xzUCG8es1bLaZZhlwmD2JUQFiVAL8Uy0gs4X/LLY
+ bh=v2x0USWp+K1f/CBrgSUEN0uyQJL/L6T04g5Ea+RIZYU=;
+ b=q5itBQtLuyX2m6MLCiA89SeCKvPKHz3XZKB+14o2exXToH3Blz+gGqo9CT7DH1JBaanXzZMal
+ oJWWPZHVl4KCvr1JByrHagXbldwXMt4viQsCwNsvSi2wF/1+Ll8w21S
 X-Developer-Key: i=admin@wizle.tech; a=ed25519;
  pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
 X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
  auth_id=1720
 X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
 Reply-To: admin@wizle.tech
-Content-Transfer-Encoding: 7bit
 
-From: Anatoliy Oleinikov <admin@wizle.tech>
+Two small fixes for the airtime estimates in net/mac80211/airtime.c.
 
-ieee80211_rate_expected_tx_airtime() spreads the PHY overhead over an
-assumed number of aggregated frames. For the fastest rates, where the
-data of an average frame takes at most 20 us, it assumes 64 frames for
-HE but only 32 for HT and VHT. EHT was added to the rate tables, but not
-to this check, so it is handled like HT and VHT. EHT aggregates at least
-as much as HE, so this doubles the overhead per frame for no reason.
+Patch 1 rejects rates whose stream count, bandwidth or HE guard interval
+does not exist for their encoding. They select a group of another rate
+in airtime_mcs_groups and give a wrong estimate. It follows the recent
+fix for the EHT guard interval, commit 582edbdbc5d2 ("wifi: mac80211:
+reject invalid EHT guard intervals in airtime estimates").
 
-For a 1024 byte frame with 2 streams and a 0.8 us guard interval, this
-gives, in units of 1/1024 us:
+Patch 2 makes fast EHT rates use the same aggregation size as HE. They
+still use the smaller one of HT and VHT, which makes the estimate up to
+a third too high for the rates shown in the patch.
 
-                       data   overhead        total
-  HE  160 MHz MCS 11   3495        704         4199
-  EHT 160 MHz MCS 11   3495       1408 -> 704  4903 -> 4199
-  EHT 320 MHz MCS 13   1455       1408 -> 704  2863 -> 2159
+Julius Bairaktaris has a series for wireless-next that also changes this
+file [1]: it does the multiplications in 64 bits and passes on the ampdu
+argument of ieee80211_calc_expected_tx_airtime(). This series does not
+touch either of these.
 
-So the estimate for EHT is about 17% above HE at the same PHY rate, and
-about 33% too high for the 320 MHz rate. AQL then lets fewer frames into
-the hardware queues, and the expected throughput derived from this
-estimate is about 14% and 25% too low.
+Tested with a local KUnit suite covering all 13 invalid rate combinations
+(HT/VHT/HE oversized bandwidths, HE GI 3, and NSS 0 for VHT/HE/EHT) plus
+the EHT 160 MHz and 320 MHz aggregation estimates on arm64 QEMU: all 15
+cases fail on wireless/for-next (f6d1bb828be5) and all 15 pass with both
+patches applied (alongside all 89 existing mac80211 KUnit tests, 104/104).
 
-Use the same aggregation size for EHT as for HE.
+[1] https://lore.kernel.org/linux-wireless/20261222221535.3685834-1-julius@bairaktaris.de/
 
-Fixes: 3702a33216e6 ("wifi: mac80211: introduce EHT rate support in AQL airtime")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 ---
- net/mac80211/airtime.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Anatoliy Oleinikov (2):
+      wifi: mac80211: validate NSS, bandwidth and HE GI in ieee80211_get_rate_duration()
+      wifi: mac80211: include EHT in maximum AQL aggregation
 
-diff --git a/net/mac80211/airtime.c b/net/mac80211/airtime.c
-index fb3cabbcff77f..595f125e5d116 100644
---- a/net/mac80211/airtime.c
-+++ b/net/mac80211/airtime.c
-@@ -817,7 +817,8 @@ u32 ieee80211_rate_expected_tx_airtime(struct ieee80211_hw *hw,
- 		agg_shift = 3;
- 	else if (duration > 70 * 1024) /* <= VHT20 MCS5 2S */
- 		agg_shift = 4;
--	else if (stat.encoding != RX_ENC_HE ||
-+	else if ((stat.encoding != RX_ENC_HE &&
-+		  stat.encoding != RX_ENC_EHT) ||
- 		 duration > 20 * 1024) /* <= HE40 MCS6 2S */
- 		agg_shift = 5;
- 	else
+ net/mac80211/airtime.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+---
+base-commit: f6d1bb828be5f391126146200bc99f4b4ad0fee3
+change-id: 20270102-mac80211-airtime-fixes-7a4e91c2b803
 
--- 
-2.47.3
+Best regards,
+--  
+Anatoliy Oleinikov <admin@wizle.tech>
 
 
