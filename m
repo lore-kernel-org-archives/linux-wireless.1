@@ -1,59 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.86.168
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890159;
-	b=QfmyLadIN9h5HtxQjyxK4jhcZ51DyC1H90qcILFl+RUye0KxHSYNBkPcyItY8BE8rjw/
-	 Mrw8pL+qdMYH5i3PJ6Hz+Mg1TZIM0+4fo6M6mDB4pxH9vyvHl/XaEhqWgojq3BVxuURDV
-	 rrTNbNf3hnFGpZgEC/pAack2WOcj0U9mx4CBB2V6xbxMPPjT/1+5ebKlFD+QeRK8Qkjdm
-	 VBTbbksHnVOM/odxbbdTxZb85JXxZoxnLYTrzo6qrVUmA/mHNb+l7bN7GwqVhY54Np+eV
-	 1/DGCukKsFDmGfE/eskKVbgPDFUTzQkqnu61/adKhyTi/AmMDWY0yYm2BVInc6hLVQw==
+	t=1798899833;
+	b=aFgMGMMWVwNzWXkTb2L63CbY5y6jVnoiTGSJ11Mg417VJq3kDgQatohwHsVovko9dOqW
+	 L7nhi1E4S4sKbgaMhxGf/JZP9RgjNeoVBWNEOVqkXfVZXqNdKZysjmtyUMJgmBkJfNsAj
+	 iUWgoLz1KRH44oJfAURNHJiSFKQ5eu5g7FjdXBavOucnTxFe7tZpMDxAFKIsnkuYGvpxc
+	 20cwpgGmAiIPGr4VCW1KzZjthnTvCHWffUUch8Sel/7xjUzyCMAwXiF2Xz6o8UENFXHlx
+	 2R0rHIFG33u1jT016HBln0AsgzWMq3xWXMWEt7MvTeirAfEZteTfL0JWval14CNVsnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890159;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Content-Type:
-	 Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer:
-	 X-Last-TLS-Session-Version:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track;
-	bh=aeIOnsdQ2ZgHMH5C6V5seZP2VO+RCtI8u4XmwOR/ehg=;
-	b=v31KTbXY1fUcVvwl/WZEQ1QuP8/BR46TNA1dXAAzlhOSDLvIMaPa7lP6rT/a3vGRYjAC
-	 rZhhtpeaW3Z5dTuIThhgGODFc0kf0KSYHHHJOk9F20blNSM7Dn8tpXUYZSz2mHIAE+nxe
-	 1zWV9uhQlTY58rK/t+5Oxu7xH37F3XLbVaxX+PWz2xicCUx32EcYGreZ0LKDdB1QT+9br
-	 arNzzUqU3zZ9VqsSJA0vKU1hmPlyni1yu4kr62w45QMf4a4awYDjRvt5xzHwj0TGi9Azx
-	 LqC/AfLetwWu34W1SVJAgsaafwi0tw708oEuQ3ZvoUpb9Gu1+WYgKSRmwSSvvWqZMFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798899833;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9WenqXgiZYc44ENpomlQrxz9UHfZ9qiPHpc9pK0jjwE=;
+	b=CRae3rjDOiaHWVM6bkxo53AOny+y+EnOwXBYZv4sxrvZMFNrBq670x9TNCgakhgA0wZr
+	 tKdx+LYDTFbRfePB4+49Xj2NLGW8uTrmM0QlWeKJHDPovxm8LzaD5RoeI16kzGjhEh+6r
+	 WaNRPofZcnDM9ofITTt8jQhWQ7k+ht2Zj1qaz5s43vHqlvjEZo1cSbbvheRh4nS1GONf3
+	 86e0etwYvACmB+J47ZEfJb3vvDQ42FJymAhtIvWDL6oG5ep34ewAbwUmDaJkWTi9mPeek
+	 V5qfXHW7vBL8AhtT83SnoUk7EgWQbl0D3IhA0fKzqFoouP5uluh9+AKYOdleh1UxiQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=domov.de;
-	spf=pass smtp.mailfrom=em697561.domov.de;
-	dkim=pass header.d=domov.de header.i=@domov.de header.a=rsa-sha256 header.s=s697561 header.b=Ubm1SxIB;
-	arc=none smtp.remote-ip=158.120.86.168
-Received: from e3i680.smtp2go.com (e3i680.smtp2go.com [158.120.86.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Oh/jY7+J";
+	arc=none smtp.remote-ip=74.125.227.130
+Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A85606A31F
-	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 11:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08A85606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=domov.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em697561.domov.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B546606A683
+	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 14:23:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B546606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=domov.de header.i=@domov.de header.a=rsa-sha256 header.s=s697561 header.b=Ubm1SxIB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=domov.de;
- i=@domov.de; q=dns/txt; s=s697561; t=1798890150; h=from : subject : to
- : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=aeIOnsdQ2ZgHMH5C6V5seZP2VO+RCtI8u4XmwOR/ehg=;
- b=Ubm1SxIBoTiRDG2oc8p9okzQb/KmbL/lEkYyUso7rf2wC2d2sVQ8WkwXBN4FZVE/wkMyx
- QuDhSk9BMv/1Gn7cXlsJYacMozyfOYfYs2U0NZAlQ/kTe4MEZ5JtO7uV9tdkLx7q69cr3hn
- rwBmirRzThqBjjaJkF7v/CnL7Eq/8H8gV0GqH2k49QKwjqKt3KziLjDX2TVeSRJJRiRJ3ON
- 1S50xi4xZs0mpPkSg8icvIWXHRgF5G2vz2x6jqvjXuz7AZbdj+MUhvkLeXAkIvl3O6IW/xh
- vonDh/G9qe4gRtYjuSr4gfow4WzvZmk6fGA7jK+bHXzBE4re7bklO5/Qd/5g==
-Received: from [10.240.241.197] (helo=mail.domov.de)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.3)
-	(envelope-from <ath11k@domov.de>)
-	id 1xjxVD-AIkwcC8oxA1-XS7G;
-	Sat, 02 Jan 2027 11:42:28 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 88F9343FD1;
-	Sat, 02 Jan 2027 12:42:24 +0100 (CET)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oh/jY7+J
+Received: by mail-pj2-f2.google.com with SMTP id 98e67ed59e1d1-3b9c179030aso608366a91.1
+        for <linux-wireless@vger.kernel.org>; Sat, 02 Jan 2027 06:23:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798899832; x=1799504632; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9WenqXgiZYc44ENpomlQrxz9UHfZ9qiPHpc9pK0jjwE=;
+        b=Oh/jY7+JBYSd3jVI7fdWgaPwu5AXiuW1YtCX3M6GtN2cNIQ/t+OGUkW+uK3bmHmZ+4
+         piRnnNEiachGu8A+0MLIFIw9N3lPShzN+T4PayCWw6HjvqsctWfJIX57ITJVwuGgEv35
+         6o5YTrA2+DXGKuE3RbSDosHZGfz/hEbXbOh1RLnP5qBLaEsC0pNyLnsAO0XQUiMSpudW
+         4grxXkDjE7Gz+cmfR6Q9X80fN3ol/NE8ew0shp2mWhK6sNHLrwPb9sulBSGNdsUUSsxO
+         1Prlia8uwLXg+AhDe8Zz04ZyqlAyr0NKJxpUz8rccn/zccjaLJjpYauoTTi8j5jgMr0d
+         nD6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798899832; x=1799504632;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9WenqXgiZYc44ENpomlQrxz9UHfZ9qiPHpc9pK0jjwE=;
+        b=enCN8mquSb8aSWb6QvUPA9tv/cEQT7NqFEy83qqzMrsqlxZTTBRFJ5CFChnU1dtjQA
+         wOgLlc88/VnR1jkyYXJh76dy8a264OWFspXJeWqq1cvWA+iRBVR+wBcIRZuZbWWt/UZ9
+         spbSJznoYYHSHhVYszlxcBoZ7mIsQyptV3YURcJVoEN8UIUfQm4g4VXQyKpand1r7cmx
+         N7FzswockoyTMp93voAnV+KcLbNQcbN6ClhoOZmsq++TddHrWwSR948Yhb7qJriULVxS
+         FrHTX08vQa647qhqrsHn2ffkGWn8RUwsdvLOqWbkCPGoXShFfqIYLLL2zZpjqf7oSI92
+         ZXtA==
+X-Forwarded-Encrypted: i=1; AL+hErFBoVsOXvxHHAUwRYzY37cs4OoIEkW1fBSFoB3NeRd+mjBES3OexJlMU5woPhudOHR3MT8KbPCRhbBEU4I+NA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4G8ZzJfEUt+IrwxFTiNWSHuicuI5oSG2fB7ykfI92trbs80gs
+	stMskvWCo/jDlpZ52SRWpDAZHQeOJ6f8eVXKjUkDqKmZQLq5vlKLUHSv
+X-Gm-Gg: AZFdTZcpmQ6ipdN0hfcWxNhq182uN/ThbMfh8Ymh4cBhfH38CEIv9PkDQ8WlfN2U9oi
+	/XIp5z/G1MVCoWlDe7Rlb0roLo1ATgvd67y7CNknpAUxULDIRHeDuMNZc+DkvmGZ87HcNjQ4TH1
+	ImyNARlMSU/Vs3bjWLixq4vAxwHMWvdvQm/ofInY1AT742zrq6CrQsQRzOY8tlN1FoTLYcV7dLE
+	oIJd89NkWLWWnxdJc1Wa74zWx2U+UHyQ6Vd9B0Rt+L8AalZ8BYlhDXQoEBWPcpcdx3gvzxPfLoA
+	Y6iHbldpUqY9iU+0DQwMyKRQZ+jD6ynZAS0rbBzcKhcVXcC80H+1XDHZ5kVm0Qd/ekPiXBpqFi6
+	6ATEBikw7C1iC8mWYDzjAM5hRPV20TfWtue1mR52wN1JjiUVJrIPnOuKUk1TpHW84zrZ8rdxH2e
+	KbB/vqvALCowHPXRC4iF+xjIOlVB3AZo35AlzJKlsSArIYchQfQ/wD+s8HBmbvxssxumnR8BJnV
+	mMn5JLpCqYciG/FeK+viKFMx/H9/gtc5XSq32fqBQ98/WhQyOkjzsNDHkolIQ3O0YXnLXf7Ci6K
+	ymCWTXVA8+C0vOC1IRYclks+Apl2m6VqqmR9D4yT4GAdcH7dpeFcVumENdRE2hWDrGH8WmnlF6u
+	a48hT
+X-Received: by 2002:a17:90b:3e82:b0:3a0:d82b:237b with SMTP id 98e67ed59e1d1-3bbbb4ba86fmr17393373a91.25.1798899831557;
+        Sat, 02 Jan 2027 06:23:51 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm65587905a91.3.2027.01.02.06.23.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 06:23:51 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: briannorris@chromium.org
+Cc: francesco@dolcini.it,
+	kees@kernel.org,
+	festevam@nabladev.com,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: mwifiex: ignore responses with detached output buffers
+Date: Sat,  2 Jan 2027 22:23:39 +0800
+Message-Id: <20270102142339.14970-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -62,120 +100,295 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: Re: ath11k: 802.11s peer stuck at 1 MPDU per PPDU until DELBA 
- (IPQ8074, WLAN.HK.2.9.0.1-02146)
-From: Andreas Ufert <ath11k@domov.de>
-In-Reply-To: <C98FFCD8-EEAE-4355-BF18-0FE86D3D623A@domov.de>
-Date: Sat, 2 Jan 2027 12:42:10 +0100
-Cc: linux-wireless@vger.kernel.org,
- fmaurer@disroot.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <1683C32B-8386-49BC-AAB5-05FD3FC643BD@domov.de>
-References: <47133D6D-8DEF-42DB-A432-095B8DDF0974@domov.de>
- <C98FFCD8-EEAE-4355-BF18-0FE86D3D623A@domov.de>
-To: ath11k@lists.infradead.org
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
-X-Last-TLS-Session-Version: TLSv1.2
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 697561m:697561a_MogmP:697561sOu6w9NKWM
-X-smtpcorp-track: zr-w-Pfin3EQ.umzLKZJRL6Hp.x4qJbwUslAE
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hello,
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-a follow-up to my mails of 11 and 13 November. I now know why the
-link stays slow, and have a mac80211 change that repairs it. What
-makes the sender lose its block ack session in the first place is
-still open, and looks like a firmware question.
+Interrupted synchronous commands detach their caller-owned output
+buffer while the firmware command is still outstanding. The remaining
+response handlers must tolerate a NULL output when the reply arrives.
 
-As before, I am not a wireless developer and relied heavily on an AI
-assistant (Claude) for the analysis and this mail. Please correct
-what does not make sense.
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: ef06882c7d8a ("wifi: mwifiex: Detach sync cmd buffer on interrupted wait")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+---
+Validated on Linux 7.4.0-rc7 at commit
+9e74372f2d5d53703018ea93805f0f3315399193 in a QEMU 10.0.3 TCG x86_64
+guest (q35, 1 GiB RAM, two vCPUs, no disk, network device, or host
+share). The kernel is an x86_64 defconfig-derived build with MWIFIEX=y,
+CFG80211=y, MODULES=y, KPROBES=y and KALLSYMS_ALL=y; KASAN/KCSAN/KMSAN
+and lockdep were not enabled. 
 
-Setup as before: three Linksys MX4200 (IPQ8074, firmware
-WLAN.HK.2.9.0.1-02146), OpenWrt 25.12.6, backports-6.18.55, 802.11s
-with SAE, channel 100, HE80. R is the router, A and B are the APs.
+A test-only external module resolves the real compiled
+mwifiex_wait_queue_complete() and mwifiex_process_sta_cmdresp() symbols
+and calls them with initialized adapter, private, command-node and
+response objects. A kthread enters the real interruptible
+firmware-response wait; SIGUSR1 makes that function return -ERESTARTSYS.
+The real wait path clears the wait flag and detaches cmd.data_buf, so
+data_buf is NULL before the same kthread calls the real response
+dispatcher with a successful response.
 
-Why it stays slow
------------------
-- The sender loses its TX BA session for one TID. The receiver still
-  has the RX session.
-- With the next traffic on that TID the sender's firmware sends a new
-  ADDBA request. The dialog token is 1 in every RX session I recorded.
-- mac80211 on the receiver takes the same token as an update of the
-  running session. ath11k sets SUPPORTS_REORDERING_BUFFER, so there
-  is no tid_rx to compare the timeout with, and the request is always
-  declined.
-- The TID stays at about one MPDU per PPDU until the receiver tears
-  down its session. That is why the DELBA cured it.
+Three response paths were exercised separately. For GET channel info,
+cmdresp_no=0x023f (HostCmd_CMD_STA_CONFIGURE) with an in-range zeroed
+channel-band TLV; for robust coexistence, cmdresp_no=0x00e0 with action
+GET and a timeshare TLV; for host-sleep wakeup reason, cmdresp_no=0x0116
+with a nonzero reason. Every run confirmed that the real wait returned
+-512 with data_buf NULL before invoking the actual dispatcher.
 
-Florian Maurer described the same receiver behaviour on 31 December,
-there after a firmware restart of the sender [1]. I found no firmware
-restart in my logs, and the peer links stayed up. So it also happens
-in normal operation.
+Baseline results: 15/15 fresh boots for each of the three paths
+produced a native kernel NULL pointer dereference at address 0. Channel
+info faulted with a supervisor write at
+mwifiex_process_sta_cmdresp+0x115b (inlined channel-band copy); robust
+coexistence at mwifiex_process_sta_cmdresp+0xb83 (inlined is_timeshare
+write); wakeup reason at mwifiex_ret_wakeup_reason+0x8. Each showed
+Oops 0002, CR2=0, and no response-dispatch return.
 
-With a local patch the receiver stops the old session without a DELBA
-and starts a new one when the token repeats. It does the same as [1],
-but only for SUPPORTS_REORDERING_BUFFER. I have seen the objections
-to [1] and do not propose mine for merging. iperf3 on the affected
-TID, before any DELBA was sent:
+With the patch, 30/30 fresh boots for each of the three paths
+completed the actual dispatcher with return 0 after the same interrupted
+wait and NULL data_buf, with no BUG, oops, or dispatcher timeout. The
+kernel rebuilt from this exact email was also run 30/30 times across
+the same three paths with the same result. The third handler's guard
+covers a NULL output at the dispatcher boundary.
 
-              links   Mbit/s                  MPDU/PPDU
-  unpatched      76   18-54 (median 29)       about 1-2
-  patched        14   369-694                 15-27
+ drivers/net/wireless/marvell/mwifiex/cmdevt.c    | 3 +++
+ drivers/net/wireless/marvell/mwifiex/sta_cmdresp.c | 6 ++++++
+ 2 files changed, 9 insertions(+)
 
-I have not tested whether accepting the unchanged request without a
-restart would be enough here.
+diff --git a/drivers/net/wireless/marvell/mwifiex/sta_cmdresp.c b/drivers/net/wireless/marvell/mwifiex/sta_cmdresp.c
+--- a/drivers/net/wireless/marvell/mwifiex/sta_cmdresp.c
++++ b/drivers/net/wireless/marvell/mwifiex/sta_cmdresp.c
+@@ -1024,6 +1024,9 @@
+ 	u16 action = le16_to_cpu(coex->action);
+ 	u32 mode;
+ 
++	if (!is_timeshare)
++		return 0;
++
+ 	coex_tlv = (struct mwifiex_ie_types_robust_coex
+ 		    *)((u8 *)coex + sizeof(struct host_cmd_ds_robust_coex));
+ 	if (action == HostCmd_ACT_GEN_GET) {
+@@ -1193,6 +1196,9 @@
+ {
+ 	struct host_cmd_ds_sta_configure *sta_cfg_cmd = &resp->params.sta_cfg;
+ 	struct host_cmd_tlv_channel_band *tlv_band_channel;
++
++	if (!channel_band)
++		return 0;
+ 
+ 	tlv_band_channel =
+ 	(struct host_cmd_tlv_channel_band *)sta_cfg_cmd->tlv_buffer;
+diff --git a/drivers/net/wireless/marvell/mwifiex/cmdevt.c b/drivers/net/wireless/marvell/mwifiex/cmdevt.c
+--- a/drivers/net/wireless/marvell/mwifiex/cmdevt.c
++++ b/drivers/net/wireless/marvell/mwifiex/cmdevt.c
+@@ -1702,6 +1702,9 @@
+ 			      struct host_cmd_ds_command *resp,
+ 			      struct host_cmd_ds_wakeup_reason *wakeup_reason)
+ {
++	if (!wakeup_reason)
++		return 0;
++
+ 	wakeup_reason->wakeup_reason =
+ 		resp->params.hs_wakeup_reason.wakeup_reason;
+ 
 
-How the session gets lost
--------------------------
-47 events between 13 November and 2 January, on all three receivers
-and on TIDs 0, 1, 3, 4, 6 and 7:
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.43.0
 
-- In 43 of them both other nodes lost the session for the same TID
-  towards the same receiver together. In the last three events I read
-  tid_flags every 5 s, and both senders changed within about 5 s.
-- Traffic on the TID is not needed. In several events the senders had
-  sent nothing on it for hours.
-- I found no link to load, time of day, uptime or client events.
-- I could not find a DELBA. A fourth device (QCA9984, monitor mode)
-  recorded channel 100 during the last four events. It picked up the
-  DELBAs I triggered as a test, but none at the onset. In two events
-  the sequence numbers of the management frames from the receiver to
-  both senders continue without a gap across the onset. It cannot
-  decode most HE data frames.
 
-On the sender, tid_flags go from 0x101400c to 0x1014800, the same
-value as after a DELBA from the receiver.
+===== mwifiex_null_probe.c =====
 
-Questions, mainly for the firmware side
----------------------------------------
-1. What can make the firmware drop a TX BA session on an idle TID, for
-   two senders towards the same receiver at nearly the same time?
-2. Could the firmware send a DELBA when it drops a session, or use a
-   new dialog token for the next request? Either should let the
-   receiver recover without a change in mac80211.
-3. Can the firmware debug log (fw_dbglog_config) show the reason on
-   IPQ8074, and how would I read it?
+#define pr_fmt(fmt) "MWIFIEX_NULL_PROBE: " fmt
 
-If you see the same symptom: on the receiver,
+#include <linux/completion.h>
+#include <linux/err.h>
+#include <linux/kernel.h>
+#include <linux/kprobes.h>
+#include <linux/kthread.h>
+#include <linux/module.h>
+#include <linux/sched.h>
+#include <linux/sched/signal.h>
+#include <linux/slab.h>
+#include <linux/string.h>
+#include <linux/types.h>
+#include <linux/wait.h>
 
-  echo "rx stop <tid>" > /sys/kernel/debug/ieee80211/phyX/\
-netdev:<mesh-if>/stations/<sender>/agg_status
+#include "main.h"
 
-restores the speed at once, until the next event.
+static char *mode = "chan";
+module_param(mode, charp, 0444);
+MODULE_PARM_DESC(mode, "chan (default), coex, or wakeup");
 
-Correction to my first mail: the 11 Nov occurrence started between
-13:17 and 14:17 CET, not between 12:17 and 13:17. The probe times
-were in UTC. The flat 31-32 Mbit/s at 12:42 is an hourly transfer
-that runs at that rate on a healthy link too.
+struct probe_fixture {
+	struct mwifiex_adapter *adapter;
+	struct mwifiex_private priv;
+	struct cmd_ctrl_node cmd;
+	struct host_cmd_ds_command *resp;
+	void *caller_buffer;
+	struct task_struct *thread;
+	struct completion ready;
+	struct completion done;
+	int wait_ret;
+	int resp_ret;
+	bool wait_enabled_seen;
+	bool detached;
+	u16 cmdresp_no;
+};
 
-The recordings, firmware counters and the patch are available on
-request.
+typedef int (*wait_complete_fn)(struct mwifiex_adapter *, struct cmd_ctrl_node *);
+typedef int (*sta_cmdresp_fn)(struct mwifiex_private *, u16, struct host_cmd_ds_command *);
 
-[1] =
-https://lore.kernel.org/linux-wireless/20261231115241.1862098-1-fmaurer@di=
-sroot.org/
+static wait_complete_fn real_wait_complete;
+static sta_cmdresp_fn real_process_sta_cmdresp;
 
-Thanks,
-Andreas Ufert=
+static unsigned long resolve_symbol(const char *name)
+{
+	struct kprobe kp = { .symbol_name = name };
+	unsigned long addr;
+
+	if (register_kprobe(&kp))
+		return 0;
+	addr = (unsigned long)kp.addr;
+	unregister_kprobe(&kp);
+	return addr;
+}
+
+static int fixture_worker(void *opaque)
+{
+	struct probe_fixture *fx = opaque;
+
+	allow_signal(SIGUSR1);
+	pr_info("THREAD_ENTER pid=%d comm=%s mode=%s cmdresp_no=0x%x\n",
+		current->pid, current->comm, mode, fx->cmdresp_no);
+	WRITE_ONCE(fx->thread, current);
+	complete(&fx->ready);
+
+	fx->wait_ret = real_wait_complete(fx->adapter, &fx->cmd);
+	fx->wait_enabled_seen = !READ_ONCE(fx->cmd.wait_q_enabled);
+	fx->detached = !READ_ONCE(fx->cmd.data_buf);
+	pr_info("WAIT_RETURN status=%d data_buf_is_null=%d wait_flag_cleared=%d condition=%u\n",
+		fx->wait_ret, fx->detached, fx->wait_enabled_seen,
+		READ_ONCE(fx->cmd.cmd_wait_q_woken));
+	pr_info("BEFORE_ACTUAL_RESPONSE_DISPATCH cmdresp_no=0x%x data_buf=%px\n",
+		fx->cmdresp_no, READ_ONCE(fx->cmd.data_buf));
+
+	fx->resp_ret = real_process_sta_cmdresp(&fx->priv, fx->cmdresp_no,
+						fx->resp);
+	pr_info("ACTUAL_RESPONSE_DISPATCH_RETURNED ret=%d survived=1\n",
+		fx->resp_ret);
+	complete(&fx->done);
+	return 0;
+}
+
+static int __init probe_init(void)
+{
+	struct probe_fixture *fx;
+	unsigned long wait_addr, resp_addr;
+	unsigned long left;
+	bool enabled;
+	int rc = -ENOMEM;
+
+	wait_addr = resolve_symbol("mwifiex_wait_queue_complete");
+	resp_addr = resolve_symbol("mwifiex_process_sta_cmdresp");
+	pr_info("SYMBOLS wait_complete=%px process_sta_cmdresp=%px mode=%s\n",
+		(void *)wait_addr, (void *)resp_addr, mode);
+	if (!wait_addr || !resp_addr)
+		return -ENOENT;
+	real_wait_complete = (wait_complete_fn)wait_addr;
+	real_process_sta_cmdresp = (sta_cmdresp_fn)resp_addr;
+
+	fx = kzalloc(sizeof(*fx), GFP_KERNEL);
+	if (!fx)
+		return rc;
+	fx->adapter = kzalloc(sizeof(*fx->adapter), GFP_KERNEL);
+	fx->caller_buffer = kzalloc(4096, GFP_KERNEL);
+	fx->resp = kzalloc(4096, GFP_KERNEL);
+	if (!fx->adapter || !fx->caller_buffer || !fx->resp)
+		goto out_free;
+
+	/* Minimal initialized adapter state touched by the real wait path. */
+	init_waitqueue_head(&fx->adapter->cmd_wait_q.wait);
+	fx->adapter->cmd_wait_q.status = 0;
+	spin_lock_init(&fx->adapter->mwifiex_cmd_lock);
+	spin_lock_init(&fx->adapter->cmd_pending_q_lock);
+	INIT_LIST_HEAD(&fx->adapter->cmd_pending_q);
+	spin_lock_init(&fx->adapter->scan_pending_q_lock);
+	INIT_LIST_HEAD(&fx->adapter->scan_pending_q);
+	spin_lock_init(&fx->adapter->cmd_free_q_lock);
+	INIT_LIST_HEAD(&fx->adapter->cmd_free_q);
+	fx->adapter->scan_processing = 0;
+
+	fx->resp->result = cpu_to_le16(HostCmd_RESULT_OK);
+	if (!strcmp(mode, "coex")) {
+		struct mwifiex_ie_types_robust_coex *tlv;
+
+		fx->cmdresp_no = HostCmd_CMD_ROBUST_COEX;
+		fx->resp->params.coex.action = cpu_to_le16(HostCmd_ACT_GEN_GET);
+		tlv = (struct mwifiex_ie_types_robust_coex *)
+			((u8 *)&fx->resp->params.coex +
+			 sizeof(struct host_cmd_ds_robust_coex));
+		tlv->mode = cpu_to_le32(MWIFIEX_COEX_MODE_TIMESHARE);
+	} else if (!strcmp(mode, "wakeup")) {
+		fx->cmdresp_no = HostCmd_CMD_HS_WAKEUP_REASON;
+		fx->resp->params.hs_wakeup_reason.wakeup_reason =
+			cpu_to_le16(0x1234);
+	} else {
+		fx->cmdresp_no = HostCmd_CMD_STA_CONFIGURE;
+		/* Zeroed in-range TLV bytes make a valid channel-band response. */
+	}
+	enabled = true;
+	fx->cmd.wait_q_enabled = enabled;
+	fx->cmd.condition = &fx->cmd.cmd_wait_q_woken;
+	fx->cmd.cmd_wait_q_woken = false;
+	fx->cmd.data_buf = fx->caller_buffer;
+	fx->cmd.cmd_no = fx->cmdresp_no;
+	fx->adapter->curr_cmd = &fx->cmd;
+	fx->priv.adapter = fx->adapter;
+	init_completion(&fx->ready);
+	init_completion(&fx->done);
+
+	pr_info("FIXTURE mode=%s cmdresp_no=0x%x caller_buffer=%px initial_data_buf=%px\n",
+		mode, fx->cmdresp_no, fx->caller_buffer, fx->cmd.data_buf);
+	fx->thread = kthread_run(fixture_worker, fx, "mwifiex-null-probe");
+	if (IS_ERR(fx->thread)) {
+		rc = PTR_ERR(fx->thread);
+		goto out_free;
+	}
+	wait_for_completion(&fx->ready);
+	/* Let the interruptible kthread enter the real firmware-response wait. */
+	msleep(100);
+	rc = send_sig(SIGUSR1, fx->thread, 0);
+	pr_info("INTERRUPT_REQUESTED signal=SIGUSR1 send_rc=%d target_pid=%d\n",
+		rc, fx->thread->pid);
+	left = wait_for_completion_timeout(&fx->done, 2 * HZ);
+	if (!left) {
+		pr_info("RESULT=RESPONSE_DISPATCH_DID_NOT_RETURN (expected for NULL dereference in baseline)\n");
+		return 0;
+	}
+	pr_info("RESPONSE_COMPLETED wait_status=%d detached_by_wait=%d dispatch_ret=%d\n",
+		fx->wait_ret, fx->detached, fx->resp_ret);
+	kthread_stop(fx->thread);
+	if (fx->wait_ret < 0 && fx->detached && fx->resp_ret == 0) {
+		pr_info("RESULT=SURVIVED_INTERRUPTED_WAIT_AND_NULL_OUTPUT mode=%s\n", mode);
+	} else {
+		pr_info("RESULT=UNEXPECTED wait=%d detached=%d ret=%d\n",
+			fx->wait_ret, fx->detached, fx->resp_ret);
+	}
+	/* Fixture storage intentionally remains allocated while the module is live. */
+	return 0;
+
+out_free:
+	if (fx) {
+		kfree(fx->resp);
+		kfree(fx->caller_buffer);
+		kfree(fx->adapter);
+		kfree(fx);
+	}
+	return rc;
+}
+
+module_init(probe_init);
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Test-only mwifiex interrupted-wait NULL output response fixture");
