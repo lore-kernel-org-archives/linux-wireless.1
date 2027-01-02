@@ -1,59 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798911433;
-	b=pmXw6z1nrcfJH10LUNMe0Azq72ttvlKC/UJMsrkUgExKZHraoLDeM1VHdAKb05wWb+Mb
-	 altM64rlRv7d86peq6srj/K18c0Pk7v936oGUA+XF5LY9HuU3oP42nbsuu0CR/fx8Bf2o
-	 59CJ5LyIMGtuuBenOj367GzgcrNmgrrPQ7mYJM7nyYofZdKuse6GPfqDzPFzgsIRBbd13
-	 ouPZMCbcqtwtxG4plOmRV1K/Qr2wYGZBMFzQgje4vJ5jpsexoVSrFs+U5qCMO5uc8Ahcx
-	 mW5ySDkIpgajltqSFxUm4FjBIhtoidTLprGTNtWbQRMG0UI0w8Qre82xJkRHCtWDOCA==
+	t=1798911512;
+	b=Nyy/YAUu6+oei6djwVvvq0R05eqgKoqmKMpZo2JRymybQbYz3g10PFbthYEbNhEUKRCb
+	 iC+Xr4oxXhho9dK9rxv1i54cTTjknuj+O63AIbEKSNBiJILs51DiyLB1kjXxT0rHFAndm
+	 x6fVBl4D3/5F1NS0cJBRdHwnUw/SfmEjk/Y+6zJWnga4yB+WFuCa0T8dJLSD4F5GgoLlp
+	 nWZLwcGTwqCLGBj4EfDDlDKsiiG6JaHhOrGLzVLua3whr9OIDvcjsEk7s6sh8fR5KwQPv
+	 1v8onhhdXSh9/JvTbvbg4QoSXJMR75lWBftQs4K3OWdksRNZxll6iRD+oZP9PRFRFZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798911433;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=k78Il5KdSGZ72iWUVdYBLhHcK2BH2/9AItx0BwQigtI=;
-	b=VjdFKBYunU5u59TzNfkYV22b7Zx2mlE0eirc+mu/SnSKeYkHAEnzwmaSgmaIhz4Rtt0N
-	 2Rho7DSuHnq4a1HHnGjRekk0YwcRprosD2sqNK+eXJvjyns4F+trwRUHkZmPcEbLBgj8g
-	 wREzIic82vvb8f4+a3+rHYRpBk4J6MrSoF3Y+5ifWxDzijpTC/jNSW9s/mVJkbfZ3RsEt
-	 3iO3eSBvqiRi6dAPsTP6HT684zxytWRuhHYM5kbYjR9kd0mbTci62Fuf62rgWmGnTPOhG
-	 wv+fVDtn8j2dj/2hmhJmAFApQLqp5omKQE4IqYWZcKzX11lOBiUtKfb+kXQu8ZjaXIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798911512;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=59o0OrAmlIzuR/7LIaTYWG6+8F9W8zK6SogHamhPoWU=;
+	b=HEJZKsc/OOm8XaDqDTu2YmOGyXW8MPyJi/SaFbnRj6RSEJjY2TflfQXO6VWT+JN86ZSU
+	 9o7S5WqKnyhC/RuFHLcT9WclDKS6nHhvGeTMVSNu5Cg7x1v+YieLpvLHI/MsWNgh6U3IE
+	 jgRgrW4Xqj+BgQoMqHyi+ygOjQ7bTbB4VjCclGoAflDRg+XiZssdJzdP8IShR4qsOTqts
+	 r4CzWEaLF50Y3vtahxOeGZrPgvieQWyIHQ+vKXYfqmRXZ3LdMcBqXtE3G+fBq4xYEwGSp
+	 Avp2iLA/cd+FCzr7xBpsrjLbkhdngmQisHO8Un8/j7Ur3+bICBs2jbMBYdIgzwX3a6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=TBfRrFFQ;
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBAE3606A68D;
-	Sat,  2 Jan 2027 17:37:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBAE3606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zi+K+40/";
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD46606A31F
+	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 17:38:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CD46606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=TBfRrFFQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zi+K+40/
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efce28383aso5898760f8f.1
+        for <linux-wireless@vger.kernel.org>; Sat, 02 Jan 2027 09:38:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=k78Il5KdSGZ72iWUVdYBLhHcK2BH2/9AIt
-	x0BwQigtI=; b=TBfRrFFQcftAQctvoIunJDEm/0wnnQNj4xaXDOMc0BF9g5wQMc
-	rmr6aRA0XhC/aUYB+dOxGWrq5I6yb5Mq70fCwm4GIUkNV0G4bDwKW9I/CNGh7Sgc
-	9eqF7jkDSul8N26Vtkegm6heVwhanqxncvsZZqRv1/3Z9+55/3L6CUiIk=
-Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web4 (Coremail) with UTF8SMTPA id ywQGZQCndjrBNTlrmwlXAA--.60064S2;
-	Sun, 03 Jan 2027 01:37:05 +0800 (CST)
-From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>,
-	Manikanta Pubbisetty <manikanta.pubbisetty@oss.qualcomm.com>,
-	Karthikeyan Kathirvel <karthikeyan.kathirvel@oss.qualcomm.com>,
-	linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] wifi: ath11k: base_lock and data_lock deadlock on fragmented TKIP Michael MIC failure
-Date: Sun,  3 Jan 2027 01:37:00 +0800
-Message-ID: <20270102173700.1945-1-wang-p23@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.54.0
+        d=gmail.com; s=20260707; t=1798911511; x=1799516311; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=59o0OrAmlIzuR/7LIaTYWG6+8F9W8zK6SogHamhPoWU=;
+        b=zi+K+40/JqyH5FnI8SJ+ZEI+VifcnzKMh1+eP61nGAozC1BwaEoU/MNZTC1fO5wMne
+         X1jHykSu+4c/rErZ2i6uXK/u5KlLE0h7uDchBhejvJ4LPQUYKcmRsf+bzuGl1Pad/fI1
+         WihcLcRb3Nes8Y1HNtj391LXP5XcH7tDnHkF7pcoiBPtYWiGsEvaKBwvTPce50skSBFX
+         24oZ+gSfQUe877rvoRDR8S6oDRM0lPmE5e5ORIq+ypzz8OhbfENnDCAKKFOcXe8k5Quy
+         ajxi69lRsRBD9jXEdYyx53Qen0s5zhOg1iZTO0OdVOhUGpP65c+74JWrxlvkDjQsOZtY
+         LF4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798911511; x=1799516311;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=59o0OrAmlIzuR/7LIaTYWG6+8F9W8zK6SogHamhPoWU=;
+        b=tmFgEusonKuOmVsyIjpOlrMUuM7kXa2gWFdrN/6VyIR/9tN1QBjnrZDRKM7RZDHfDp
+         IYqmzX+xa92Kc6xhyPwo2qKx0wO6Kb5bLYeJ0gao05pZfq3Ph0OeoLW8qRnB5mFjiYnZ
+         X+o8aeDRT+Faf4V1I5yse4f+PZsrHl4Z9Dvm6itGcPZSMvw+xuVCU9Y5QSGDDqG69J0b
+         UJAV5N4ghCdYJb8JNR5xhsHJ/l53jz7EH0W5k7IC+d5iCjRC/XWAIgV6VjolW7tFWcFZ
+         zkZ8lFj9zsAvAtnFDmX4lk5HirebFW2eX8wOvR2+O0TbUJbrgIRVPuZNb3MP3Bxlm5+w
+         4QmA==
+X-Gm-Message-State: AB4q+uH6G67PHzw5kKv4BoXHIf1U1qRJR8PqzLaqiSFrVXrsvQiflRl9
+	L7V1fkFpNhewLGch7kbIAyNXms8o4AV0qTR2wme5HzUMBCTikfdJ/NciZX664A==
+X-Gm-Gg: AZFdTZcYHG7Qg3ARqrvId+GZrnK/fNw+vMHKc/BDag5EpyafigyX2V6zyhuIGKYfIHM
+	R7fj4w+mp2jyverpF3E+jcTZd1/JEk9OfXGCWpnKvwMRpi3BmaYUt4QaGU1iO5CNpz+bGtzHDqZ
+	kmHRZcuSdlOjQyk7S4jxu4tcJW0p9qQq+K/nzPmqKCIaKlq6HqHvJKTMgiakBTDW07JtNLjvxeT
+	MYgjPbloGKZA6dYpIqnaKF8+jygyjRtLZHlMOvYSfld44RslRIt86QfPYm5NFiVwlMB+k+kyy8G
+	nHBXuNr/wvV0S5mgH+/rzihMeq2/OvuK7uN4xdf6Liziv1PNORdfrdOqlX5TT/q6k//SfI/R2Py
+	qN7M57XcewJ1V/+cIMvQ3Rz90f37CM2ZjGhvUuPWGFlacyhts88Tc7IQMxiZFwVMowYu1zAUiZQ
+	ytpVpCOT+wh4b5hztIGn/4ry3WBvIi/wh8lQwKR2x2t1A/Z8dx/+Nd+vvkH7GRbmScvvYnRzpMn
+	WqKkSM/4saqRbW9k1yD8Z1rzL2tEaW3sGwDimf6r/SuN7Gbpd7U75n/IBY0uSZLfzQRPwBvoxLY
+	cixB/8NLDllABhSTK8yHuKlpic8smOMA76GFpvjFdDHKtl5mk7lxsr7NwBg=
+X-Received: by 2002:a05:6000:4382:b0:4ef:50eb:ef00 with SMTP id ffacd0b85a97d-4f00def258dmr60411256f8f.55.1798911510700;
+        Sat, 02 Jan 2027 09:38:30 -0800 (PST)
+Received: from [192.168.1.50] ([79.119.240.99])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f17bf8cbf0sm23982638f8f.57.2027.01.02.09.38.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 02 Jan 2027 09:38:30 -0800 (PST)
+Message-ID: <0ba3a7d0-ff13-4595-87cf-76fb606000ac@gmail.com>
+Date: Sat, 2 Jan 2027 19:38:29 +0200
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -63,172 +89,110 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
+Subject: Re: [PATCH rtw-next 3/4] wifi: rtw88: 8723x: Report short GI, LDPC
+ and STBC
+To: Ho Jie Feng <hjf3108@gmail.com>, pkshih@realtek.com
+Cc: linux-wireless@vger.kernel.org
+References: <20261229124921.699650-1-hjf3108@gmail.com>
+ <20261229124921.699650-4-hjf3108@gmail.com>
+Content-Language: en-US
+In-Reply-To: <20261229124921.699650-4-hjf3108@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQCndjrBNTlrmwlXAA--.60064S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3WF17WF13Kr1fCr43tFy7Jrb_yoW3GFy3pF
-	y3XwnxKa4xZFy7XrsrtF48ZF4UZwsxCw4j9r4Ygry8ZF1jyFnYqF43JFn7ZryjyrWUGw1f
-	tw4jqrnxG34DurJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r
-	17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4l42xK82IYc2Ij64vIr41l4I8I3I
-	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
-	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
-	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0
-	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJbIYCTnIWIevJa73UjIFyTuYvjxUyCtCDUUUU
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgYACWs4JjCPigAAsN
+Content-Transfer-Encoding: 7bit
 
-Hi maintainers,
+On 29/12/2026 14:49, Ho Jie Feng wrote:
+> RTL8703B and RTL8723B also has the bits in the RX descriptor.
+> Short GI not implemented because it is not known which bit they
+> report them in.
 
-A static concurrency/deadlock analysis tool flagged an AB-BA BH
-spinlock deadlock in drivers/net/wireless/ath/ath11k/dp_rx.c (inspected
-on mainline commit ec4bfec84a86 and ath.git ath-next), which we
-confirmed by code inspection and reproduced in a 5-vCPU SMP QEMU kernel
-via the top-level ath11k_dp_process_rx_err() and
-ath11k_dp_htt_htc_t2h_msg_handler() entry points. Because moving TKIP
-MIC error delivery outside ab->base_lock interacts with in-flight
-ath-next patches touching ath11k_dp_rx_h_verify_tkip_mic() and
-ath11k_dp_rx_h_defrag(), and we do not have physical ath11k hardware to
-test a fix on, we are reporting the issue first for your guidance.
+The chips that use struct phy_status_8723x report it in the sgi_en
+member. The others don't report it anywhere. I asked before.
 
-Root Cause & Locking Cycle
---------------------------
-Since commits 243874c64c81 ("ath11k: handle RX fragments") and
-e44de90453bb ("wifi: ath11k: Fix race condition with struct
-htt_ppdu_stats_info"):
-
-1. ath11k_dp_htt_htc_t2h_msg_handler() -> ath11k_htt_pull_ppdu_stats()
-   acquires spin_lock_bh(&ar->data_lock) and calls
-   ath11k_dp_htt_get_ppdu_desc(). When
-   ar->ppdu_stat_list_depth > HTT_PPDU_DESC_MAX_DEPTH, it evicts the
-   oldest htt_ppdu_stats_info entry and calls
-   ath11k_htt_update_ppdu_stats() -> ath11k_update_per_peer_tx_stats(),
-   which acquires spin_lock_bh(&ab->base_lock).
-
-2. In the reverse order, ath11k_dp_process_rx_err() ->
-   ath11k_dp_process_rx_err_buf() -> ath11k_dp_rx_frag_h_mpdu() holds
-   spin_lock_bh(&ab->base_lock) across ath11k_dp_rx_h_defrag() ->
-   ath11k_dp_rx_h_verify_tkip_mic(). When Michael MIC verification
-   fails (mic_fail:), it calls ath11k_dp_rx_h_ppdu(),
-   ath11k_dp_rx_h_undecap(), and ieee80211_rx() while ab->base_lock is
-   still held. When ath11k_dp_rx_h_msdu_start_freq() (reading
-   msdu_start.phy_meta_data) yields neither a 6 GHz center frequency in
-   ATH11K_MIN_6G_FREQ..ATH11K_MAX_6G_FREQ nor a 2.4/5 GHz channel in
-   1..14 or 36..177, ath11k_dp_rx_h_ppdu() takes its else fallback
-   branch and acquires spin_lock_bh(&ar->data_lock):
-
-  CPU A (REO exception-ring RX fragment defragmentation):
-    ath11k_dp_process_rx_err()
-    -> ath11k_dp_process_rx_err_buf()
-      -> ath11k_dp_rx_frag_h_mpdu()
-        -> spin_lock_bh(&ab->base_lock)
-        -> ath11k_dp_rx_h_defrag()
-          -> ath11k_dp_rx_h_verify_tkip_mic() [mic_fail]
-            -> ath11k_dp_rx_h_ppdu()
-              -> spin_lock_bh(&ar->data_lock) [spins]
-
-  CPU B (HTT PPDU stats T2H indication):
-    ath11k_dp_htt_htc_t2h_msg_handler()
-    -> ath11k_htt_pull_ppdu_stats()
-      -> spin_lock_bh(&ar->data_lock)
-      -> ath11k_dp_htt_get_ppdu_desc()
-        -> ath11k_htt_update_ppdu_stats()
-          -> ath11k_update_per_peer_tx_stats()
-            -> spin_lock_bh(&ab->base_lock) [spins]
-
-Commit de06b2f75190 ("ath11k: fill channel info from rx channel")
-introduced a fallback for invalid channel metadata. Commit 3597010630d0
-("ath11k: fix crash caused by NULL rx_channel") describes a crash on
-the WBM error path during connect/disconnect testing on QCA6390 hw2.0
-PCI. Neither commit establishes that firmware supplies such metadata
-on the REO exception path in this report. Whether the full sequence
-occurs on physical hardware remains unverified.
-
-Controlled QEMU Reproduction
-----------------------------
-We built an unmodified mainline kernel at ec4bfec84a86 and booted
-it with a test initramfs on a QEMU Standard PC (i440FX + PIIX,
-SeaBIOS 1.13.0-1ubuntu1.1, five virtual CPUs). The guest reported:
-
-  Linux (none) 7.4.0+ #12 SMP PREEMPT_DYNAMIC Sat Jan  2 12:57:40 CST 2027 x86_64 GNU/Linux
-
-We have one recorded run showing the hang. The total number of
-attempts is unknown, so we cannot estimate a reproduction rate.
-
-With CONFIG_PROVE_LOCKING=y, CONFIG_SOFTLOCKUP_DETECTOR=y,
-CONFIG_MAGIC_SYSRQ=y and watchdog_thresh=1, an out-of-tree test module
-populated in-memory LMAC SRNG rings (reo_except_ring and
-wbm_desc_rel_ring, using ipq8074_ops) with two fragments of a TKIP MSDU
-carrying a mismatched Michael MIC and zeroed msdu_start.phy_meta_data.
-It filled ar->ppdu_stats_info naturally to depth 17
-(> HTT_PPDU_DESC_MAX_DEPTH) by feeding 18
-HTT_T2H_MSG_TYPE_PPDU_STATS_IND skbs (with HTT_PPDU_STATS_TAG_USR_RATE
-TLV) through ath11k_dp_htt_htc_t2h_msg_handler(), then used a one-shot
-180 ms kprobe delay at ath11k_dp_rx_h_defrag() to align the race window
-between CPU 1 entering ath11k_dp_process_rx_err() and CPU 3 entering
-ath11k_dp_htt_htc_t2h_msg_handler() (ppdu_id=19), without acquiring any
-ath11k locks in the test module itself.
-
-The same run produced all three observations below.
-
-1. Lockdep reported the circular locking dependency between
-   &ab->base_lock (ath11k_dp_process_rx_err+0x9a7/0xd20) and
-   &ar->data_lock (ath11k_dp_rx_h_ppdu+0x27f/0x2c0), with the reverse
-   edge in ath11k_dp_htt_htc_t2h_msg_handler+0x60c/0xec0.
-
-2. A sysrq-l all-CPU NMI backtrace at 1500 ms simultaneously captured
-   both CPUs spinning in queued_spin_lock_slowpath+0x6c/0x300:
-   - CPU 1 (p03_rx_err): queued_spin_lock_slowpath <- do_raw_spin_lock
-     <- _raw_spin_lock_bh <- ath11k_dp_rx_h_ppdu <- ath11k_dp_rx_h_defrag
-     <- ath11k_dp_process_rx_err (waiting on &ar->data_lock)
-   - CPU 3 (p03_htt_t2h): queued_spin_lock_slowpath <- do_raw_spin_lock
-     <- _raw_spin_lock_bh <- ath11k_dp_htt_htc_t2h_msg_handler (waiting
-     on &ab->base_lock)
-
-3. The soft lockup watchdog subsequently reported both CPUs remaining
-   stuck on those exact stacks:
-     watchdog: BUG: soft lockup - CPU#1 stuck for 4s! [p03_rx_err:120]
-     watchdog: BUG: soft lockup - CPU#3 stuck for 5s! [p03_htt_t2h:119]
-   (followed by 7s and 8s reports before guest poweroff).
-
-Note that msdu_start.phy_meta_data == 0, the in-memory SRNG descriptors,
-and the 180 ms kprobe delay were synthesized/injected by the test
-module, and no physical ath11k hardware or firmware was tested by us.
-
-Design Questions & In-Flight Patch Notes
-----------------------------------------
-1. Should fragmented TKIP MIC failure delivery (ath11k_dp_rx_h_ppdu(),
-   ath11k_dp_rx_h_undecap(), and ieee80211_rx()) be moved outside
-   ab->base_lock in ath11k_dp_rx_frag_h_mpdu(), matching the handling
-   outside ab->base_lock in ath11k_dp_rx_process_msdu() /
-   ath11k_dp_rx_h_tkip_mic_err() and ath11k_dp_rx_deliver_msdu()? This
-   also avoids calling ieee80211_rx() while holding ab->base_lock
-   regardless of firmware phy_meta_data behavior on REO exception-ring
-   fragments.
-
-2. Notes on in-flight work touching the same path:
-   - "[PATCH ath-next 2/2] wifi: ath11k: drop TKIP frames too short for
-     the Michael MIC" (Message-ID:
-     <20261111080620.244164-3-julius@bairaktaris.de>) frees msdu and
-     returns -EINVAL inside ath11k_dp_rx_h_verify_tkip_mic() for frames
-     shorter than head_len + tail_len. If MIC failure delivery is
-     deferred until after releasing ab->base_lock, malformed-frame drops
-     and genuine MIC mismatches will need distinct return handling so a
-     freed fragment skb is not passed to delivery.
-   - "[PATCH RESEND 1/2] wifi: ath11k: Fix the tailroom check when
-     reassembling RX fragments" (Message-ID:
-     <20270101-ath-defrag-tailroom-v1-1-b3a4af0e74bb@gmail.com>) also
-     modifies ath11k_dp_rx_h_defrag().
-
-We are happy to prepare a patch against ath-next once you confirm the
-preferred direction and merge order.
-
-Best regards,
-Pei Wang
+> 
+> Tested on RTL8723BS. RTL8703B and RTL8723D are compile tested only.
+> 
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+> ---
+>  drivers/net/wireless/realtek/rtw88/rtw8703b.c | 1 +
+>  drivers/net/wireless/realtek/rtw88/rtw8723b.c | 1 +
+>  drivers/net/wireless/realtek/rtw88/rtw8723d.c | 3 +++
+>  drivers/net/wireless/realtek/rtw88/rtw8723d.h | 4 ++++
+>  drivers/net/wireless/realtek/rtw88/rx.c       | 2 ++
+>  5 files changed, 11 insertions(+)
+> 
+> diff --git a/drivers/net/wireless/realtek/rtw88/rtw8703b.c b/drivers/net/wireless/realtek/rtw88/rtw8703b.c
+> index bf2dde05f3a0..f23172280ed2 100644
+> --- a/drivers/net/wireless/realtek/rtw88/rtw8703b.c
+> +++ b/drivers/net/wireless/realtek/rtw88/rtw8703b.c
+> @@ -1941,6 +1941,7 @@ const struct rtw_chip_info rtw8703b_hw_spec = {
+>  	.hw_feature_report = true,
+>  	.c2h_ra_report_size = 7,
+>  	.old_datarate_fb_limit = true,
+> +	.rx_enc_flags = true,
+>  
+>  	.path_div_supported = false,
+>  	.ht_supported = true,
+> diff --git a/drivers/net/wireless/realtek/rtw88/rtw8723b.c b/drivers/net/wireless/realtek/rtw88/rtw8723b.c
+> index 19bb9fd7417b..c9a7028d088e 100644
+> --- a/drivers/net/wireless/realtek/rtw88/rtw8723b.c
+> +++ b/drivers/net/wireless/realtek/rtw88/rtw8723b.c
+> @@ -2492,6 +2492,7 @@ const struct rtw_chip_info rtw8723b_hw_spec = {
+>  	.hw_feature_report = false,
+>  	.c2h_ra_report_size = 4,
+>  	.old_datarate_fb_limit = true,
+> +	.rx_enc_flags = true,
+>  	.path_div_supported = false,
+>  	.ht_supported = true,
+>  	.vht_supported = false,
+> diff --git a/drivers/net/wireless/realtek/rtw88/rtw8723d.c b/drivers/net/wireless/realtek/rtw88/rtw8723d.c
+> index a2b3e7a2ad99..6c582cfbca1b 100644
+> --- a/drivers/net/wireless/realtek/rtw88/rtw8723d.c
+> +++ b/drivers/net/wireless/realtek/rtw88/rtw8723d.c
+> @@ -191,6 +191,8 @@ static void query_phy_status_page1(struct rtw_dev *rtwdev, u8 *phy_status,
+>  	pkt_stat->rx_power[RF_PATH_A] = GET_PHY_STAT_P1_PWDB_A(phy_status) - 110;
+>  	pkt_stat->rssi = rtw_phy_rf_power_2_rssi(pkt_stat->rx_power, 1);
+>  	pkt_stat->bw = bw;
+> +	pkt_stat->ldpc = GET_PHY_STAT_P1_LDPC(phy_status);
+> +	pkt_stat->stbc = GET_PHY_STAT_P1_STBC(phy_status);
+>  	pkt_stat->signal_power = max(pkt_stat->rx_power[RF_PATH_A],
+>  				     min_rx_power);
+>  	pkt_stat->rx_evm[RF_PATH_A] = GET_PHY_STAT_P1_RXEVM_A(phy_status);
+> @@ -2144,6 +2146,7 @@ const struct rtw_chip_info rtw8723d_hw_spec = {
+>  	.hw_feature_report = true,
+>  	.c2h_ra_report_size = 7,
+>  	.old_datarate_fb_limit = true,
+> +	.rx_enc_flags = true,
+>  	.ht_supported = true,
+>  	.vht_supported = false,
+>  	.lps_deep_mode_supported = 0,
+> diff --git a/drivers/net/wireless/realtek/rtw88/rtw8723d.h b/drivers/net/wireless/realtek/rtw88/rtw8723d.h
+> index fba06c9f480e..fa2212e59f38 100644
+> --- a/drivers/net/wireless/realtek/rtw88/rtw8723d.h
+> +++ b/drivers/net/wireless/realtek/rtw88/rtw8723d.h
+> @@ -24,6 +24,10 @@ extern const struct rtw_chip_info rtw8723d_hw_spec;
+>  	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(11, 8))
+>  #define GET_PHY_STAT_P1_HT_RXSC(phy_stat)                                      \
+>  	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(15, 12))
+> +#define GET_PHY_STAT_P1_LDPC(phy_stat)                                         \
+> +	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(29))
+> +#define GET_PHY_STAT_P1_STBC(phy_stat)                                         \
+> +	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(30))
+>  #define GET_PHY_STAT_P1_RXEVM_A(phy_stat)                                      \
+>  	le32_get_bits(*((__le32 *)(phy_stat) + 0x04), GENMASK(7, 0))
+>  #define GET_PHY_STAT_P1_CFO_TAIL_A(phy_stat)                                   \
+> diff --git a/drivers/net/wireless/realtek/rtw88/rx.c b/drivers/net/wireless/realtek/rtw88/rx.c
+> index e9e8feea20e8..8de1cd1bc85e 100644
+> --- a/drivers/net/wireless/realtek/rtw88/rx.c
+> +++ b/drivers/net/wireless/realtek/rtw88/rx.c
+> @@ -320,6 +320,8 @@ int rtw_rx_query_rx_desc(struct rtw_dev *rtwdev, void *rx_desc8,
+>  	pkt_stat->bw = le32_get_bits(rx_desc->w4, RTW_RX_DESC_W4_BW);
+>  
+>  	switch (rtwdev->chip->id) {
+> +	case RTW_CHIP_TYPE_8703B:
+> +	case RTW_CHIP_TYPE_8723B:
+>  	case RTW_CHIP_TYPE_8812A:
+>  	case RTW_CHIP_TYPE_8821A:
+>  		/* short preamble with the CCK rates */
 
