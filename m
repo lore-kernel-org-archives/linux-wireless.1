@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798904900;
-	b=L1qhPmhTq3L9Amkym5AY3i8ZyyMl0BD86A0Si5CehmBMfcFSZkoTmokhiP4K9aPULlSL
-	 p75ipKQ4YFCsGY0kgU7myrHT4jc4c5kjoSw6gXdEPoAPJeoqSORIt4WHLRQGpnJjo5h+j
-	 tUuNdaFWJUE/6EJmfmijdNtl12IMnn72h1JVVsMtfnevuNhvUfbC7Vce1SRqUzx22czXV
-	 RT7BWg3N3d1n+me3BpIjOwyp1FVI2Am2mil7Biavt1cDJOyut8Co2QNzfBjjduw+nzxhN
-	 ozAApkGs0P/As/JAsgpGy4+AMvgrfN1B0s/wQViIj3Z5R56+NnOFTvz/o8hOaExV6WQ==
+	t=1798906348;
+	b=18PX7O4cJWY+Iw85Zs1duuUho23g4Z3lSDPoa7NDJbcNDSDsXwXIDh43DjW7yqfQm8Nd
+	 5V97W+KlN/HbmXSYXNOAyarMJlF6zj3gADBIKpsvDona7rQfU497+9HFnTBRupn7k3lkP
+	 djzDoy2Z4F4AfFU92L4JJyR54kJ2BvNzv8cuVkWwoeMgE9qyScQyynhlw8bnspEf7hrfo
+	 sYqNYgnpVdGUmjIukr1IsU/A5UTeFFh1R2VaRPVW3D2z5K2GdjT7r/IMiOvEF0O9QU3/2
+	 pvVXlZSE0OapeP5T9O+dHU1ezbJEYWhwjUjs2v7LAZBSE/NY61qT2NlRWORSfwZer+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798904900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798906348;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=rVnZer2oV3Efra789DTe7348swZyhEUYMwxpS2xqc9Q=;
-	b=e5VLZcLH0z/vGEHlFyVxhSVMeEthREizFJ3pndtLvAtKXQqEj9ENx1NwgYjZsIy8qHB4
-	 xCTjcc+sw2d/3k8bchTvD+GOu/jEFLYew65AAKOSU80xgCrUJRhLDHzPhTqCFoIXtEEbi
-	 rBPyQ+Xgym/YRfkVByU0WeNjDGbueTQ6lrxg51rFDh2WBnjmnN6o46N6gDkoArdtRTUce
-	 Fo+i/TgPwxdzcPNxqw/PmWUK4ArjNrd3lUrlp8q7MY8gqcfCq3oDouJ/Dvxbs6me5vFil
-	 ag6sP23QCSdY75COFlvuSaMa+008REucsfXDZsKTHDIhkEm5ch0gKYMB4u8s6qBfktQ==
+	bh=1Yr9BA/6nrvaqnoepEBW8HHMzv+OgUqNNTY+aCIplVs=;
+	b=taa5E4qsF79Grtx9vC36LoK4n/w7Dihlqvj6GEeyPiQBUeuGIXrdf8TpM+EmrnB6IY9D
+	 A5BPKo49alnA4rQZq3zXKlB0WaoXT0CjclSGRFcdg3QgOQu1ru42Akcewyjagyz8BMN3b
+	 G2JU5o7lKoJi0wdjHRrT9IxqQTy4QI5elBYGyUGmAV4D1Fp+bsa+qLWsufWLSDbYM/y8d
+	 M2LJXDVAeEt1EWqVEupWp2teS7uzllcmCS8xQkYXV9oWXCVTzTxWdkL8soKqtRdXIG9sF
+	 JI0w7k0pu9n0UTI9XEmKCpNqnWtPHmZmf0alaVVzxwFi6RsyFRH0s6jjdAwDbQ389og==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P2vvRVkv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VKaCGgdq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.43
+Received: from mail-oa1-f43.google.com (mail-oa1-f43.google.com [209.85.160.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F08606A683
-	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 15:48:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88F08606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B78A606A31F
+	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 16:12:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B78A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P2vvRVkv
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-868a694e321so687558a34.0
-        for <linux-wireless@vger.kernel.org>; Sat, 02 Jan 2027 07:48:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798904899; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VKaCGgdq
+Received: by mail-oa1-f43.google.com with SMTP id 586e51a60fabf-52255c64a19so5230514fac.1
+        for <linux-wireless@vger.kernel.org>; Sat, 02 Jan 2027 08:12:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798906347; cv=none;
         d=google.com; s=arc-20260327;
-        b=UVl3nsSxcbqX2DgmKBpKdbnI143EN76P3pOjUzoOfN4Rn1U7iadGYpJzFyJnZmH2P0
-         fyl8NaSKR06BBt7q+vFOMABfF/ZHXDcNVisKnVUMqxvHFhrT3CcJJsBbVl/nbdcvDPqH
-         Zrn/eF3tFAmB1xy9eoI+xq2QdQyBLQb+CrfVRpm6T3cyLA6Mv1R5mwTbxKZvsTS/Y0/1
-         XdFH1lUosuQbK9eJRkUY/DVwk/dkJNmWfsiqkJZ5kiOglk8tatDUPt0QywV78ynJZZSN
-         Pafstt+GNwtWEfBuym6tAe+8y3aQwNLkKVZ/8vvje6zzJOY7Xji40Rv4FhRxZ7SZfyJC
-         PmZw==
+        b=JWYehZWKW5CZR1Q4kqkEB+4+PRHYYnAyFCKDJ8pt+X9gtkB/9AI3tDD6gkaYMKQhxU
+         edyY/k7zch/Lo8kOdW1V/jnVR9lTlCwraq7lEPA1lnjO6Gd8rD2WJGcdqYwqA11yt6zj
+         OjuihpXk5MgaIx/2H3mi/PQl8ZCIqZ8gLtb9KL/QMxwxbD3iN8aXbfycdOuwwINV7C7/
+         mdabaMchjh0XsOSQxqA/00QyBo/4iA3APSVtGpk7b5qpRvFxvZsWwV9F5Px4LVnWVJcA
+         SCWjG7SFQ8rjXppx0xqT02N4ZIdYPcfxmNVfGAYMI6snAcUE9z2+e7MwQnGs+9NKwoEQ
+         kk7w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=rVnZer2oV3Efra789DTe7348swZyhEUYMwxpS2xqc9Q=;
+        bh=1Yr9BA/6nrvaqnoepEBW8HHMzv+OgUqNNTY+aCIplVs=;
         fh=8LMbKSpsTPopwg5qKfcGzPp9pZATWDOKGTkUMP6esKk=;
-        b=dLLR8edXPdWnQuk1ODwI892jCNWYmDFnhjSzoPMU7SDhELghYf9K4948gMLzzJLCQH
-         rgi42mn5AZA+dvN0LM4QsiGqWVSHxKbr7z1kd1fDlPAQsdepJxYBpO4+VNsslbi8uf3G
-         H6Q1bjTTcV90a0Z60K6yIwKvb83Eg5qJ+ir+Vb3rS8mXSzQybPmXsDP7X7sD/nlXzRH4
-         0qInntVkb52iE3C+9+kDAHFYXqg0ew53nuv5RfdynqkZvcwdL+tvFybxU2GAU51F6/q2
-         FpClzaqSiCLrTEjZkdNfvyAS8HUK+tTzeUURupO8oiS56VJmb3I5PVsYdpv1zawxla2l
-         3OyA==;
+        b=bc8p5wGFCUpQ2GKjB5WWpyajUW/rDHioqYsqSCu4SIs6QxyAfmoEk374uve8+OgX0W
+         qwop4K2v/IX+rk/6dGQMKGd//ZjB4svOLLA3J4PsA44VNrG9nihLhcHrLsksTNbipGMD
+         yPNZIdQafSvirGdziyJpCy/z+pfJ9HPhNu8q6+SQ2Q28OfB/fMISveS/Zbn9+m5f86Im
+         AZN5mlNpw2I0VQqIFMXYWyrkbx8Ze0z2alfRLL1ObJ6NjNDpJNDUJn2yvUzJJrFlyBAW
+         VWfnP9yKj5oSnEa5/CT3gY1CU4Le6EAyDyXYmFCElL9RdxDn8ny8Suy13F+4K/alAOQe
+         cMXA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798904899; x=1799509699; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798906347; x=1799511147; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rVnZer2oV3Efra789DTe7348swZyhEUYMwxpS2xqc9Q=;
-        b=P2vvRVkvdxPMXD9Guy0gmkuSKfyxKPpI90dS2Bzoa1qDTMYDU+Dsv1DooNfPj9ZVEI
-         nQGQGBe+CsgEx6WUn9jn+7TvuY5ROWRHbZ2ljKW5nfIjKjMuohhNY357Xe09aO/msoR7
-         CQFVP2pGzMwSyaILSyx3aHpuhE6DNWbOHDrAkST/+qdiscpTxdcYRgwyzB0aYYBIMBS9
-         KALuvcxIrYdZgOFFFsStewEDS/dbfdab0zQhPdtTBTVrbPpMG0HwTwCt9d6XN9ZfC+18
-         d9G49YCl241n4TuMUuxn2okcfJo/4tOtp3g/Z8a6CEUDx3SMLuMg5ngSOXLt+MLPHzOz
-         Dtug==
+        bh=1Yr9BA/6nrvaqnoepEBW8HHMzv+OgUqNNTY+aCIplVs=;
+        b=VKaCGgdqJYz2YclSxEaWe1uOuRlUts6IULESNoiwE9H025WcOj+uhHrONC4HXDgM7u
+         NtAoJXgAdAPHtJ43queaXuszC4kFSwl3+M2ijNDIFayBEklV3c8+gJIngn2pZr6MPjGS
+         xWiHJv3dVxsXir0gClhGjPPgCZ1H2S7B2GTnhAIuKRr+CCkAUbnT1hwSgtc+/2ejokmk
+         NZScqjLWMNIJWqxC8EEgLwaVUGQe80Wm3OjIcwXAb82/89W8FHcZj7SX+tdjyJ1aKzsR
+         jvGP4JzEFKdyVItwqt543LAH01cuy1N6jtwae4YxTTDevSpGRvJrvY5ft201Q0Q7kWGZ
+         GFyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798904899; x=1799509699;
+        d=1e100.net; s=20260707; t=1798906347; x=1799511147;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=rVnZer2oV3Efra789DTe7348swZyhEUYMwxpS2xqc9Q=;
-        b=Xs0zBgmdNGUgNfBHlt9E8oj2BMaLkIaUAaJVnYyo+MUUB1GmrtGD49HkQ6NvuT07Ge
-         wv7DnSGwTTCNeNTPJcjIXVH3VEKUn/gxD/HhgdMIyxHzcazgTGqk/EcjH2k4qUPAIy09
-         FcynfxqEwvMAJ+W46Eq0xx7J0kAatvNm5LnXvMBs9sPKTPuM297lleFy0hgH6sY8AeTT
-         9nefkLYwP7sbseiWpV5R/4loGoWWFYcwPrpNnHO7ROyFXIiQHEionW2lFavpomQscrDP
-         5xKs5Cx3JM7o93lvS13JmW1aA3N96KtXFGgR90tFzeA8nu3gOGwMdTpd2oQKmY8bjbvJ
-         zrFw==
-X-Gm-Message-State: AB4q+uEtVan147C2T4bWSOXJUGFMdEx47ydQFBwDImSAhgsNDrSRH/l5
-	XvSHB0kZ4aRnxKGsflIfxXcJXgqj3Ow9ltcC5HtQ/GIS6LlfOGYVozmgkhuWd43zqPCkfHC/lNS
-	naZvtE+XSBQVudHIYi5KySAEStO+zY6k=
-X-Gm-Gg: AZFdTZec+D4zpAx02wxf98Iv2tY7dZgwLRw+63BBPbLg7hbII3lLGs8ZDY+XTosmIgE
-	90NNer7jzf7ct8XQrkkh4psVefYYTDpCtGbQ1NdxmeXUwvbPI047LM0pMljQb6tErAyefP6gQnZ
-	4BobWyQWKV8PBqS6fd0WLRU38BG+ebOhKnZiuFHYkhwInw+7OHwJBAUiZVM3jfQBKZQOkRWhtv9
-	Zcn6qeWGBpatFdYmNempUCBp2dmXrQ4M+imxUt6J6GdJjtHhH5PKtK5tPjpHyr2oLxFdo/WKjCW
-	lrJF/2UkHpZ9j+vJ8U/Jv3C2BoktEkAyQKAqkGfd/2/sOJsJC5WbgNSuj5hGZcuppR7gP6jYkWe
-	2rsuPtCTP02sXZNLcKOD8w2CYz0LQwomEuVVNyOgRLXvzUFbIEfCFESrJGf9LSvzwhrSC/Yw1Xq
-	9G+N/CPJzSMW7kCfcRpG623kMvfQnYkHDUzpbNwceO+I0pdYWdHKXz
-X-Received: by 2002:a05:6820:200a:b0:730:f716:e8b5 with SMTP id
- 006d021491bc7-73ac4002d54mr25518116eaf.16.1798904899376; Sat, 02 Jan 2027
- 07:48:19 -0800 (PST)
+        bh=1Yr9BA/6nrvaqnoepEBW8HHMzv+OgUqNNTY+aCIplVs=;
+        b=22S+0rLOI7CcdeLIXO1AAq8tPM1ZFC/OSkGbPH3F49Ax7N5DcRcS63hVpjtWO+YiGk
+         hc4XxthivXtFScwBa56swx3uda6GQFpuXOEFLXRKrSG1mFKhrrar50rxw6P7bMPX2aYR
+         ykyxVxqsLuNRpdkbDTPQqNzKYU13i+iuGsPA8vMYuWJcuvMd/YVBElDlqDQ0gidY2Pii
+         AjR2EGN8Scxg0wz+egH+nzcS9cTGo5gd/t5KtZggAnZrLr8rduBfO5YEdF4VpkOugQO/
+         vU4W27tDHQV4cYxVKM9HyuF/qUUfs3fQH9b6alBjtYbA/+KbFqv9C/0vZLaZaDctjave
+         pbHw==
+X-Gm-Message-State: AB4q+uE2+n/j/55wrZ3gtVKJ7gWx2rFmj/LohKKw4B7y79kASxxeZbQh
+	p7VW7vRLHYa+8r7Uk9JTh4vfWd5MIyw2RusqNR0wRzq+nRaCOuq49//iA5a/5YEhUS2MkCIL7hl
+	tkhrGAtLm8j2ErsB5ygzhoxw/QOp9gT9EkpqGKkzaLQ==
+X-Gm-Gg: AZFdTZcbEyuh3FfEZuEUpMjKlc9whJOyKksb0jF+JHZ8E85P8zCAaD1xXdisnYNf7u6
+	6aTOY4XiSdzPmTsFW/tqhVkp2y/1bJe+SXt0e9Ab+0YJCoe6YgAV7iJcUXK2T1dHeKdaf8xNvN9
+	QorZkqzDfEyDMJ1h0Va4Y7akzz3PKnjBggDLNbpoChUlNocGE6LLRhnvJLcBfrCeuG5sM8bhGGg
+	uMEvmEZmSwBSop+0sQxvK+IRK5+I+Gk7TtRj8OQw4YSinoXpLEH4SUpy8bupdT0Q44/BAC+PA8C
+	G3SCOn9G5yB/HWeJDR/fH4YXiZ/oNSY5gOxd61unTkT8ZeIHRx9kDyAE1QRCmnP5/5j244xKwnS
+	Yjo+vauh0h01SfxLI7oXOWX3op/8jt+rywhDIJ72M9EZQA/K409spxxvM6JPXzSl7QuBxXAfTmQ
+	OJrvxP0vCIUodZQyTYIzrxEEeIcS8s9TmiB9PRYqrmhLoGAGFS43V4
+X-Received: by 2002:a05:6870:ac10:b0:519:137f:c257 with SMTP id
+ 586e51a60fabf-51a76637b08mr32382535fac.13.1798906347210; Sat, 02 Jan 2027
+ 08:12:27 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -103,14 +103,14 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261229124921.699650-1-hjf3108@gmail.com> <20261229124921.699650-5-hjf3108@gmail.com>
- <711A414C-6262-4202-AE98-27D154033884@linux.dev>
-In-Reply-To: <711A414C-6262-4202-AE98-27D154033884@linux.dev>
+References: <20261229124921.699650-1-hjf3108@gmail.com> <20261229124921.699650-3-hjf3108@gmail.com>
+ <E57C9AD3-247F-4409-AD95-65E8C374E638@linux.dev>
+In-Reply-To: <E57C9AD3-247F-4409-AD95-65E8C374E638@linux.dev>
 From: Jie Feng <hjf3108@gmail.com>
-Date: Sat, 2 Jan 2027 23:47:42 +0800
-X-Gm-Features: Aa3M54oRtbidBaLQ9H3SzCF-ZKJs_N0xKIJeVSvhWpW-WiTnIHclrSCABzBZ9Hs
-Message-ID: <CABOQOSXPyABZ7sTNUctrBPA=QBsp-su76L-V0i7D3iEk_--hBA@mail.gmail.com>
-Subject: Re: [PATCH rtw-next 4/4] wifi: rtw88: 8821c/8822b/8822c: Report LDPC
+Date: Sun, 3 Jan 2027 00:11:50 +0800
+X-Gm-Features: Aa3M54r_dON-BuGDvRVAvq1V5RMtzWIAvoP2oB65GzGXSYzXuttTHvfE94CgGiM
+Message-ID: <CABOQOSUU=gvBjymjneTAZbEjQzpL4JdvuLtm96VPmbM9FXP8aw@mail.gmail.com>
+Subject: Re: [PATCH rtw-next 2/4] wifi: rtw88: 88xxa: Report short GI, LDPC
  and STBC
 To: Luka Gejak <luka.gejak@linux.dev>
 Cc: linux-wireless@vger.kernel.org, pkshih@realtek.com
@@ -120,40 +120,31 @@ On Wed, 30 Dec 2026 at 18:30, Luka Gejak <luka.gejak@linux.dev> wrote:
 >
 > Hi Jie Feng,
 >
-> Thanks for the patch. Two comments below.
+> Thanks for the patch. One suggestion below.
 >
-> On December 29, 2026 8:49:18 PM GMT+08:00, Ho Jie Feng
+> On December 29, 2026 8:49:16 PM GMT+08:00, Ho Jie Feng
 > <hjf3108@gmail.com> wrote:
->
-> > RTL8821C, RTL8822B and RTL8822C have them in the PHY status.
-> > Short GI not implemented because it is not known which bit they
-> > report them in.
->
-> I noticed that ieee80211_alloc_hw_nm() sets both of these by default.
->
->         IEEE80211_RADIOTAP_MCS_HAVE_GI
->         IEEE80211_RADIOTAP_VHT_KNOWN_GI
->
-> So for these chips radiotap still shows a known long GI even when the
-> frame used short GI. This was already the case before this series. I
-> think it would be worth addressing separately. The VHT mask is also
-> used for TX status, so we'd need to take that into account.
-That is true. I have no idea which bit to read to see if it is a short
-or long GI frame. Maybe Ping-Ke can give some insight on if this is
-possible or if it is simply not reported at all?
 >
 > [ ... ]
 >
-> > +#define GET_PHY_STAT_P1_LDPC(phy_stat)                                         \
-> > +     le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(29))
-> > +#define GET_PHY_STAT_P1_STBC(phy_stat)                                         \
-> > +     le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(30))
+> > +     switch (rtwdev->chip->id) {
+> > +     case RTW_CHIP_TYPE_8812A:
+> > +     case RTW_CHIP_TYPE_8821A:
+> > +             /* short preamble with the CCK rates */
+> > +             pkt_stat->sgi = le32_get_bits(rx_desc->w4, RTW_RX_DESC_W4_SPLCP);
+> > +             pkt_stat->ldpc = le32_get_bits(rx_desc->w4, RTW_RX_DESC_W4_LDPC);
+> > +             pkt_stat->stbc = le32_get_bits(rx_desc->w4, RTW_RX_DESC_W4_STBC);
 >
-> These are the same on all three chips and on RTL8723D in the previous
-> patch. Maybe put the two definitions in rx.h so we only have one copy.
-Putting it in rx.h feels to be quite out of place though, since the
-other definitions like GET_PHY_STAT_P1_RXEVM_A below are all in the
-chip definitions instead of rx.h.
+> Since we already have rx_enc_flags in struct rtw_chip_info, how about
+> making it an enum that tells us where to get the bits from?
+Holding off this patch series until this gets in:
+https://lore.kernel.org/all/20261226214603.244693-8-alx.linux.dev@gmail.com/
+
+A query_rx_desc callback will make this moot, and I can just add the
+appropriate code in the chip specific query_rx_desc callback.
+> That way we could check for the descriptor here without keeping a
+> second list of chips in rx.c. We could also skip rtw_rx_remember_enc()
+> on these chips since we just read LDPC and STBC from the descriptor.
 >
 > Best regards,
 > Luka Gejak
