@@ -1,85 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798911621;
-	b=zmWu12Kn+hdI3J3mqE0UqkOq3uxAfqTpMqn+Vo9dOlzc188g59W7+4IMj6Wvn6R0BcIw
-	 yIRPQx/PuFi57OFuFCOlpt43QZqCn0iPLaE030/pQzWBiAAJ9wvJVMfin+7f46X6EPW82
-	 V/W5FpOkyeriigvOQacMjH3VkRQHWH1PknL4JIZwovkyUXkCw3SQdZ3DpkRxB3KRQCj+V
-	 OGbx3ki6EFl/QCnjfJoxgLHp7MLRZxY6PfEIuVa4+dcBTQMlArAzJsAEtYQGvn3zVRlt0
-	 LhQn2820gQaFv6S31iBpxA+BDfqkUsFNJYGx5TgukhrvEO/3gnHFtkfOSEbysxDdX4A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798911621;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=QYtw3UNdDRllRpZQLUZmM8XYqB1557i/KA2yJ9uF+tQ=;
-	b=QCl663tqLd3aXE5bc9NmhtxZJzto9RARm7gxlkJIf3/13WRvY9/JzhOy7oC5ZWfkstFx
-	 gDTdw7uXkRnKqTuusG29Xcb/lb4urAQlGM4etkfFbDiF3RjBfbvo4uAANANd/ekWI1I0d
-	 gz1gQqpWCcfgVyScuoWRQ+OdyUE5jUtHvRRL6yxHD9NudZJ0EoUVIQS8g/4ItU5zl+Sfj
-	 KA7tHbiJZaQZx+UXeu4YZff3tzwQELemrgBxzkeRYzQbj3J+/aIAONt+VkeepYeR8iGzn
-	 yYrIRh7wFVt8DzeOcMrDqED+cspnxQxGaxjfKOuSHSrIPFVrf81UW0wpRfgqZtn/m5w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XqL1u6JK;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798914520;
+	b=cgIl2ruZpf7oWi9GnJuXL7e0pulXdfnmOQjcYcR2rk/lO0NDNcalEqm8WmqckJMwNWF8
+	 Q6KRAZRmOaSAWKK6sE71p9MMotROx5Z2n0uNAbAe1Y8rPuVBw+0aF9r0MOIBB3u0Oj2TG
+	 grYxjYSBw3OitAuJi2z9+7hwnYKvDIu38t9e1gvPgMrZJc+XOnLQ05h+NXbZfpeaNvcSg
+	 LOcjGs8vk+kLSYWoFRc9URlVFV6d7Gt22c03+S22oOzyoHW1MVdGf3LsTl3oNfetG89Ij
+	 H081nfO8MG0kOuMqLEQO/sdDAoUG7TfzbHCoImaMkWVkVIlCCqk2yXYESl3hrq04Jjg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798914520;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=USn/EC7bBTHQKr8Y8IEejvyKBKkRd8lv57KfNzoZePU=;
+	b=WIPu6aVtfhrlTQeaPUBdU2fhlps6IEVSmpbwibYl/lzyMAASI7E20ONVvz9/D23QgQQn
+	 nXL1E0gQRvLaQtuu9tRtz/eT8xi876VyUQj2/GR2Xl1sFidADf87av3AlZ40uKDzCeJ3i
+	 13zk19HQPrHPlAXmnpS5t6X+rztWGVaiPTxD7HJpIoTAxgVk9Z8WZoMwDepIDzrWB91EA
+	 uwcc5ajTFf/UtG4AXobqLP0KbXoGrRtfnxYNuwpTQ/Y4soGVfp+V2HIn67pYRfxIDPNB4
+	 6IyHQr4HuZuZJp87t/byp6HfF/QffPHqvmoIGVsFobymFE+HnaeNquFeyAqKQz2BPRA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arescorporation.com;
+	spf=pass smtp.mailfrom=arescorporation.com;
+	dkim=pass header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=qs8q6Cf0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.70
+Received: from USG02-CY1-obe.outbound.protection.office365.us (mail-cy1usg02on0070.outbound.protection.office365.us [23.103.209.70])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B786F606A31F
-	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 17:40:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B786F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E778606A31F;
+	Sat,  2 Jan 2027 18:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E778606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arescorporation.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arescorporation.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XqL1u6JK
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so63780955e9.0
-        for <linux-wireless@vger.kernel.org>; Sat, 02 Jan 2027 09:40:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798911619; x=1799516419; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QYtw3UNdDRllRpZQLUZmM8XYqB1557i/KA2yJ9uF+tQ=;
-        b=XqL1u6JKJUPoIk3r1x3+R4mWEAeTAiTRiK9kPBoQjOAQuV/kqWiYxHhclROmimuUeV
-         f5kMSOvm6sy5dXXPfGKJt4xMlYyHa9dJXaj/kCn3A5uqaUbl7mzN+u9/aEo/0vWudhly
-         PEp0UmwmVeTH+LG8aVpohjx0NyE19UcYRj1A/3ymysXOo7DTtPaJKIaFuWMF1IiaSgDP
-         Q4WonidsMr8xa88PH33/W8CzuJQyF4nTeyu66RrsrGBu5BONk1A/slABGXD3c5KE1eZS
-         u7OOgWCYOGsraUE+tOQPYy0L+9N9f2RCVS+1mLWoZO1tDjVlFv5//+NPYByS1XFjqHhv
-         kuhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798911619; x=1799516419;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QYtw3UNdDRllRpZQLUZmM8XYqB1557i/KA2yJ9uF+tQ=;
-        b=zS4bb1gkfHEClCTuzPoCI7iZFqTR4bUdjEWmnW4EOr+gsl7GOE7gDEAV5ggpgWwCw+
-         OjxCYqC+UqOp87hd41wyzvgKfwlqxgmUjwiEo8N14oLj4HGZ7eUbQnPye5ErrbGaFJpa
-         OZlx67eKE6xXoAAzw2c7u5+SJhRO3ULXCMgT1WZ6eAXaIjQ0XnJ6y0ZUBtYRNcHuHQkV
-         GNkwk2Q+DoQ0uklNu2T2y/rkdyyGYHZeyZq2x/1dNONkSJBG2TVv5j9cJZTP9puZb4xo
-         0LHxFhNguHi61aktXNSHtEGReY0C/Ps9/dR/yLlmVf/AWfmPEVCpxaM0qP4XhjL9OfN0
-         x9vg==
-X-Gm-Message-State: AB4q+uEWXI/34am59JpkFiMpEnPgJlJ+SiYdLlyilg3eQQZJ2ezN0ar3
-	UDOE2OJMGvc26NtXx/6fv7r2aewzOfH24aPKWsvpzrXdXUhy33pi9UpL
-X-Gm-Gg: AZFdTZfPE28EFkIzcQD5pldDjJLHgflUFlNaYDxh8+XSeM08rtmEmanRqnJmVV5sbym
-	fmxa0zYXeVFCodZpcpb77Hzn0HfRUdUQb8caNJhmC0VqWZU2di8g5HXalW2WVQYPZGCgML33Wb9
-	pUfTx7NmpDlFGLyTgc2Zf+1tZn2i+/Zj5Wg3ha/mR53SZ6BUWw8Z3AhJvH5xfteH6c4R7/BZiAn
-	0r28xaxVTx0MivnXbHHGoL5eA109URwWQI7wPkBZ8sUz2T/9KxJqFvVbaXM08IN3DS6GGmfgOZY
-	gv0RMBuy8v8I3GBYOYZyCETSlqTQbOxL4lKX7y2ZhEtgmeGaVHNrybuapRlrgBmKv7bssbPIA5N
-	UFverrKuULfUpnPZbgzfdDwgMNIFH6f+cn3sFWr3LaVriGKCdjcZ5JNFVxj/lErJdH+jDenXm3Y
-	V7neHe+aIL0uxwUQXYkSXBKO+VX3hpJ500FYl5iup89i1gCksFlKRSNd3D+T4+pI67kO0CKLyq/
-	IUHRROypAaIWr+SE3eqmnSn1s3htbvutof/6J/Pnzx9MIs5qofxiwkFC1kbhA7Bp8voSK9C8Jgl
-	NyYda6uHuqOs4Sn6W8fayJM4OREU5nqbWIiIS0ryZ0L/PpZEsYYy3l2Ntq1t
-X-Received: by 2002:a05:600c:46c8:b0:4bc:155d:bf55 with SMTP id 5b1f17b1804b1-4bdcf8b8a63mr563883405e9.26.1798911619167;
-        Sat, 02 Jan 2027 09:40:19 -0800 (PST)
-Received: from [192.168.1.50] ([79.119.240.99])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm1078810655e9.3.2027.01.02.09.40.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 02 Jan 2027 09:40:18 -0800 (PST)
-Message-ID: <0a9c3808-ecb9-4c76-b923-da0bb37e0eb7@gmail.com>
-Date: Sat, 2 Jan 2027 19:40:16 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=qs8q6Cf0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
+ b=WX3JLVcKTx/hJcx/JJsZt7/CyMAuw1SJS/QT8J5Y1EiT6wuoXdTrBKMS5l8A/SNtAKVQ8OpoqcDWb3U7jfJnZMNbhp7K7U7K6/bC5nqrcWirpnmuttDzZjksY7w9ON0rayk+47iX+smz5bdkkUUZWCnhY2i9ELpy5a1SBnG3qcD2j/eImrwcz9IHlfFpfIYdmVAHkjQ2R+WH+Xt4D7BxENO83HKcrnQudRwYZqwu3tu0yVNoGCIPj8jf+cicGZnr7WG3XCViaUDmvVYa+MJ9vp4lP0hU4QiDGC7k7fgO5LfY+AOZQ90IOGfPSCKUAY6fnameZGU9awmoI6ygcR6D3Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector5401;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=USn/EC7bBTHQKr8Y8IEejvyKBKkRd8lv57KfNzoZePU=;
+ b=zXAad+rxjH8DJP3Q9pu0N+qJ1B8SkgS4yaiNE2oAYh6Og7GiLEjjzI7Y1jz+vzPiAxS5uIhgphZ6gHaigzBRQFPJ/phJ6AeMzApDJ6wQ1k483XVkzgDEfse5QUgu1e7wnrttogeC+VnwNVpxAipkT3Lk37CBN8alJMUey0GoeWipMRt/tUhzg7kGZECQhEuK0nBYE3zR0bUbYwYr+C7T+Nc7/nF2lII+h4Lg2zzJOM3K2ElJMPzfPaw3R8yXCjGufXbSkn5pChZzRIvNCK93So1MY9MUjtMWqbpAIwL+fVv5uUmDNp0gonKi+9pjte8PnkvVjOa73afex/oG5hATDg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arescorporation.com; dmarc=pass action=none
+ header.from=arescorporation.com; dkim=pass header.d=arescorporation.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arescorporation.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=USn/EC7bBTHQKr8Y8IEejvyKBKkRd8lv57KfNzoZePU=;
+ b=qs8q6Cf0HZr/wWuoARjnGeOX7nke5OigI42d5oKcGZzWNiCCBHdU1K++QU4TxY3fyRL4Vkc07ZmsEpNukHC2f9ZMp2pHsRH6rZEh7aJphwPrypQft8GoQFD+tx0esHjsOVZM/xeLRGhO/HmfRt+NufaETGGihBs4FxF/YtX92YTbfhVxMs5ba3he1ws5oxrEpFePcpyzqEknv4xEbi2kqjHagZDxdrDHU7DMV2WbyzkMhxeOy//Rqhbw2dT1PN47FGNOc3PZHdlSPSnuHAFBVRu6DPQqHHd7xdKq1NsuabYdXniFx4oXn46bvZr1qSyoei/coh3Z8MRiHCf2H5dC1A==
+Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:18f::12)
+ by SA1P110MB2667.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:653::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Sat, 2 Jan 2027
+ 18:28:31 +0000
+Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
+ ([fe80::b13:b5ad:6cef:718f]) by PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
+ ([fe80::b13:b5ad:6cef:718f%4]) with mapi id 15.21.0709.020; Sat, 2 Jan 2027
+ 18:28:31 +0000
+From: Daniel Owens <dowens@arescorporation.com>
+To: "johannes@sipsolutions.net" <johannes@sipsolutions.net>,
+	"mirco.kober@intel.com" <mirco.kober@intel.com>, "linuxwifi@intel.com"
+	<linuxwifi@intel.com>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH] wifi: iwlwifi: pnvm: check SEC_RT TLV length before
+ subtracting
+Thread-Topic: [PATCH] wifi: iwlwifi: pnvm: check SEC_RT TLV length before
+ subtracting
+Thread-Index: Ad2a5t5Vbj1WcUzWQB+mY1K94WO54Q==
+Date: Sat, 2 Jan 2027 18:28:31 +0000
+Message-ID:
+ <PH1P110MB1363AF3319A24007596C65ABDA2DA@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=arescorporation.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PH1P110MB1363:EE_|SA1P110MB2667:EE_
+x-ms-office365-filtering-correlation-id: 7c13e232-16ae-4f41-a306-08df68fe340d
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|261223233116899003|366016|41320700013|1800799024|23010399003|56012099006|3023799007|38070700021|18002099003|260925022911599003|260925021311599003|260925021911599003|261028144727099003|261026121527099003|261026140227099003|261026135527099003|261026130827099003|261021135927099003|261021130227099003|261021121427099003|261022113327099003|261022105027099003|261022075727099003|261021133027099003|261021123027099003|261022115727099003|261009223027099003|261102123227099003|10067099003;
+x-microsoft-antispam-message-info:
+ o3ZNEsSyZOcP7UmGb0YUVgdv8/IfiJaKivSD89/A22kz9lf7aXHRkgHuNHr53bcxZAMn/ylZ4vKBFR7f7PK8Pd/cPJ2C42YYyqE/qI+keSsMRoT4GpGbkbkL2hlxzgb0YqAI5rXHf0bjlHv6V04xqx8WX8MzfbM3uJbJqzeDk9IGprZFpZUVUSV0lo+E8AWiEdENI/mUyGkNS0j/fo6SKyv5aoMjA21RiBZoK67czU4AUpV0b4PHMogw+Z0pXDrfUh+6d+N2EseYipSwMf4xXIx8q1s7x6PCmHNL5LYMOGjkxctWceOFG+Ax3zqKm/dn63EJhmB2d+qaslvsiDqsZjQwW2Pa341N4stnPsS3jgwNuoMZhbvsDW6vU+BBSI79C90FKrJnk2uqUqJx2tciRPLj4N9770W5fr+usTygHoTZpzsAid/AQXZdsiRyBscNth8i6Ig1BwP8s/zPHL12Lp31crkFlUzhvB7TOxhupFoMaWPS0AXojD1W0hlpQxcCosiYxQxC0G851dD6LrINYKORrzsbhScRwr0tkrNNGy43XsNHvvo3MK9sry17XwIy+wGeW07frTWVvqM6r7l/EST9XE23SJeeAxOyxjLsx/ZZSipxk6QWot8LFnlaE+IG9YZ1C0HhLCl91V5C98eaRAJyCSEo3Seq8rqll/eMDN+EkGqw4vizHyeVf/Q0uvvr+zXI280sNudpNBc+7Z+JIWpyLDBUZ/SVGVh0mSma4KI=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(41320700013)(1800799024)(23010399003)(56012099006)(3023799007)(38070700021)(18002099003)(260925022911599003)(260925021311599003)(260925021911599003)(261028144727099003)(261026121527099003)(261026140227099003)(261026135527099003)(261026130827099003)(261021135927099003)(261021130227099003)(261021121427099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021133027099003)(261021123027099003)(261022115727099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?mmaoo3JznXNRoaXhd5z8NvR+ENNACmNPvWCAbVwRa6DeHsjHuWeU36Ny4nkT?=
+ =?us-ascii?Q?phIxg0PvEM1YtiqRngPEsZb1A1RCdpsGNiqn/eznqBx5gDZd2GEQJt/ds0zz?=
+ =?us-ascii?Q?qpe9b039rCPNHO1u3gv+mZA6lwjwM2Nn0RQC53zDqT1EstuMtgbhgQLKQsFn?=
+ =?us-ascii?Q?uCAE8f00JUu2gFQ2yjpVBYPZAySPJFhaFRyzffuVH5uLwk3nmGcHAdj5KQoZ?=
+ =?us-ascii?Q?iOw6s3nvMM4C6AYwVqmwwBVZ+arK0kjeUSN6UVbdOFTz/3LlamRldTbevcLa?=
+ =?us-ascii?Q?0pH4XbvlA0/ZO7/xZJlUstJHDbWSdWc/ndTmgUXSvMppXXzThMsi8PryOa6e?=
+ =?us-ascii?Q?iXsSJnAI3NEONSNmwT3UNjKGC/EJRtGOyL6aEaagxlVSGCzERS2P6WwKE4Ef?=
+ =?us-ascii?Q?N7rFXNcGzQbjU8YFLSPOa2n+7B02aqkC72jl3Fd/pyrF/cATJOFz6FUWo2qG?=
+ =?us-ascii?Q?DS+EMHL7Rny796WTowdw0gJYcMrCuff39X+2u12AB+d7Gm+gIIISKQWgTd/R?=
+ =?us-ascii?Q?6U4jRPNQdLF92YoEKkaKrooeJXi7awYqnomu0swlzVDELhAoNkdb3/KjQHvl?=
+ =?us-ascii?Q?xVVXE7FqubnOUin7tvjAzv9wu6H+sp/pzWqfiVbMJGEWK1tzKxEp7EAyz2bS?=
+ =?us-ascii?Q?n91GZ2bKFYzqwdL7rVc6Sy0D+j6XYntCcLZjrPaUr0RXWVOh9Qkmgg+6fUgj?=
+ =?us-ascii?Q?qNFWhRnK2Q6XlOzciR9Fqea2iofpEUJ5oxTmM3CyPpnMr16FX99seFZF/1Fm?=
+ =?us-ascii?Q?q6RoLpUKtFgPyH0XXkXYvqIx99WxBgbRj4l3obyruxLyPEJ7YQ+VuVeDtDOA?=
+ =?us-ascii?Q?vX3pjiHxzIjJXUMzT2Z6Rwgbp7GphOurYoiL18dJjDGvX3vJioDEY15G/Te3?=
+ =?us-ascii?Q?RkFS4UruSazJsYO1ghtsv/3v05XPGtEoei6fxs6HjgNt/WazFDdrC0GL8LdR?=
+ =?us-ascii?Q?8HfuYY4GRwL3PKyIN3tAox9ODO055k+4uiQoJ9aVS8bDPYNvSS86r0S98eHj?=
+ =?us-ascii?Q?9nJh2QScc1Fqh3lq9m3fXpyzhVqMp3EZK9f5MuJ6sVEUdTXDFk9+z0Pl+uif?=
+ =?us-ascii?Q?BmM5q0rW6tl3XHT5Mf55XS94kxcnoY+23REoG67Ai7ut8rYiSxfz/X4WMvsA?=
+ =?us-ascii?Q?paLRtMrZYcCbKuMpfQt3HC7uzDGCnNtEo3G8FY3ObuBsy7Yk1rMgS6eY7cMw?=
+ =?us-ascii?Q?oOUjK2WzH0UdgMtq0JP2Ik+jvE2xuRMPmhI2oiFGJypArvf1P9jR+TIhMs4t?=
+ =?us-ascii?Q?D9Q9YRv76GyJaQDwMEhesiEmIZ0oohWApjWKfGDoOhz8Q6Hf6555mcJrtDhl?=
+ =?us-ascii?Q?AyrVRejwtQ5bIllCbmi+W2WqDZqt3dbr3H7PUi+ErGK2xKkC59Z4BDZQco0u?=
+ =?us-ascii?Q?gvAt5R1lSnEG7sh6IUIeeaxnVXJio7nEh48sNk3/F9y9lzc09BIdDgT6kRO/?=
+ =?us-ascii?Q?7WBaLiXQ5ZvjBKLHr69gnG6gZPB4/7drRGMDMH34TfllmXoQnvpvWTLROiOR?=
+ =?us-ascii?Q?VrV8dr8Uag15MTXei7lMWY3Eyu0Nkmn6g9zggCYorbrCcobZT8Hfw6SstlSZ?=
+ =?us-ascii?Q?9YDZJUin65ZwSiiZNLWxjdRmWQlHPlLt3Hd524Pf/jXYMU4xvrJcftJ+WRjI?=
+ =?us-ascii?Q?bUgzGoMI3StdDG5eNHFM4Slqdg39UZyouDsrL4PSWzhjDLTbpw4EqiEduawk?=
+ =?us-ascii?Q?zTiQ5Q=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -89,140 +143,87 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Subject: Re: [PATCH rtw-next 1/4] wifi: rtw88: Report short GI, LDPC and STBC
- of the received frames
-To: Ho Jie Feng <hjf3108@gmail.com>, pkshih@realtek.com
-Cc: linux-wireless@vger.kernel.org
-References: <20261229124921.699650-1-hjf3108@gmail.com>
- <20261229124921.699650-2-hjf3108@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261229124921.699650-2-hjf3108@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: arescorporation.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7c13e232-16ae-4f41-a306-08df68fe340d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Jan 2027 18:28:31.4154
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 8fb73d9b-8318-4520-b9be-149aab393ed5
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1P110MB2667
 
-On 29/12/2026 14:49, Ho Jie Feng wrote:
-> The chips support reporting these details.
-> 
-> Add them to struct rtw_rx_pkt_stat and pass them to mac80211.
-> 
-> Some chips have LDPC and STBC only in the PHY status, which only the
-> first frame of an A-MPDU has. Remember them for the other frames, which
-> have the same TSF.
-> 
-> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
-> ---
->  drivers/net/wireless/realtek/rtw88/main.c |  6 ++++++
->  drivers/net/wireless/realtek/rtw88/main.h | 11 ++++++++++
->  drivers/net/wireless/realtek/rtw88/rx.c   | 25 +++++++++++++++++++++++
->  3 files changed, 42 insertions(+)
-> 
-> diff --git a/drivers/net/wireless/realtek/rtw88/main.c b/drivers/net/wireless/realtek/rtw88/main.c
-> index e0aee595e470..3a9e89d3572d 100644
-> --- a/drivers/net/wireless/realtek/rtw88/main.c
-> +++ b/drivers/net/wireless/realtek/rtw88/main.c
-> @@ -2305,6 +2305,12 @@ int rtw_register_hw(struct rtw_dev *rtwdev, struct ieee80211_hw *hw)
->  	ieee80211_hw_set(hw, TX_AMSDU);
->  	ieee80211_hw_set(hw, SINGLE_SCAN_ON_ALL_BANDS);
->  
-> +	if (rtwdev->chip->rx_enc_flags) {
-> +		hw->radiotap_mcs_details |= IEEE80211_RADIOTAP_MCS_HAVE_FEC |
-> +					    IEEE80211_RADIOTAP_MCS_HAVE_STBC;
-> +		hw->radiotap_vht_details |= IEEE80211_RADIOTAP_VHT_KNOWN_STBC;
-> +	}
+iwl_pnvm_handle_section() computes
 
-What is this for? The patch summary doesn't mention radiotap. This is
-the first time "radiotap" appears in rtw88 source code.
+	u32 data_len =3D tlv_len - sizeof(*section);
 
-> +
->  	hw->wiphy->interface_modes = BIT(NL80211_IFTYPE_STATION) |
->  				     BIT(NL80211_IFTYPE_AP) |
->  				     BIT(NL80211_IFTYPE_ADHOC);
-> diff --git a/drivers/net/wireless/realtek/rtw88/main.h b/drivers/net/wireless/realtek/rtw88/main.h
-> index f10733ddfd76..c8d089ade767 100644
-> --- a/drivers/net/wireless/realtek/rtw88/main.h
-> +++ b/drivers/net/wireless/realtek/rtw88/main.h
-> @@ -646,6 +646,9 @@ struct rtw_rx_pkt_stat {
->  	bool decrypted;
->  	bool is_c2h;
->  	bool channel_invalid;
-> +	bool sgi;
-> +	bool ldpc;
-> +	bool stbc;
->  
->  	s32 signal_power;
->  	u16 pkt_len;
-> @@ -1245,6 +1248,7 @@ struct rtw_chip_info {
->  	bool hw_feature_report;
->  	u8 c2h_ra_report_size;
->  	bool old_datarate_fb_limit;
-> +	bool rx_enc_flags;
->  
->  	u8 default_1ss_tx_path;
->  
-> @@ -2125,6 +2129,13 @@ struct rtw_dev {
->  		u32 seq;
->  	} h2c;
->  
-> +	/* from the last phy status */
-> +	struct {
-> +		u32 tsf_low;
-> +		bool ldpc;
-> +		bool stbc;
-> +	} rx_enc;
-> +
->  	/* lps power state & handler work */
->  	struct rtw_lps_conf lps_conf;
->  	bool ps_enabled;
-> diff --git a/drivers/net/wireless/realtek/rtw88/rx.c b/drivers/net/wireless/realtek/rtw88/rx.c
-> index fde21c840ac0..793e62a68c3c 100644
-> --- a/drivers/net/wireless/realtek/rtw88/rx.c
-> +++ b/drivers/net/wireless/realtek/rtw88/rx.c
-> @@ -218,6 +218,15 @@ static void rtw_rx_fill_rx_status(struct rtw_dev *rtwdev,
->  	else if (pkt_stat->rate >= DESC_RATEMCS0)
->  		rx_status->encoding = RX_ENC_HT;
->  
-> +	if (pkt_stat->rate >= DESC_RATEMCS0) {
-> +		if (pkt_stat->sgi)
-> +			rx_status->enc_flags |= RX_ENC_FLAG_SHORT_GI;
-> +		if (pkt_stat->ldpc)
-> +			rx_status->enc_flags |= RX_ENC_FLAG_LDPC;
-> +		if (pkt_stat->stbc)
-> +			rx_status->enc_flags |= u8_encode_bits(1, RX_ENC_FLAG_STBC_MASK);
-> +	}
-> +
->  	if (rx_status->band == NL80211_BAND_5GHZ &&
->  	    pkt_stat->rate >= DESC_RATE6M &&
->  	    pkt_stat->rate <= DESC_RATE54M) {
-> @@ -264,6 +273,20 @@ static void rtw_rx_fill_rx_status(struct rtw_dev *rtwdev,
->  	}
->  }
->  
-> +static void rtw_rx_remember_enc(struct rtw_dev *rtwdev,
-> +				struct rtw_rx_pkt_stat *pkt_stat)
-> +{
-> +	/* only the first frame of an a-mpdu has the phy status */
-> +	if (pkt_stat->phy_status) {
-> +		rtwdev->rx_enc.tsf_low = pkt_stat->tsf_low;
-> +		rtwdev->rx_enc.ldpc = pkt_stat->ldpc;
-> +		rtwdev->rx_enc.stbc = pkt_stat->stbc;
-> +	} else if (pkt_stat->tsf_low == rtwdev->rx_enc.tsf_low) {
-> +		pkt_stat->ldpc = rtwdev->rx_enc.ldpc;
-> +		pkt_stat->stbc = rtwdev->rx_enc.stbc;
-> +	}
-> +}
-> +
->  int rtw_rx_query_rx_desc(struct rtw_dev *rtwdev, void *rx_desc8,
->  			 struct rtw_rx_pkt_stat *pkt_stat,
->  			 struct ieee80211_rx_status *rx_status)
-> @@ -328,6 +351,8 @@ int rtw_rx_query_rx_desc(struct rtw_dev *rtwdev, void *rx_desc8,
->  	if (pkt_stat->phy_status)
->  		rtwdev->chip->ops->query_phy_status(rtwdev, phy_status, pkt_stat);
->  
-> +	rtw_rx_remember_enc(rtwdev, pkt_stat);
-> +
->  	rtw_rx_fill_rx_status(rtwdev, pkt_stat, hdr, rx_status);
->  
->  	return 0;
+in its IWL_UCODE_TLV_SEC_RT case without first checking that tlv_len is
+at least sizeof(struct iwl_pnvm_section), which is 4.  tlv_len is read
+verbatim from the TLV header and the only check it has passed by this
+point, "if (len < tlv_len)", bounds it against the bytes left in the
+parse buffer, not against any per-section minimum.  A SEC_RT TLV
+declaring a length of 0, 1, 2 or 3 therefore wraps data_len to
+0xfffffffc..0xffffffff.
 
+On current trees that length is stored into pnvm_data->chunks[].len and
+handed to dma_alloc_coherent() as an allocation size by
+iwl_pcie_load_payloads_contig() or iwl_pcie_load_payloads_segments().
+The ~4 GiB allocation fails and both call sites return -ENOMEM before
+their memcpy(), so the practical result is that PNVM loading is
+disabled for the device.  On 6.1.y the same arm instead does
+
+	tmp =3D krealloc(pnvm_data, size + data_len, GFP_KERNEL);
+	...
+	memcpy(pnvm_data + size, section->data, data_len);
+
+where size and data_len are both u32, so a preceding valid payload can
+wrap the sum: krealloc() with a new size of 0 frees the buffer and
+returns ZERO_SIZE_PTR, which passes the !tmp test, and the memcpy()
+then runs with a ~4 GiB length.
+
+The same arm also reads 4 bytes unconditionally, to compare them
+against the deprecated 0xddddeeee separator, before anything has
+established that 4 bytes of payload exist.  With the TLV at the end of
+its backing allocation this is a genuine slab-out-of-bounds read,
+reported by KASAN at that statement.
+
+Add the missing minimum-length check at the top of the case, before
+both the subtraction and the separator peek, so that an undersized
+SEC_RT TLV is skipped and parsing continues with the next TLV.  The
+check mirrors the one iwl_uefi_handle_tlv_mem_desc() already has over
+its own 4-byte header, and the IWL_UCODE_TLV_PNVM_VERSION and
+IWL_UCODE_TLV_HW_TYPE checks in this same switch.  No valid input
+changes behaviour: a real SEC_RT section always carries its 4-byte
+offset field, and the separator TLV is itself >=3D 4 bytes.
+
+Fixes: 6972592850c0 ("iwlwifi: read and parse PNVM file")
+Cc: stable@vger.kernel.org # 6.1+
+Signed-off-by: Daniel Owens <dowens@arescorporation.com>
+---
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/pnvm.c b/drivers/net/wir=
+eless/intel/iwlwifi/fw/pnvm.c
+--- a/drivers/net/wireless/intel/iwlwifi/fw/pnvm.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/pnvm.c
+@@ -110,11 +110,20 @@
+ 			break;
+ 		case IWL_UCODE_TLV_SEC_RT: {
+ 			const struct iwl_pnvm_section *section =3D (const void *)data;
+-			u32 data_len =3D tlv_len - sizeof(*section);
++			u32 data_len;
+=20
+ 			IWL_DEBUG_FW(trans,
+ 				     "Got IWL_UCODE_TLV_SEC_RT len %d\n",
+ 				     tlv_len);
++
++			if (tlv_len < sizeof(*section)) {
++				IWL_DEBUG_FW(trans,
++					     "Invalid size for IWL_UCODE_TLV_SEC_RT (expected %zd, got %d)\n"=
+,
++					     sizeof(*section), tlv_len);
++				break;
++			}
++
++			data_len =3D tlv_len - sizeof(*section);
+=20
+ 			/* TODO: remove, this is a deprecated separator */
+ 			if (le32_to_cpup((const __le32 *)data) =3D=3D 0xddddeeee) {
