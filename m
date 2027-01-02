@@ -1,96 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798852337;
-	b=h51TgY12PEl4EWcVz2xO5/3CuYOdcwRS1tCZALcSWiPzUUI0RWhXnAQSU4427Rzo+p/y
-	 NvdwhL8Yc1+ymh1VErbJdbyUpMhhCNY65c1p/l6TSVjXst8RwC+MLgKR22sYwBR2DU8or
-	 1GGGFIZWfCTVaoi7pKcQTT4aOCXVXS63R0DJy9RVw6H/MnXFxAOorxB5k5OKBMz5ujz9H
-	 unPCTAEYSSTJHj1d50LstGEZ01WmgBULgCDTmQyz3rzbDlYAsGQWvBHNMIiCTCosbOd77
-	 XF/lTrfpNhqgGyuSv7DnunywynVOZkkNpH7XeXyRer0VQBaTIH7MAp8mYvDeQzr9T3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798852337;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798853147;
+	b=Uchc0DF0RtEqFYNrkxgBlGoxBFAGlFfRNJioRq0Beq2S5Utp0zZx2obfRyndib8/Zw0S
+	 gRYTCyZV6jQiLJbUewA9ILGoxYMOS40YUNfaLvkrLr9pS4kQf7MjuR5CRHZGuxSfLV84V
+	 CgNPIwVEby2puCyMEXOKZ0Xf2Q8u0k8ba3RSK8/zWWLAAsLDR4X0LySJagbRgilohBrop
+	 v3Vg8D6kjIZ/Sr+/jQ51QReylbULXR25zgyAwASB7vZM+nMVB9DYcP1LAUM7wt/2m9yoF
+	 1UbH0UUMa+12boD7hWyrZBY5E8AbjhMvwkA2zh71w7y5J8TFaQkFccLBYe2Sy9/kPQA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798853147;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=Vly5ExWaVaCrNOObpAqw7NHeSig9mtUvj3SItvfl3kI=;
-	b=gDs7HcKgb4DGQ0iPAvNW6lzh7/nEmxGQ8bC9LGPd9cZMBD3FkNQ7PcSwjciI149YscyO
-	 BMX2BhZSbDySBx3MydybNCug9E6PSBrDQ4rvLiB9lywgZXZeqAT4NvzjXheFLiOFI/+iq
-	 MUsfe0NBWGwNqon/f7dNczb2qlr/1X0/XvvUYhKOSJFFf8dqUQfNYXiT+oFGC0oPhw8f2
-	 n1YBfVtYotnUNJ4JhHGXktMjsXBcInt+Iya9W8eS4QvuH1eCSVUMgOoNd4tNi2aA5bjGd
-	 Eey/wYvzexPBqmrNqjz7aEt0XucPbpK4bJRrQ4hUfw7w0094QTTZndNtMR1t8bBFDOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=nWoAN0enPBKBdqevyF0GNkpzcQgIh4u6IyiOWPybvUE=;
+	b=KeiHlLuCsLC03SIrV0FBb7r2+VsvfpWIZncEnqHkR4RfvJlSiZfq/sY/EL4Air0iqnEh
+	 n/pAUJ87Ix1gpLXn6TTvrkdZUdgqVDToXE0PW4Ws2C2AJqw1KExv5LIpzTbE82VdqFOUF
+	 uwP7sNn/wstp8wP4W6Gl/p7c+CB77oq23yPY1ObUqaYfj/5Hj1oL0nE0WpGapna9gi00r
+	 VYbyy8mED7aPkPeImqX7k14jgX4e7byMF35pD50Tz+kFO0D2t/XARgup/48nZPY3qCmqk
+	 avzF4EgMK6+9NVoA70V5Ztl3NeMZnyADJDTxhTYxCuZAZHctaeI4X2kw3kj2Z9LYQLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWd23x3G;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JEF3Tjgt;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B31606A31F
-	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 01:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7B31606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C70606A31F
+	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 01:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13C70606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWd23x3G
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f221208eb4so175466f8f.1
-        for <linux-wireless@vger.kernel.org>; Fri, 01 Jan 2027 17:12:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798852335; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Vi0HJ9QPRI2VecFo9PMjgAsOp8QAp/hMUxOLKmzYCsExN/0TQnOx0uOdJ8Dbummj0b
-         msVmB/KoBG6JZKOXAJY/CuE4UpvPiCKcJNpisoUFI19bQBg/QSvF1ntvNux/0w7NxWfZ
-         iskXqf6YKawyfEunlurvOEM/gqz7us/1SjCFoayxmtUO0tidW8SN6VcnqQs7Y60fQlOh
-         jEg+ZtUhoHejaAT+MK/7fFYWa68k6Wfb+s6kwdyhLw6p6bgsuPtWSA9WT0c8m2l/SN37
-         6oHJ8Hd6I8QF2a9/Q7+ZE2C0VaBjVFLtXNKUx6QKr+I+E774LZP2U/OD8FQQUbtnhrQ9
-         ROfA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=Vly5ExWaVaCrNOObpAqw7NHeSig9mtUvj3SItvfl3kI=;
-        fh=dI7ONRGGBMjEsvn8h8/ywpdmLpNtW7rx1t2N+biqCY8=;
-        b=m+JAzl7lSrP+Xu4vW5j4blHrbYDxt0IpgbmThDFWiwz6eGGxWwtwzfwFDD0tc55+TZ
-         xTlo417dFIG5LBRt5kDGuSoCnHf10BQIMKK81F7wIphmlqveELL1h/T2piUd7NBVnLbU
-         9wlHjGssuDtcevFH+oLgWjhBhZVDH27C/4EcZPO63WpcOfh2uzRDJERKccxIlAhQEZZ9
-         M5ahb1yxEPXR+4faX4I89oUBpSgMXYVg9dyB/xVe0YrNOcwaU0WRTHW/P5KQOBiILXl6
-         kaj6TZPREBkijsK6jsvoggId7dDw9Ns6nu5deCqCEfWRkFvz/6+2WX6abXHJxGISxI+0
-         jJpA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JEF3Tjgt
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1b6a65227so3562094a12.1
+        for <linux-wireless@vger.kernel.org>; Fri, 01 Jan 2027 17:25:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798852335; x=1799457135; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Vly5ExWaVaCrNOObpAqw7NHeSig9mtUvj3SItvfl3kI=;
-        b=pWd23x3GZRoVBRamZ1K3rrM6z5hsrE8gCf/xha9drq0EalZLwDrerG+GJ6tg6VvBxW
-         J06QugUc133hQyv+/ZPE6N5Z43/BS+BNoaEgrabHTBfGvf/fLIXWDQHuShO6vtA4nL2T
-         m6EcXhPmg4AzJ9N87VxnQRYss1dr3lOIyiav/eCyhu5IdkzMgFQEeygzMb2yU2L+PqYC
-         icbt3gvkTMjSkpOTFpQ2aDC5M3jOd0ssBZTeLBkSDtvKiOwBOUCQBa9SPzHUxjciejyu
-         mxOWSKzms7F6kxmzt4ozef3pn46OyC3apNwNRCGVyqFStKUcyDTmmPT4DGY8IhjudV3a
-         g7oA==
+        d=gmail.com; s=20260707; t=1798853146; x=1799457946; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nWoAN0enPBKBdqevyF0GNkpzcQgIh4u6IyiOWPybvUE=;
+        b=JEF3TjgtkMe8L6cRcRPpKBp/B8cvDhk2jobla9IrzRLs28b8EcOD6ViefxBO5CT9/O
+         z3E0oEE4EFVN4GOqhOYLnuMKBeIzEMuXvn6WRBRwjpp2ia17HZ+KxTScjhn9OgqzmsEX
+         IvKHRiPsJ55zpNbWqqMVcHDCX0tZZC6+EO1sDab4bSqK1shs35X4PrmC2/d9H5Nmqks/
+         SmISrXUAacQnUpRlkh+3h3oX3yKLRgh/lNAqKB9s+zqS18Do0RkIAErM+DnYpGCJMSbe
+         +bKZAYQsweTT5bi7YT99UvWtL9JtcuckTC0JlW/hYj3qDOmwRG9EtJsRYaAtMzTheM7w
+         qkzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798852335; x=1799457135;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Vly5ExWaVaCrNOObpAqw7NHeSig9mtUvj3SItvfl3kI=;
-        b=D+sFcYybHd3jmiOoMISMIUZNLo7nmLiLwjvBRZt+ulOtLEydDJyGYK2C8DJ2VqX/Ma
-         Yo8HvHX3i3Rx6ciaGHvWUWWE71vuiBk2jaju5Jdir2kJ9bB/s/yDYhHRMA7yoUUPY3dS
-         0MpL9zFe+u9WHhfW29ekQ6ukeqtt7MfZvFkBXW+EthVkjIcws0cqesnvL2z+GlKNFvPq
-         H73C/rKNJ2T7Y9L+MPl+Sk7RxBuwjXWyPNeUiqfr3MbimBVlCU3uvUEiekIIPdmNjfza
-         EeNme3Y/gLasSgkxVbbAjA7AaXeIuVjC7dp/G91IiNG9LbzFpw439LQ1mtBAxJbuVj94
-         ZPCQ==
-X-Gm-Message-State: AB4q+uGxZY1Bk8VIwQVUH98GS60qwGvIaRez0IRCkLlE0ooPd0k6QYnG
-	WLfr3A+A5o+ExSgwVabB1K1Ob+3nrPbrM4MLV2pkXC6YbmLLzQ3l8a8SddJiFINPKbkUXUE8OmF
-	artqqKYhjymzwwJ9UY62tbAdPBoEdTtQ=
-X-Gm-Gg: AZFdTZdSptO9iV5EEUb92dpEq7u4AfVkUqIrAfa4+UcSmDBDDzPzRxiiggsaDGk2xas
-	Bm8qLzCcrC19NWnwumDBw7EDhpgUehfrgtC0G+VFfQ7L3Mo3VdMzyryehWv0pLCHncleu1Ioo3m
-	F/PFSdwYhHO789xB3VxwriZekxWwyvhHU82i6TGeB1Xsu5ReTVZ0cV18nzUMk2RGLFTZuPvBPid
-	m8A67ChSpOjN+sBpNYDtErdrgb3lkUAby2jhG8LiBJOi6dcPiQQuVjVaufn97YCNBz0fyV1+wJY
-	GHWUR7OEsuIH1+JWZ3IuFtukOI/Ds2O3ZRGrJbI1r5IaQZvonHYthUeQMjXGN0SWDqSTmmOTXc0
-	rV93dkgCgg8m+//t2h4ecHnuehXxCAUWAgrnjrss/nVoivPGhOv7m7SlRb2++ynhYfWWOc4iB1N
-	k=
-X-Received: by 2002:a05:600c:698d:b0:4bf:48a2:7db9 with SMTP id
- 5b1f17b1804b1-4bf48a28057mr85188665e9.33.1798852334716; Fri, 01 Jan 2027
- 17:12:14 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798853146; x=1799457946;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nWoAN0enPBKBdqevyF0GNkpzcQgIh4u6IyiOWPybvUE=;
+        b=ux4kDT7pN8CbuG488kEW0uAcQsW9eXX7PKkqsTRuqBVooMCJABgYSxx6at83qIN1ww
+         uwVMe+UnjqsbMVAgzmwIUJ7yRdnBd3lUG+JS0tWs8HT50ZonRtcC/rIKuHB6SNTCYn2C
+         rVoQzcNLo2Wp0rzn8ko2G/V0jmCKPwuVEKnTf458gI4sMv3izQeRQGUKi1xC/J4ZbudV
+         MFOTZvr0ltMPa6etbj/dMRoogxtFhkCeQc+8/Y6/Ev4iD6XwXF1lWwXcz2t1FMHgSc7T
+         Zfc6Nw+tWl/RZkSAwDFr6eLEXecyhF5mUf3Ao2tUp7Tj5+Obfm8sZdgfFhf0vKjEmmuT
+         H83A==
+X-Gm-Message-State: AB4q+uH0uvlmfqs7w3CtdVs3sKYwwUtqNT7SlybuiWKwhrxdfkDrtJQo
+	ZzUQfQEsQn5QhZoimvncxTjO8pZ0fjP2pqtDlUT8RY2fjN9FVNzfRK8bQ7Ur41o5
+X-Gm-Gg: AZFdTZfqqYQj9b/+f6LCBw5+jPulIQ9VHZkwxy/SEspr5DBID6QAf3ssrd0ZD3TO2cV
+	IQm8IM7Br6Bhvy6UNnNP5VYHAnzBadszpYaWCdZT+ctQ3yNQXFw8EfUk5pFFTKLlXg6dsJdiMxF
+	lYJ+HwHEh61UXG7iMr41Yhi8nFp4H485gyb5VcR4bGpUFGZiqcxYsdGTwXdJ9waCfe0tAd60QuC
+	Pa95dpe+3LWtCot0fnfZXOr5SGL5P8WtNNEIymFRm2lGvupz/OFPEz3ridjWDXVkn/Bf9iNJFZ8
+	bovJvXIc/SoMt+t0127GNxPjXUQ61AVWJ5ufexwpCugpbhj5tgDIRcb2akIme6itj2MOriKjTDb
+	3MlpbhcCY0+ZQTkfQBQpPV0vQJe3MR0/B6o6zRgPkEk1baeqTD150gWuwjsjLZIK1hml6D8r98E
+	VrIt9p9Y+l37RVvYS0/SIJuOhzT69DET8zbLdrszP8KSepxM/we+OBR5Jk58nc5qohIqxmNYTSP
+	NeROf+1b9AInS/rDn7cCrcGgYJ91gk8Dc5ZJl1C9pBW82jEtcG/yTOn/oCZ5RwuWl2me3Lh5pN5
+	IjBkO52Sp1825DYarXisV+KtOj//2choP1vMprA4KPpZaNcUuiM33R7VhTSRpYCclu0QfU7T4rZ
+	8TAarTqrG
+X-Received: by 2002:a17:90b:28ce:b0:3b1:8380:a9a0 with SMTP id 98e67ed59e1d1-3bbbb8d9248mr24647717a91.46.1798853146333;
+        Fri, 01 Jan 2027 17:25:46 -0800 (PST)
+Received: from ryzen9.. ([2409:11:4b40:1900:487c:8265:d65b:d25d])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm65573678a91.5.2027.01.01.17.25.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 17:25:45 -0800 (PST)
+From: Masashi Honma <masashi.honma@gmail.com>
+To: johannes@sipsolutions.net
+Cc: linux-wireless@vger.kernel.org,
+	Masashi Honma <masashi.honma@gmail.com>
+Subject: [PATCH] wifi: mac80211: keep mesh llid when plink open is ignored
+Date: Sat,  2 Jan 2027 10:25:41 +0900
+Message-ID: <20270102012541.205272-1-masashi.honma@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,39 +93,63 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Humberto Amador Afonso <humbertoa@gmail.com>
-Date: Sat, 2 Jan 2027 02:12:03 +0100
-X-Gm-Features: Aa3M54qoHtDzo3W5ilr5FS6xKoLkYM0zpkUFZCD6z9j5m0hHImll-UzeQ64sM00
-Message-ID: <CACK_Ou+L8gippkDeEoJ+e8xdnj728pEdp=RdpwMe8aoT0LUY1g@mail.gmail.com>
-Subject: Re: [PATCH wireless] wifi: iwlwifi: mvm: fix self-deadlock in WoWLAN
- key programming
-To: adisveletanlic@proton.me, miriam.rachel.korenblit@intel.com
-Cc: linux-wireless@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Adis, Miri,
+mesh_plink_open() only starts peering from the LISTEN and BLOCKED
+states, but it assigns a new local link ID before checking the state.
+When userspace requests NL80211_PLINK_ACTION_OPEN for a peer in any
+other state, the request is ignored except that the local link ID of
+the existing peering has been replaced.
 
-I hit the same deadlock on an Intel Wireless-AC 3165 (8086:3166,
-firmware 29.f2390aa8.0) with Debian 13 and kernel 6.12.124. It blocks
-in the same place: iwl_mvm_wowlan_program_keys() waits forever for
-mvm->mutex.
+In ESTAB state, the local link ID then no longer matches the peer link
+ID stored by the peer. While peering is still in progress, the peer
+ignores the Confirm and retransmitted Open frames because they carry
+the new ID, and Confirm frames from the peer are ignored because they
+carry the old one, so that the peering attempt fails.
 
-I tested the same change, adapted to 6.12.124. The laptop now suspends
-with WoWLAN enabled and wakes up from s2idle on a magic packet (4 of
-4) and on an RTC alarm (2 of 2).
+IEEE Std 802.11-2024, 14.5.6 handles the ACTOPN event only in IDLE
+state, and 14.5.7 to 14.5.10 require all other events to be ignored in
+OPN_SNT, CNF_RCVD, OPN_RCVD and ESTAB states. The local link ID is
+also part of the mesh peering instance identifier (14.4.4.1), so it
+should not change during the lifetime of the instance.
 
-Two notes:
+Assign the new local link ID only after the state check.
 
-- The patch does not apply cleanly to 6.12.y. The WEP_KEY hunk needs a
-small context change.
-- The test built by claude also handles the ERR_PTR that
-iwl_mvm_send_wowlan_get_status() can return. That is a separate
-change.
+The problem was found by Claude while modelling the peering state
+machine in Quint 0.35.1, and the fix and this changelog were written by
+Claude as well. It was reproduced with mac80211_hwsim on a UML kernel,
+using the kernel MPM and "iw dev <dev> station set <peer> plink_action
+open". Without this change, the local link ID changed in ESTAB and
+OPN_SNT states, and a request in CNF_RCVD state made the peering attempt
+fail. With it, the local link ID stays the same and the peering is
+established. The existing hostap hwsim mesh tests still pass. It was not
+tested on real hardware.
 
-I debugged and tested this with the help of an AI assistant (Claude).
+Fixes: c3896d2ca4dd ("mac80211: mesh peer link implementation")
+Assisted-by: Claude:claude-opus-5-6 quint
+Signed-off-by: Masashi Honma <masashi.honma@gmail.com>
+---
+ net/mac80211/mesh_plink.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Patch:
-https://lore.kernel.org/linux-wireless/20260927-main-v1-1-660ffbc9837c@proton.me/
+diff --git a/net/mac80211/mesh_plink.c b/net/mac80211/mesh_plink.c
+index 98951fbecf87..4d4919e1c39d 100644
+--- a/net/mac80211/mesh_plink.c
++++ b/net/mac80211/mesh_plink.c
+@@ -795,12 +795,12 @@ u64 mesh_plink_open(struct sta_info *sta)
+ 		return 0;
+ 
+ 	spin_lock_bh(&sta->mesh->plink_lock);
+-	sta->mesh->llid = mesh_get_new_llid(sdata);
+ 	if (sta->mesh->plink_state != NL80211_PLINK_LISTEN &&
+ 	    sta->mesh->plink_state != NL80211_PLINK_BLOCKED) {
+ 		spin_unlock_bh(&sta->mesh->plink_lock);
+ 		return 0;
+ 	}
++	sta->mesh->llid = mesh_get_new_llid(sdata);
+ 	sta->mesh->plink_state = NL80211_PLINK_OPN_SNT;
+ 	mesh_plink_timer_set(sta, sdata->u.mesh.mshcfg.dot11MeshRetryTimeout);
+ 	spin_unlock_bh(&sta->mesh->plink_lock);
+-- 
+2.43.0
 
-Thanks,
-Humberto
