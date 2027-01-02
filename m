@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798911174;
-	b=ruRA9HcrTmIsSCnMzQQ9QHFoBpNcSDW0LiYqVQOL8YVUcxYFh5miyWEtSpG5qPVtrWzt
-	 XHvZEsr4THiGxjx2mJ2L+R3g95H69ipCKQQdRlivPfxpb06p111W7ZkeK/iEHT39b4J3L
-	 X+aW2/uZsHRFJlyexivYNjtOESzsBGjw475Qw3C/tV401g+fUoXEgBoPLdiGIDuLH+PiM
-	 F/9tGgmCAtUyvTjU6xRioUNDv1BgQ2kydvMNSY880CIXbVXNlTHknTauwPq0QaubWfZzK
-	 NSYsKHZXcZdHH+VLBMA9+ni3z3fo6iaIKc6ErcoTYyNwDh61HOrgWTBn/7uOu65YCaQ==
+	t=1798911433;
+	b=pmXw6z1nrcfJH10LUNMe0Azq72ttvlKC/UJMsrkUgExKZHraoLDeM1VHdAKb05wWb+Mb
+	 altM64rlRv7d86peq6srj/K18c0Pk7v936oGUA+XF5LY9HuU3oP42nbsuu0CR/fx8Bf2o
+	 59CJ5LyIMGtuuBenOj367GzgcrNmgrrPQ7mYJM7nyYofZdKuse6GPfqDzPFzgsIRBbd13
+	 ouPZMCbcqtwtxG4plOmRV1K/Qr2wYGZBMFzQgje4vJ5jpsexoVSrFs+U5qCMO5uc8Ahcx
+	 mW5ySDkIpgajltqSFxUm4FjBIhtoidTLprGTNtWbQRMG0UI0w8Qre82xJkRHCtWDOCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798911174;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fwxpqqrmxXJbSQVE9sCzlUiL3m/qOOfOwtPMph1pbiY=;
-	b=JB8TrgxXAwGW2sS04XAFZSyl149RHtvKL39iZEh83tliAPN/Jm68cS3O+6Ba2cpkzjGp
-	 0gHBFSFRNvT+J5E6R8adbkEC2OSomOiCoIpcTyrj855LPu5YCDmCwzcwJ2nPGbcr9g5PX
-	 xamcS/0e4OvAeifmix6uvb1WBQ2WoX8r3/qLU/qEOm0F0YgwiaszWCeIfNZSm8mvvFXgj
-	 2dSSBaTxr80fGS6S32JopjUB9YoXOtZP2Oocs3BJLYKM3FmDoR+prFj28U6jcNI76Btcu
-	 OcTIXop3ZK5TavS3I/bRRmJZ3p/s5yjsdBC9U/rlSKLXr88lXsb22ynollhD7FBNOlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798911433;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=k78Il5KdSGZ72iWUVdYBLhHcK2BH2/9AItx0BwQigtI=;
+	b=VjdFKBYunU5u59TzNfkYV22b7Zx2mlE0eirc+mu/SnSKeYkHAEnzwmaSgmaIhz4Rtt0N
+	 2Rho7DSuHnq4a1HHnGjRekk0YwcRprosD2sqNK+eXJvjyns4F+trwRUHkZmPcEbLBgj8g
+	 wREzIic82vvb8f4+a3+rHYRpBk4J6MrSoF3Y+5ifWxDzijpTC/jNSW9s/mVJkbfZ3RsEt
+	 3iO3eSBvqiRi6dAPsTP6HT684zxytWRuhHYM5kbYjR9kd0mbTci62Fuf62rgWmGnTPOhG
+	 wv+fVDtn8j2dj/2hmhJmAFApQLqp5omKQE4IqYWZcKzX11lOBiUtKfb+kXQu8ZjaXIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dMD4xyjy;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 037DE606A683
-	for <linux-wireless@vger.kernel.org>; Sat,  2 Jan 2027 17:32:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 037DE606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=TBfRrFFQ;
+	arc=none smtp.remote-ip=132.226.202.154
+Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBAE3606A68D;
+	Sat,  2 Jan 2027 17:37:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBAE3606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dMD4xyjy
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso6080003f8f.3
-        for <linux-wireless@vger.kernel.org>; Sat, 02 Jan 2027 09:32:53 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=TBfRrFFQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798911172; x=1799515972; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fwxpqqrmxXJbSQVE9sCzlUiL3m/qOOfOwtPMph1pbiY=;
-        b=dMD4xyjy+/3FM5AUkgCNmhnVj1NFPZHmk39u7oHNBW+m/S2kXF1qilpnZqLq0EViBw
-         A+PVcGFNRDDuKFEGTLTS9DSxuR9FfWgzoW+aI5WjnASjhz3xiW0Qinpd8UhlE6NQlqcs
-         xGFxb5PBve0/a0Vbpch0+WNgmdWskFVTGg0Dr364ut2J8iStbQnU1xutkFSFw0+Pu/uw
-         FcBigDMwLO+4xmRM2+iwGQ8hB9rSjDkzNAIurXpxByKeSo1HEanr5GPSEvTZdZQZac6Q
-         duxjrejC7JLPhTjOfjaNnnnlomxDAVffoH9d5wp9JWI6B7BGLJByMeR0qBfYKwNEh+tq
-         NcOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798911172; x=1799515972;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fwxpqqrmxXJbSQVE9sCzlUiL3m/qOOfOwtPMph1pbiY=;
-        b=PPnSvrE5FQiLyUECo4BRJ6xJfsrkwR3o9MwxMVDOMHGg3M556aTVBSYiPaBbeEzL76
-         WDiTl4AT8+KFBCig0om2QNZhlkYdMmeS8nxRr30w0Kql1rAb8UWl9yCG0ASDjkVrW9fF
-         ntPUKavPFRjVj1lzwhWaXW9kOauUKLAl2FlhoXmNuwRoUnffW+RYY01dmtaArsble/4U
-         ZiZctSoLs6WDKUjBCuFLURfXGp+3r3xJfLZGjJlK/W+3XQJFZ24XeMXrpSBsREtLZDy2
-         4b/iGoIJ81txlw9fd2HQmD11uZ+w3id0l0E0o+srJcx3spETaXocPhv7zDQ9hmN4n/Vs
-         oQug==
-X-Forwarded-Encrypted: i=1; AL+hErGgixuSZlygraugpVbA+0UqQyhsh8hazqVLPJ5pdeQ3YDhYFIpnW8hIU7nNF5/LLezD5QTvJyyZZcCNhDLRnQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGiJ1idJI3Jyrk6OlMCBe883jcaHjqhdIh7o9Xeaoq3cdmGgj9G
-	0NPA7xS7r1W4M8BMO4JGpdO1l7U+xCPALeyV0AnqEP4i65LjvJp7qC/q
-X-Gm-Gg: AZFdTZcDt5ANGfNSS8S3Ar3vhcAmltPcJH7DWbuCBiHQE2yUBuv3ODbUwkYQvjSAJlc
-	rrPulNxprIbNv1Fvo+GCj3reYkXCjzonMIJ0g0/SHwOQA8GroLpkCGWE3hgClpWvbUbiGGBiOE2
-	utafaHyPX91zgWVtuUuc2POBEXh1rKZy3thJViYT02O5VMrMGEId3mu4C6xxLXlsIFZ642fNkcd
-	pcBlC0ErSPj7OAcSNf5eB3+a3tpB9dOPqOGa68sSEeS2BTZ+R1keriLyNdTDDa7U/27KLUe1cOd
-	TyO5CEFf94lRKyRqxcr4POFlZYOAvBDS8QRCbBOK5ciTpqWBMY4XJNIb6xuwGbv90dIvDUyxMlZ
-	LadD5p2i9Bi3+5BRYMm0Os0vQ2xGZEH/shD2fCrkNiCOwdmUA6sFm+OaOQIzR755mYehfwHDU4b
-	LPh79kyq5pUSsYoNlP5pV0QdDhRrmtNVYn00FyMUbtNE+WTgTofV/+1y84HruUlaqqBoYvhzLtC
-	u1YaY2zb4TdpmeGCGXx7rdVjlIw1einYO0z0iL6IGiYe7iq4zq9CfgLJKDqRPOEWbf715bO6rxF
-	UFgRzeISpziohvf/cNGK9dztZtxG4T+ayrhG3PRkYrsr1rvZdYaXy/OVMHYOdePqxlgOA7fBe2B
-	yZ4KOxK42A+E3MGHAGm31G+MUVUGQRBQuGowQcNup94z6u2aLcq61rjuven6kNloyHM/GI20XI0
-	Fs+S2kadLY2QeUUIircNf8vSnJZK7PaydM+UM8MVTF/0kzJ+U=
-X-Received: by 2002:a5d:59c1:0:b0:4bc:38c7:aad6 with SMTP id ffacd0b85a97d-4effbcc9eb6mr52766365f8f.36.1798911172281;
-        Sat, 02 Jan 2027 09:32:52 -0800 (PST)
-Received: from localhost.localdomain (89-92-160-192.hfc.dyn.abo.bbox.fr. [89.92.160.192])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm78760222f8f.54.2027.01.02.09.32.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 09:32:51 -0800 (PST)
-From: =?UTF-8?q?C=C3=A9dric=20Nisio?= <cedric.nis@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=k78Il5KdSGZ72iWUVdYBLhHcK2BH2/9AIt
+	x0BwQigtI=; b=TBfRrFFQcftAQctvoIunJDEm/0wnnQNj4xaXDOMc0BF9g5wQMc
+	rmr6aRA0XhC/aUYB+dOxGWrq5I6yb5Mq70fCwm4GIUkNV0G4bDwKW9I/CNGh7Sgc
+	9eqF7jkDSul8N26Vtkegm6heVwhanqxncvsZZqRv1/3Z9+55/3L6CUiIk=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web4 (Coremail) with UTF8SMTPA id ywQGZQCndjrBNTlrmwlXAA--.60064S2;
+	Sun, 03 Jan 2027 01:37:05 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>,
+	Manikanta Pubbisetty <manikanta.pubbisetty@oss.qualcomm.com>,
+	Karthikeyan Kathirvel <karthikeyan.kathirvel@oss.qualcomm.com>,
 	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	cedric.nis@gmail.com
-Subject: [PATCH mt76] wifi: mt76: mt792x: flush the interrupt ack before the RX poll
-Date: Sat,  2 Jan 2027 18:32:33 +0100
-Message-ID: <20270102173234.767-1-cedric.nis@gmail.com>
-X-Mailer: git-send-email 2.45.2.windows.1
+	ath11k@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] wifi: ath11k: base_lock and data_lock deadlock on fragmented TKIP Michael MIC failure
+Date: Sun,  3 Jan 2027 01:37:00 +0800
+Message-ID: <20270102173700.1945-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -108,69 +65,170 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ywQGZQCndjrBNTlrmwlXAA--.60064S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3WF17WF13Kr1fCr43tFy7Jrb_yoW3GFy3pF
+	y3XwnxKa4xZFy7XrsrtF48ZF4UZwsxCw4j9r4Ygry8ZF1jyFnYqF43JFn7ZryjyrWUGw1f
+	tw4jqrnxG34DurJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r
+	17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4l42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxUyCtCDUUUU
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgYACWs4JjCPigAAsN
 
-On MT7902 the last packets of a burst are often delivered only when the
-next packet arrives, for example 9 ms late with a burst every 11 ms.
+Hi maintainers,
 
-The IRQ tasklet acks HOST_INT_STA with a posted write. If it takes effect
-late, it also clears the bit of a packet that arrived after the last look
-at the RX ring. Read the register back so the ack is done before the ring
-is polled. The read usually takes 2 to 5 us.
+A static concurrency/deadlock analysis tool flagged an AB-BA BH
+spinlock deadlock in drivers/net/wireless/ath/ath11k/dp_rx.c (inspected
+on mainline commit ec4bfec84a86 and ath.git ath-next), which we
+confirmed by code inspection and reproduced in a 5-vCPU SMP QEMU kernel
+via the top-level ath11k_dp_process_rx_err() and
+ath11k_dp_htt_htc_t2h_msg_handler() entry points. Because moving TKIP
+MIC error delivery outside ab->base_lock interacts with in-flight
+ath-next patches touching ath11k_dp_rx_h_verify_tkip_mic() and
+ath11k_dp_rx_h_defrag(), and we do not have physical ath11k hardware to
+test a fix on, we are reporting the issue first for your guidance.
 
-Tested on 7.3.6 by sending bursts of 80 packets to an MT7902. Without
-this change, the last packets came late in 39 of 1631 bursts. With it, in
-none of 1584. The late ack is inferred from these tests.
+Root Cause & Locking Cycle
+--------------------------
+Since commits 243874c64c81 ("ath11k: handle RX fragments") and
+e44de90453bb ("wifi: ath11k: Fix race condition with struct
+htt_ppdu_stats_info"):
 
-Found, written and tested with an AI assistant (Claude Opus 5.6).
+1. ath11k_dp_htt_htc_t2h_msg_handler() -> ath11k_htt_pull_ppdu_stats()
+   acquires spin_lock_bh(&ar->data_lock) and calls
+   ath11k_dp_htt_get_ppdu_desc(). When
+   ar->ppdu_stat_list_depth > HTT_PPDU_DESC_MAX_DEPTH, it evicts the
+   oldest htt_ppdu_stats_info entry and calls
+   ath11k_htt_update_ppdu_stats() -> ath11k_update_per_peer_tx_stats(),
+   which acquires spin_lock_bh(&ab->base_lock).
 
-Fixes: 5c14a5f944b9 ("mt76: mt7921: introduce mt7921e support")
-Signed-off-by: Cédric Nisio <cedric.nis@gmail.com>
----
+2. In the reverse order, ath11k_dp_process_rx_err() ->
+   ath11k_dp_process_rx_err_buf() -> ath11k_dp_rx_frag_h_mpdu() holds
+   spin_lock_bh(&ab->base_lock) across ath11k_dp_rx_h_defrag() ->
+   ath11k_dp_rx_h_verify_tkip_mic(). When Michael MIC verification
+   fails (mic_fail:), it calls ath11k_dp_rx_h_ppdu(),
+   ath11k_dp_rx_h_undecap(), and ieee80211_rx() while ab->base_lock is
+   still held. When ath11k_dp_rx_h_msdu_start_freq() (reading
+   msdu_start.phy_meta_data) yields neither a 6 GHz center frequency in
+   ATH11K_MIN_6G_FREQ..ATH11K_MAX_6G_FREQ nor a 2.4/5 GHz channel in
+   1..14 or 36..177, ath11k_dp_rx_h_ppdu() takes its else fallback
+   branch and acquires spin_lock_bh(&ar->data_lock):
 
-More about the tests, for the review:
+  CPU A (REO exception-ring RX fragment defragmentation):
+    ath11k_dp_process_rx_err()
+    -> ath11k_dp_process_rx_err_buf()
+      -> ath11k_dp_rx_frag_h_mpdu()
+        -> spin_lock_bh(&ab->base_lock)
+        -> ath11k_dp_rx_h_defrag()
+          -> ath11k_dp_rx_h_verify_tkip_mic() [mic_fail]
+            -> ath11k_dp_rx_h_ppdu()
+              -> spin_lock_bh(&ar->data_lock) [spins]
 
-- Setup: MT7902 (14c3:7902, mt7921e), 6 GHz, 80 MHz. Bursts of 80 UDP
-  packets every 11 ms. The readback was switched on and off in turns of
-  2 s by a test module that replaces the tasklet, on a CachyOS 7.3.6
-  kernel.
-- Throughput is the same: UDP 514 Mbit/s with and without, TCP 473
-  without and 478 with.
-- Cost at about 80 Mbit/s: the read runs about 3800 times per second,
-  which is about 0.9 % of one core. The poll starts 3 to 7 us later on
-  average. Power use was not measured.
-- This exact tree was only built (x86_64, gcc, W=1), not run.
-- Other chips that share this tasklet (MT7921, MT7922, MT7925, MT7927),
-  driver unload and suspend/resume were not tested.
+  CPU B (HTT PPDU stats T2H indication):
+    ath11k_dp_htt_htc_t2h_msg_handler()
+    -> ath11k_htt_pull_ppdu_stats()
+      -> spin_lock_bh(&ar->data_lock)
+      -> ath11k_dp_htt_get_ppdu_desc()
+        -> ath11k_htt_update_ppdu_stats()
+          -> ath11k_update_per_peer_tx_stats()
+            -> spin_lock_bh(&ab->base_lock) [spins]
 
-I did not see the late ack on the bus. Can someone at MediaTek confirm
-that a late write to HOST_INT_STA can clear a newer RX bit?
+Commit de06b2f75190 ("ath11k: fill channel info from rx channel")
+introduced a fallback for invalid channel metadata. Commit 3597010630d0
+("ath11k: fix crash caused by NULL rx_channel") describes a crash on
+the WBM error path during connect/disconnect testing on QCA6390 hw2.0
+PCI. Neither commit establishes that firmware supplies such metadata
+on the REO exception path in this report. Whether the full sequence
+occurs on physical hardware remains unverified.
 
-An alternative is to look at the next RX descriptor after each poll and
-poll again if a packet is there. It left no late burst either (0 of 881)
-and needs no extra read, but it is about 7 lines and covers only the RX
-data ring. I can send that instead if you prefer it.
+Controlled QEMU Reproduction
+----------------------------
+We built an unmodified mainline kernel at ec4bfec84a86 and booted
+it with a test initramfs on a QEMU Standard PC (i440FX + PIIX,
+SeaBIOS 1.13.0-1ubuntu1.1, five virtual CPUs). The guest reported:
 
-The same change is proposed to CachyOS:
-https://github.com/CachyOS/linux/pull/32
+  Linux (none) 7.4.0+ #12 SMP PREEMPT_DYNAMIC Sat Jan  2 12:57:40 CST 2027 x86_64 GNU/Linux
 
- drivers/net/wireless/mediatek/mt76/mt792x_dma.c | 2 ++
- 1 file changed, 2 insertions(+)
+We have one recorded run showing the hang. The total number of
+attempts is unknown, so we cannot estimate a reproduction rate.
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_dma.c b/drivers/net/wireless/mediatek/mt76/mt792x_dma.c
-index ab9091e..fc03766 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x_dma.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x_dma.c
-@@ -39,6 +39,8 @@ void mt792x_irq_tasklet(unsigned long data)
- 	intr = mt76_rr(dev, MT_WFDMA0_HOST_INT_STA);
- 	intr &= dev->mt76.mmio.irqmask;
- 	mt76_wr(dev, MT_WFDMA0_HOST_INT_STA, intr);
-+	/* flush the write */
-+	mt76_rr(dev, MT_WFDMA0_HOST_INT_STA);
- 
- 	trace_dev_irq(&dev->mt76, intr, dev->mt76.mmio.irqmask);
- 
+With CONFIG_PROVE_LOCKING=y, CONFIG_SOFTLOCKUP_DETECTOR=y,
+CONFIG_MAGIC_SYSRQ=y and watchdog_thresh=1, an out-of-tree test module
+populated in-memory LMAC SRNG rings (reo_except_ring and
+wbm_desc_rel_ring, using ipq8074_ops) with two fragments of a TKIP MSDU
+carrying a mismatched Michael MIC and zeroed msdu_start.phy_meta_data.
+It filled ar->ppdu_stats_info naturally to depth 17
+(> HTT_PPDU_DESC_MAX_DEPTH) by feeding 18
+HTT_T2H_MSG_TYPE_PPDU_STATS_IND skbs (with HTT_PPDU_STATS_TAG_USR_RATE
+TLV) through ath11k_dp_htt_htc_t2h_msg_handler(), then used a one-shot
+180 ms kprobe delay at ath11k_dp_rx_h_defrag() to align the race window
+between CPU 1 entering ath11k_dp_process_rx_err() and CPU 3 entering
+ath11k_dp_htt_htc_t2h_msg_handler() (ppdu_id=19), without acquiring any
+ath11k locks in the test module itself.
 
-base-commit: 238127baf88779c7d6c4656baca0882affd8276d
--- 
-2.45.2.windows.1
+The same run produced all three observations below.
+
+1. Lockdep reported the circular locking dependency between
+   &ab->base_lock (ath11k_dp_process_rx_err+0x9a7/0xd20) and
+   &ar->data_lock (ath11k_dp_rx_h_ppdu+0x27f/0x2c0), with the reverse
+   edge in ath11k_dp_htt_htc_t2h_msg_handler+0x60c/0xec0.
+
+2. A sysrq-l all-CPU NMI backtrace at 1500 ms simultaneously captured
+   both CPUs spinning in queued_spin_lock_slowpath+0x6c/0x300:
+   - CPU 1 (p03_rx_err): queued_spin_lock_slowpath <- do_raw_spin_lock
+     <- _raw_spin_lock_bh <- ath11k_dp_rx_h_ppdu <- ath11k_dp_rx_h_defrag
+     <- ath11k_dp_process_rx_err (waiting on &ar->data_lock)
+   - CPU 3 (p03_htt_t2h): queued_spin_lock_slowpath <- do_raw_spin_lock
+     <- _raw_spin_lock_bh <- ath11k_dp_htt_htc_t2h_msg_handler (waiting
+     on &ab->base_lock)
+
+3. The soft lockup watchdog subsequently reported both CPUs remaining
+   stuck on those exact stacks:
+     watchdog: BUG: soft lockup - CPU#1 stuck for 4s! [p03_rx_err:120]
+     watchdog: BUG: soft lockup - CPU#3 stuck for 5s! [p03_htt_t2h:119]
+   (followed by 7s and 8s reports before guest poweroff).
+
+Note that msdu_start.phy_meta_data == 0, the in-memory SRNG descriptors,
+and the 180 ms kprobe delay were synthesized/injected by the test
+module, and no physical ath11k hardware or firmware was tested by us.
+
+Design Questions & In-Flight Patch Notes
+----------------------------------------
+1. Should fragmented TKIP MIC failure delivery (ath11k_dp_rx_h_ppdu(),
+   ath11k_dp_rx_h_undecap(), and ieee80211_rx()) be moved outside
+   ab->base_lock in ath11k_dp_rx_frag_h_mpdu(), matching the handling
+   outside ab->base_lock in ath11k_dp_rx_process_msdu() /
+   ath11k_dp_rx_h_tkip_mic_err() and ath11k_dp_rx_deliver_msdu()? This
+   also avoids calling ieee80211_rx() while holding ab->base_lock
+   regardless of firmware phy_meta_data behavior on REO exception-ring
+   fragments.
+
+2. Notes on in-flight work touching the same path:
+   - "[PATCH ath-next 2/2] wifi: ath11k: drop TKIP frames too short for
+     the Michael MIC" (Message-ID:
+     <20261111080620.244164-3-julius@bairaktaris.de>) frees msdu and
+     returns -EINVAL inside ath11k_dp_rx_h_verify_tkip_mic() for frames
+     shorter than head_len + tail_len. If MIC failure delivery is
+     deferred until after releasing ab->base_lock, malformed-frame drops
+     and genuine MIC mismatches will need distinct return handling so a
+     freed fragment skb is not passed to delivery.
+   - "[PATCH RESEND 1/2] wifi: ath11k: Fix the tailroom check when
+     reassembling RX fragments" (Message-ID:
+     <20270101-ath-defrag-tailroom-v1-1-b3a4af0e74bb@gmail.com>) also
+     modifies ath11k_dp_rx_h_defrag().
+
+We are happy to prepare a patch against ath-next once you confirm the
+preferred direction and merge order.
+
+Best regards,
+Pei Wang
 
